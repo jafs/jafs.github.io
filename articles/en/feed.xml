@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>JAFS — José Antonio Fuentes Santiago</title>
+    <link>https://jafs.es/articles/en/</link>
+    <description>Articles on programming, software architecture, and AI-assisted development.</description>
+    <language>en</language>
+    <managingEditor>contact@jafs.es (José Antonio Fuentes Santiago)</managingEditor>
+    <lastBuildDate>Sat, 28 Nov 2026 18:49:28 GMT</lastBuildDate>
+    <atom:link href="https://jafs.es/articles/en/feed.xml" rel="self" type="application/rss+xml" />
+    <image>
+      <url>https://jafs.es/favicon-96x96.png</url>
+      <title>JAFS — José Antonio Fuentes Santiago</title>
+      <link>https://jafs.es/articles/en/</link>
+      <width>96</width>
+      <height>96</height>
+    </image>
+    <item>
+      <title>The Brains, the Good, the Bad and the Ugly: When SRP Meets GBU</title>
+      <link>https://jafs.es/articles/en/posts/20260809.html</link>
+      <guid isPermaLink="true">https://jafs.es/articles/en/posts/20260809.html</guid>
+      <description>The GBU pattern plus SRP: four AI agents (a planner, an implementer, a saboteur and a reviewer) built step by step with Claude Code.</description>
+      <pubDate>Sun, 09 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Programming</category>
+      <category>AI</category>
+      <category>AI Agents</category>
+      <media:content url="https://jafs.es/resources/20260809/gbu-2.webp" medium="image" />
+    </item>
+    <item>
+      <title>The Good, the Bad and the Ugly: How to Get Three Agents Fighting So They Write Your Code for You</title>
+      <link>https://jafs.es/articles/en/posts/20260802.html</link>
+      <guid isPermaLink="true">https://jafs.es/articles/en/posts/20260802.html</guid>
+      <description>The GBU pattern: run three AI agents (an implementer, a reviewer and a saboteur) to review AI-generated code without reading it line by line.</description>
+      <pubDate>Sun, 02 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Programming</category>
+      <category>AI</category>
+      <category>AI Agents</category>
+      <media:content url="https://jafs.es/resources/20260802/bueno-feo-malo.webp" medium="image" />
+    </item>
+    <item>
+      <title>SDD: From Vibe Coding Chaos to Architectural Rigor</title>
+      <link>https://jafs.es/articles/en/posts/20260517.html</link>
+      <guid isPermaLink="true">https://jafs.es/articles/en/posts/20260517.html</guid>
+      <description>In the beginning, the programmer wrote code by hand, line by line. And the software was without form, and full of bugs. And darkness was upon the face of the Friday deploy, for the legacy code lurked there. Then came the language models and the AI agents, and the community cried out: &quot;Let there be prompt!&quot; And all of a sudden we found ourselves in the wonderful world of vibe coding: toss three casual sentences at Cursor or Claude, watch five hundred lines of code autocomplete themselves like magic, and pray it compiles on the first try.</description>
+      <pubDate>Sun, 17 May 2026 00:00:00 GMT</pubDate>
+      <category>Programming</category>
+      <category>SDD</category>
+      <media:content url="https://jafs.es/images/20260517/SDD.webp" medium="image" />
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Brains, the Good, the Bad and the Ugly: When SRP Meets GBU — JAFS</title>
+  <meta name="description" content="The GBU pattern plus SRP: four AI agents (a planner, an implementer, a saboteur and a reviewer) built step by step with Claude Code." />
+  <meta name="author" content="José Antonio Fuentes Santiago" />
+  <meta name="keywords" content="José Antonio Fuentes Santiago, JAFS, Programming, AI, AI Agents, GBU pattern, Claude Code subagents, AI agents, SRP, multi-agent architecture, AI code review, Claude Code slash commands" />
+  <meta name="article:published_time" content="2026-08-09T00:00:00.000Z" />
+  
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://jafs.es/articles/en/posts/20260809.html" />
+  <meta property="og:title" content="The Brains, the Good, the Bad and the Ugly: When SRP Meets GBU" />
+  <meta property="og:description" content="The GBU pattern plus SRP: four AI agents (a planner, an implementer, a saboteur and a reviewer) built step by step with Claude Code." />
+  <meta property="og:site_name" content="JAFS" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://jafs.es/resources/20260809/gbu-2.webp" />
+  
+  <meta property="article:published_time" content="2026-08-09T00:00:00.000Z" />
+  
+  <meta property="article:author" content="José Antonio Fuentes Santiago" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Brains, the Good, the Bad and the Ugly: When SRP Meets GBU" />
+  <meta name="twitter:description" content="The GBU pattern plus SRP: four AI agents (a planner, an implementer, a saboteur and a reviewer) built step by step with Claude Code." />
+  <meta name="twitter:image" content="https://jafs.es/resources/20260809/gbu-2.webp" />
+  
+
+  <!-- Canonical & RSS -->
+  <link rel="canonical" href="https://jafs.es/articles/en/posts/20260809.html" />
+  <link rel="alternate" hreflang="es" href="https://jafs.es/articles/posts/20260809.html" />
+  <link rel="alternate" hreflang="en" href="https://jafs.es/articles/en/posts/20260809.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jafs.es/articles/posts/20260809.html" />
+  <link rel="alternate" type="application/rss+xml" title="JAFS" href="/articles/en/feed.xml" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="stylesheet" href="/css/dist.css">
+  <link rel="stylesheet" href="/css/github-dark.min.css">
+  <link rel="stylesheet" href="/css/terminal.css">
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Brains, the Good, the Bad and the Ugly: When SRP Meets GBU",
+  "author": {
+    "@type": "Person",
+    "name": "José Antonio Fuentes Santiago"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "José Antonio Fuentes Santiago"
+  },
+  "description": "The GBU pattern plus SRP: four AI agents (a planner, an implementer, a saboteur and a reviewer) built step by step with Claude Code.",
+  "url": "https://jafs.es/articles/en/posts/20260809.html",
+  "inLanguage": "en",
+  "translationOfWork": {
+    "@type": "Article",
+    "@id": "https://jafs.es/articles/posts/20260809.html"
+  },
+  "datePublished": "2026-08-09T00:00:00.000Z",
+  "image": "https://jafs.es/resources/20260809/gbu-2.webp"
+}
+  </script>
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="56549d62-265c-4a48-886d-5538b68e16ed"></script>
+</head>
+<body>
+<div class="crt"><div class="envoltorio">
+  <header class="cabecera">
+  <a href="/" class="marca" title="José Antonio Fuentes Santiago" aria-label="José Antonio Fuentes Santiago, home">
+    <img src="/images/logo-mini.webp" alt="" width="40" height="40" />
+    <span><span class="marca-nombre">JAFS</span><span class="marca-sub">José Antonio Fuentes Santiago</span></span>
+  </a>
+  <div class="controles">
+    <nav class="menu" aria-label="Main">
+      <a href="/index.html" class="">home</a>
+      <a href="/articles/en/" class="activo">articles</a>
+      <a href="/books/en/" class="">books</a>
+      <a href="/about.html" class="">about (es)</a>
+    </nav>
+    <form action="/search.html" method="get" class="buscar" role="search">
+      <label for="buscar-cabecera">grep</label>
+      <input type="search" id="buscar-cabecera" name="q" placeholder="search..." aria-label="Search articles (Spanish)" />
+    </form>
+  </div>
+</header>
+
+  <main>
+    <article class="articulo prose caja">
+      <h1>The Brains, the Good, the Bad and the Ugly: When SRP Meets GBU</h1><p class="fecha-articulo">2026-08-09 · <a href="/articles/posts/20260809.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><p>The <a href="/articles/en/posts/20260802.html">previous article</a> had a small limitation that I didn&#39;t notice until I started using the pattern more often, on more complex projects.</p>
+<p>In this one we&#39;re going to fix it by adding a new character at the start of the pattern, and we&#39;ll see how to apply it to a real case with Claude Code. So here begins a new adventure in the Wild West of software.</p>
+<h2>Enter the Brains</h2>
+<p><img src="/resources/20260809/gbu-2-full.webp" alt="Cartoon of the four agents in the sheriff's office: the Brains makes the plan, the Good codes the step, the Bad attacks the code and the Ugly audits against the plan (labels in Spanish)"></p>
+<p>Every group has one. The guy who leans back the moment a problem shows up and says &quot;well, obviously, what you should&#39;ve done is...&quot; Mr. Know-It-All. (People usually call him something ruder, but you get the idea.)</p>
+<p>That&#39;s exactly what the pattern was missing. And no, I don&#39;t mean the smart-a... (I can see you coming). I mean the Brains. Several of you pointed out the same thing after the first article: why did the Good have to do two different jobs, planning and programming?</p>
+<p>And yes, the original pattern skipped right over the <a href="/articles/posts/20220107.html"><strong class="text-red-500">S</strong></a> in SOLID (that link&#39;s in Spanish), which, let&#39;s remember, doesn&#39;t only apply to raw code.</p>
+<p>So the sheriff&#39;s office was missing someone who sits quietly rocking in his chair, watching everything:</p>
+<ul>
+<li>🥸 The Brains: An agent that specializes in understanding the problem and turning it into an implementation plan. He doesn&#39;t write a single line of code. He only thinks and organizes the work. He&#39;s the one who analyzes the issue and shapes the plan the Good will start from.</li>
+</ul>
+<p>The beauty of this upgrade is that now each agent has exactly one responsibility: the Brains thinks, the Good implements, the Ugly reviews and the Bad tries to break the result.</p>
+<p>Following the template from the previous article, two things change:</p>
+<h3>🥸 The Brains (the thinker and strategist)</h3>
+<p>He&#39;s the quiet type who never draws first. When a new case comes in, he shuts himself in the sheriff&#39;s office with all the reports, studies the situation and comes out with a clear plan, so the Good doesn&#39;t improvise or wander into a dead end. He never writes a line of code: his job is done once the trail is clearly marked.</p>
+<ul>
+<li><strong>Input</strong>: The functional spec, the technical spec and the current state of the project.</li>
+<li><strong>Output</strong>: An incremental execution plan broken into small steps.</li>
+</ul>
+<p>His short prompt could look something like this:</p>
+<blockquote>
+<p>&quot;You are the Brains. You are a Senior Software Architect who specializes in turning a spec into an incremental implementation plan. Read the functional and technical spec, analyze the current state of the project and produce a plan broken into small steps. Do not write code. Your only output must be the plan.&quot;</p>
+</blockquote>
+<h3>🤠 The Good (the optimistic developer)</h3>
+<p>You already know he&#39;s the agent in charge of the implementation. Now he takes the next step in the plan the Brains prepared and implements it, following the project&#39;s functional and technical spec. He no longer has to figure out what to do, just follow the trail.</p>
+<ul>
+<li><strong>Input</strong>: The plan, the functional spec and the technical spec.</li>
+<li><strong>Output</strong>: Production code, tests and changes ready for review.</li>
+</ul>
+<p>His new short prompt:</p>
+<blockquote>
+<p>&quot;You are the Good. A Senior developer who specializes in the project&#39;s architecture and conventions. Read the next pending step in the PLAN and carry it out, following the functional and technical spec. Do not implement later steps or add features that are not described.&quot;</p>
+</blockquote>
+<hr>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTE FROM THE CABIN</strong><p>These are short sample prompts to give you the idea. In the hands-on part of the article you&#39;ll see much more complete prompts, tailored to a real workflow.</p></div></p>
+<h2>The law of the town: the pattern, clean</h2>
+<p>Before we get down in the mud with more complex examples, let&#39;s look at the whole flow:</p>
+<pre><code class="language-text">🥸 The Brains (only once)
+   analyzes the task and the project and writes the plan:
+   Task + Context + Small steps with checkboxes
+
+For each pending step in the plan:
+
+  🤠 The Good implements the step and leaves the tests green
+     │
+  🌵 The Bad attacks the implementation: if he breaks it, the Good
+     │  fixes it and the Bad verifies (with a cap on rounds)
+     │
+  👺 The Ugly audits it against the plan: if there are deviations,
+     │  the Good fixes them and the Ugly verifies (with a cap on rounds)
+     │
+  Step approved ──► next step
+</code></pre>
+<p>And these are the rules the pattern should follow, however you implement it:</p>
+<ol>
+<li><strong>Each agent has exactly one responsibility.</strong> One thinks, one builds, one sabotages and one audits. Nobody&#39;s moonlighting.</li>
+<li><strong>The plan is the only shared memory.</strong> The Brains is the only one who reads the project docs (<code>CLAUDE.md</code>, README, team agreements). He boils everything relevant down into the plan&#39;s &quot;Context&quot; section, and the other agents work only with the plan and the code. That means less rereading and fewer tokens spent (and tokens are priced like gold nuggets these days).</li>
+<li><strong>The Ugly and the Bad don&#39;t know how the code was implemented.</strong> In the first version, the same model played all three characters in the same session. Splitting the prompts made it less of a people-pleaser, but the auditor &quot;remembered&quot; what the Good had just written, with all the bias that comes with it, since nobody in their right mind fails their own exam. The Bad and the Ugly have to start from scratch and judge only what&#39;s on disk. For me, this is the most important rule of all.</li>
+<li><strong>Stabilize the behavior first, refactor after.</strong> In the first article the order was Ugly → Bad. Once I started using it, I found it works better the other way around: the Bad&#39;s adversarial tests become part of the suite, so when the Ugly asks for style tweaks, those tests are already standing guard and the Good can adjust names and structure without fear. With the old order, every style fix meant planning a whole new attack.</li>
+<li><strong>Verdicts with an exact token, loops with a cap.</strong> The verifiers don&#39;t narrate their process or list what&#39;s fine: they answer with the exact approval token or with a report of what&#39;s failing. Nothing else. Demanding literally <code>SOBREVIVIO_AL_MALO</code> (&quot;survived the Bad&quot;) and <code>APROBADO_POR_EL_FEO</code> (&quot;approved by the Ugly&quot;) rules out the classic &quot;I approve, although I&#39;d suggest...&quot;, which would cost the Sheriff more inference and, a lot of the time, stop the run to ask you what to do. That&#39;s also why each verifier gets a maximum number of rounds per step: give an LLM a fuzzy stopping condition and it can go around in circles forever.</li>
+</ol>
+<p>As you can see, there aren&#39;t hundreds of rules to learn, just five simple ones. Also notice there&#39;s nothing about which tool runs it, how it&#39;s launched, which model each agent uses, who commits or when, or what exactly happens when a verifier runs out of rounds. All of that depends on who implements it and what they need.</p>
+<h2>The roles don&#39;t come with an actor</h2>
+<p>Something else to keep in mind: nowhere did we say the same tool has to play every character. Or even that they all have to be AI. The pattern defines the plot each role follows in this western, but the casting is up to you.</p>
+<ul>
+<li>🥸 <strong>The Brains can be a human.</strong> An architect or a tech lead who writes the plan by hand, or who corrects the draft the AI suggests. For very large tasks that&#39;s worth considering, since the plan is the cheapest moment in the whole movie to bring in human judgment. And even if an AI plays the part, there are tools made to help it: the spec kits sprouting up around SDD exist precisely to refine specs before anyone writes a line of code.</li>
+<li>🤠 <strong>The Good is the natural role for an LLM</strong>, because that&#39;s where its speed pays off the most. But if a human plays him, that&#39;s fine too: it just becomes good old-fashioned development with automated verifiers standing guard.</li>
+<li>🌵 <strong>The Bad has veteran actors who&#39;ve never heard of an LLM.</strong> Fuzzers (AFL++, libFuzzer) have been breaking implementations with garbage input for decades without asking anyone&#39;s permission. Property-based testing (Hypothesis in Python, fast-check in JavaScript, and so on) systematically generates the nulls, empties and extreme sizes in his arsenal. And if you want tools for the concurrency and load angle, there&#39;s k6 or JMeter.</li>
+<li>👺 <strong>At a lot of companies, the Ugly&#39;s last name is Sonar.</strong> The SonarQube <em>quality gate</em> is a binary verdict, passed or failed, which is basically an <code>APROBADO_POR_EL_FEO</code>. The same casting agency also sends over linters in strict mode, Semgrep, ArchUnit (which audits architecture rules as if they were tests)... and the classic actor for the part: the good old human pull request reviewer.</li>
+<li>⭐ <strong>Even the Sheriff has a stunt double.</strong> A CI pipeline (Jenkins, GitHub Actions and friends) can end up orchestrating the whole flow based on each character&#39;s results, as long as those results are reasonably deterministic.</li>
+</ul>
+<p>Looking at the list, you&#39;ll notice these are just the roles that have always existed: architect, developer, QA, reviewer. All we did was give this automation a name, but it&#39;s still the same cast every serious team already had.</p>
+<p>One advantage of using some of these tools for the roles is that the actors who don&#39;t use AI are <strong>deterministic</strong>. Same input, same verdict, every time, which saves us hallucinations and tokens. And a role doesn&#39;t have to be played by a single actor, either: nothing stops you from casting a Bad who&#39;s really a whole gang, an LLM agent, a fuzzer and a property-based suite all working together, or an Ugly who&#39;s Sonar plus an agent that interprets whatever falls below a warning. In those cases, the role&#39;s verdict is the verdict of the group, so the output is still <code>SOBREVIVIO_AL_MALO</code> as long as nobody manages to break anything.</p>
+<p>In the end, the pattern only asks three things of each role: that it <strong>exists</strong>, that it&#39;s <strong>isolated from whoever implements</strong> and that it <strong>delivers a clear verdict</strong>.</p>
+<p>After all that, let&#39;s look at <strong>my</strong> personal cast for working with Claude Code. Every role is played by an LLM agent, with a Sheriff orchestrating. So this is a reference implementation, set up for one particular workflow. Feel free to copy it if it fits, but you&#39;re completely free to tweak every step. Also, I wrote the prompts in Spanish, so that none of the tricky parts are left open to interpretation because of a translation slip on my end. Like everything else here, write yours in whatever language you prefer.</p>
+<h2>Welcome to Code City: implementing the GBU pattern in Claude Code</h2>
+<p>Now it&#39;s time to get off the horse. The pattern lives in a handful of markdown files you can copy into any project. You&#39;ll find them all in the <a href="https://github.com/jafs/gbu">gbu repository</a>.</p>
+<pre><code class="language-text">your-project/
+└── .claude/
+    ├── agents/        # feo.md, malo.md  (the isolated subagents)
+    └── commands/      # gbu.md, listo.md, bueno.md, feo.md, malo.md
+</code></pre>
+<p>There&#39;s nothing to compile or configure: Claude Code automatically loads the files in <code>commands/</code> as slash commands and the ones in <code>agents/</code> as subagents. The commands keep their Spanish names (<em>listo</em> is the Brains, <em>bueno</em> the Good, <em>malo</em> the Bad and <em>feo</em> the Ugly), and the cast ends up like this:</p>
+<table>
+<thead>
+<tr>
+<th>Character</th>
+<th>Command</th>
+<th>Role</th>
+<th>How it runs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>⭐ The Sheriff</td>
+<td><code>/gbu</code></td>
+<td>Orchestrates the whole pattern</td>
+<td>Main agent</td>
+</tr>
+<tr>
+<td>🥸 The Brains</td>
+<td><code>/listo</code></td>
+<td>Turns the task into an incremental plan (<code>PLAN.md</code>)</td>
+<td>Role the Sheriff takes on, only at the start</td>
+</tr>
+<tr>
+<td>🤠 The Good</td>
+<td><code>/bueno</code></td>
+<td>Implements the next step and leaves the tests green</td>
+<td>Role the Sheriff takes on, with full context</td>
+</tr>
+<tr>
+<td>🌵 The Bad</td>
+<td><code>/malo</code></td>
+<td>Adversarial QA: tries to break the implementation</td>
+<td><strong>Isolated subagent</strong>, starts from scratch</td>
+</tr>
+<tr>
+<td>👺 The Ugly</td>
+<td><code>/feo</code></td>
+<td>Strict auditor: rejects any deviation</td>
+<td><strong>Isolated subagent</strong>, starts from scratch</td>
+</tr>
+</tbody></table>
+<p>The Brains and the Good are roles the Sheriff himself plays, with all the context of the session: whoever implements needs to know everything. But the Bad and the Ugly are subagents that start without that context: they haven&#39;t seen the implementation or the conversation that produced it. All they have is the plan and the code on disk.</p>
+<p>The central artifact is <code>PLAN.md</code>, with four sections: <strong>Task</strong> (the expected behavior), <strong>Context</strong> (the project conventions that shape the implementation), <strong>Execution mode</strong> (more on that in a second) and <strong>Steps</strong> (checkboxes). A checked box means that step is done.</p>
+<p>I added the <strong>Execution mode</strong> section, which the pattern doesn&#39;t say anything about, because depending on the case I sometimes trust an automatic commit (test projects, mini PoCs and so on), and other times I&#39;d rather take a look, even a quick one, at everything that was generated before pushing it. So the first time <code>/gbu</code> starts a plan, the Sheriff asks you what to do when each step closes.</p>
+<h2>The flow, phase by phase</h2>
+<pre><code class="language-text">PHASE 0 (only once)
+  🥸 The Brains analyzes the project and the team agreements
+     and writes PLAN.md: Task + Context + Steps with checkboxes
+  ⭐ The Sheriff asks you for the Execution mode and notes it in the plan
+
+For each pending step in the plan:
+
+  PHASE 1 — 🤠 The Good implements the step and leaves the suite green
+     │
+     │   (shortcut: if the diff only has comments, tests or automatic
+     │    formatting, the Sheriff skips the phases that add nothing)
+     │
+  PHASE 2 — 🌵 The Bad (subagent) attacks the changes: nulls, limits,
+     │     corrupt data, concurrency... His tests stay in the
+     │     suite as regression tests.
+     │       ├─ SOBREVIVIO_AL_MALO ──► carry on
+     │       ├─ failure report ──► the Good fixes everything in one
+     │       │    pass and the Bad verifies (max. 3 runs)
+     │       └─ 3 runs without surviving ──► whatever&#39;s left is
+     │            logged as technical debt and the step carries on
+     │
+  PHASE 3 — 👺 The Ugly (subagent) audits against the plan and conventions
+     │       ├─ APROBADO_POR_EL_FEO ──► carry on
+     │       └─ Deviation Report ──► the Good fixes it and the Ugly
+     │            verifies (max. 3 runs)
+     │
+  End of step — box checked in PLAN.md, then whatever the
+                Execution mode says: commit, push or stay staged
+
+When no steps are left: COMPLETED SUCCESSFULLY
+</code></pre>
+<p>Each run of <code>/gbu</code> moves the plan forward step by step, and a step only closes once the Bad has said exactly <code>SOBREVIVIO_AL_MALO</code> (or whatever he couldn&#39;t break has been logged as debt, more on that later) and then the Ugly has said exactly <code>APROBADO_POR_EL_FEO</code>. If the Ugly rejects the work three times in a row, the Sheriff doesn&#39;t keep pushing blindly: he stops and asks you for help.</p>
+<h2>Day-to-day flows</h2>
+<p>With all the pieces on the table, let&#39;s see which hands you can play.</p>
+<p><strong>First run.</strong> There&#39;s no plan yet, so you pass the task to the command:</p>
+<pre><code class="language-text">claude
+&gt; /gbu We need a website that converts SI units to non-SI units...
+</code></pre>
+<p>The text after the command reaches the prompt through the <code>$ARGUMENTS</code> variable, which Claude Code fills in automatically. Since there&#39;s no <code>PLAN.md</code>, the Sheriff takes on the Brains, generates the plan, asks you for the Execution mode and chains the first Good → Bad → Ugly cycle. From then on, the Brains leaves the scene.</p>
+<p><code>$ARGUMENTS</code> takes any way of pointing at the task:</p>
+<ul>
+<li><strong>Free text</strong>: <code>/gbu Add a dark mode to the website</code></li>
+<li><strong>A spec file</strong>: <code>/gbu Implement the spec in specs/converter.md</code>. This plugs straight into the SDD approach from <a href="/articles/en/posts/20260517.html">From Vibe Coding Chaos to Architectural Rigor</a>: the versioned <code>specs/</code> folder is the natural input for the Brains.</li>
+<li><strong>An issue</strong>: <code>/gbu Start with the story at https://github.com/org/repo/issues/123</code>. The Brains will read it with whatever tools he has available.</li>
+</ul>
+<p>And once the plan exists, the arguments can also steer the Sheriff: a path to a different plan file, a specific step to start from, or &quot;just one step&quot; so he runs one and stops. None of this is part of the pattern. It&#39;s basically there to make the command nicer to use.</p>
+<h3>Later runs</h3>
+<p>The plan already exists, so a bare <code>/gbu</code> is enough: it checks which step the last run stopped at, skips the planning and goes after the first unchecked box. You can stop and restart whenever you like, because with the plan on disk the state doesn&#39;t live in the conversation.</p>
+<h3>The cautious version for big tasks</h3>
+<p>My advice is to run <code>/listo &lt;task&gt;</code> on its own first, and once it&#39;s done, <strong>review the plan yourself</strong>, since that&#39;s the cheapest moment in the whole movie to correct course. Once everything&#39;s reviewed, you can launch <code>/gbu</code>, which will see there&#39;s a plan and start with the first step.</p>
+<h3>The individual pieces</h3>
+<p>The way the code is set up, you can run each character separately: <code>/bueno</code> implements the next step without verification, <code>/malo</code> runs just the attack on the current changes and <code>/feo</code> only does the audit. That&#39;s handy for bringing the pattern back in when you&#39;re halfway through a task you started by hand.</p>
+<h2>Quirks of this implementation</h2>
+<p>The implementation carries a few decisions of its own that piled up from using it every day, each one born from a specific problem, not from a bout of architectitis. I&#39;m telling you about them in case they&#39;re useful, and so you know exactly what to change if they don&#39;t fit.</p>
+<ol>
+<li><strong>Git staging marks the border between steps</strong>: Whatever&#39;s approved gets staged, so the rest of the changes are the step in progress. That way the verifiers never re-audit work that&#39;s already been validated: they only look at the unstaged diff.</li>
+<li><strong>An effort budget in proportion to the change</strong>: After the first tests a somewhat troublesome pattern showed up: the verifiers would send in the whole cavalry for a three-line change. A role with no limits scales its effort to its own ambition. So the Sheriff &quot;measures&quot; the diff before sending anyone in and tells them the size in their orders.</li>
+<li><strong>The Ugly has no shell, on purpose</strong>: His frontmatter (the agent&#39;s metadata block) declares <code>tools: Read, Grep, Glob</code> and that&#39;s it: he can&#39;t run tests, build or run git commands. He doesn&#39;t need to, either, since the Good and the Bad already made sure the code works. Taking the shell away keeps him from doing things that aren&#39;t his job and muddying his mission. So the Sheriff hands him the diff in a file, along with the test, lint, build and type-check numbers the Good wrote down. He also runs on a faster model (<code>model: sonnet</code> in his frontmatter), since he doesn&#39;t need as much horsepower as the Brains, the Good and the Bad.</li>
+<li><strong>The snapshot patrol</strong>: The Bad is forbidden from touching production code: he attacks by writing tests, not by editing lines. But we all know an LLM sometimes hallucinates and skips its constraints. So the Sheriff, like a good lawman, makes sure the Bad doesn&#39;t break the law by saving a snapshot of the production diff before sending him in and comparing it when he&#39;s done. You could say he lets him work out how to crack the safe, but not lay a finger on it (this Sheriff is counting the days to retirement and doesn&#39;t want any trouble).</li>
+<li><strong>Debt doesn&#39;t get lost</strong>: What if the Bad uses up his three attempts and keeps finding bugs? In my implementation that doesn&#39;t block anything. Whatever&#39;s left, along with his <em>observations</em> (the findings that don&#39;t block, either because the domain type declares them impossible or because fixing them goes beyond the step), is written to a <code>TECHNICAL_DEBT.md</code> to tackle later, his tests are marked as skipped (never deleted) with a reference to the entry, and the step moves on to the audit. The reasoning is that a persistent rejection from the Ugly almost always means an ambiguous spec that only you can sort out, so that&#39;s where the Sheriff does put his foot down; but the Bad&#39;s chronic failures tend to be edge cases that aren&#39;t worth blocking the whole plan for. You can change this and make the Bad block too. It&#39;s one paragraph in the Sheriff&#39;s prompt.</li>
+<li><strong>Aggregated reports, scoped verifications</strong>: The Bad and the Ugly finish their full pass and hand over every finding at once, so there&#39;s one list of fixes per iteration instead of stopping at the first failure. When they come back in after a fix, they only check the previous report and whatever the fix touched, without rerunning the whole battery. And if a fix the Ugly asked for changes behavior, the Bad comes back like a villain out for revenge for one single, scoped check; anything he finds there is logged as debt instead of reopening the cycle. If we let the Bad do his usual job, the fixes the Ugly suggests could keep the Bad going forever.</li>
+<li><strong>Regression tests are verified by mutation</strong>: Every fix the Good makes has to be covered by a test that he verifies himself by breaking the line he just fixed, by hand: if the test doesn&#39;t fail, the test is no good. Restore it and move on. It costs a few seconds and saves you from a green test that isn&#39;t guarding anything.</li>
+<li><strong>The Brains has a review mode</strong>: The pattern says the Brains comes in once and leaves. But the implementation adds an exception for when <code>PLAN.md</code> exists but doesn&#39;t meet the contract (it&#39;s missing the task, the context or the steps). This covers hand-written plans that leave something out.</li>
+</ol>
+<h2>The Sheriff&#39;s shortcuts</h2>
+<p>We already saw that the Sheriff can&#39;t wait to retire, so there are times he&#39;d rather skip the paperwork. For example, if the step only changes comments, what&#39;s the Bad going to do? However badly written a comment is, it won&#39;t return a 500. So before calling in the verifiers, the Sheriff takes a look at the changes and decides whether there&#39;s a shortcut:</p>
+<ol>
+<li><strong>Only comments or documentation</strong>: The Bad sits this one out, since there&#39;s no behavior to break. The Ugly sits it out too, as long as the comments don&#39;t document public contracts.</li>
+<li><strong>Only tests, no production code</strong>: The Bad stays out here as well, since there&#39;s no new implementation to attack. The Ugly, however, always comes in, because tweaking a test so it passes with an assertion that breaks the domain is just a disguise for dodging trouble.</li>
+<li><strong>Only automatic formatting</strong>: in other words, the output of a prettier or a linter. Both stay out, since in principle these are style changes that shouldn&#39;t touch the semantics of the code.</li>
+<li><strong>Purely cosmetic assets</strong>: CSS, images and so on. The Bad stays out here too, he&#39;s not there to critique color palettes. The Ugly does come in, because if, say, the spec talks about a dark mode, the CSS has to match.</li>
+</ol>
+<p>The bottom line: if the diff makes the shortcut obvious, we take it. If there&#39;s too much fog to see the end of the trail, we run the full flow.</p>
+<h2>When things go sideways</h2>
+<p>I don&#39;t think there&#39;s a western where nobody fires a shot. So here&#39;s a list of some of the less happy endings, and what you could do in each:</p>
+<ul>
+<li><strong>The Bad won&#39;t stop finding bugs</strong>: after the third run, remember that whatever&#39;s left gets logged in <code>TECHNICAL_DEBT.md</code> and the flow carries on. When the step closes, you should review that debt:<ul>
+<li>If they&#39;re real bugs, decide what should happen, write it in the plan and re-enable the tests that were skipped.</li>
+<li>If they&#39;re cases your domain declares impossible, leave them logged and sleep easy.</li>
+</ul>
+</li>
+<li><strong>The Ugly rejects three times in a row</strong>: this almost always means the spec is ambiguous and the Good and the Ugly read it differently. Here the Sheriff does stop and ask for help. The fix is to clear up the ambiguity in the &quot;Task&quot; or &quot;Context&quot; section and run <code>/gbu</code> again.</li>
+<li><strong>The session cuts out in the middle of a step</strong>: the persistent state is <code>PLAN.md</code> plus git. The unchecked box tells you the step didn&#39;t finish. You can run <code>/gbu</code> again and tell it step X was left halfway.</li>
+<li><strong>The plan turns out to be wrong halfway through</strong>: at the end of the day, you&#39;re the Sheriff&#39;s boss. Edit the plan by hand or ask <code>/listo</code> to replan what&#39;s left. Remember that in the ideal flow the Brains &quot;only comes in once&quot;, but in this case the plan was wrong.</li>
+<li><strong>The steps come out too big</strong>: ask for it explicitly in the task (&quot;steps that touch fewer than X files&quot;) or edit the plan to spell out how small each step should be. A step should leave the project working, whether it&#39;s a complete feature or new domain entities that can be committed on their own.</li>
+</ul>
+<h2>Wrapping up</h2>
+<p>We started with three agents who cordially hated each other, and now the Sheriff&#39;s office is packed to the rafters, so you go from doing all the work to being a plain analyst who reviews the plan and decides how much to delegate each time a step closes.</p>
+<p>The code for my specific Claude Code implementation is in the <a href="https://github.com/jafs/gbu">GBU repository</a>. And if you adapt it to your favorite tool or find that some character needs a firmer hand, tell me on LinkedIn or Instagram: in the Wild West of software there&#39;s always room for one more stranger in town.</p>
+<p>Also remember this isn&#39;t just for programming. Any task you hand off to an LLM can be run through this pattern, so you don&#39;t have to take a leap of faith every time a step finishes.</p>
+<p>I hope GBU helps you get more out of automation in your projects and trust LLMs a bit more when you hand them the work.</p>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS ONE IS STILL BEING WRITTEN</strong><p>All of this is turning into a book: <a href="/books/en/ai-zombie.html" data-umami-event="book-callout" data-umami-event-book="ia" data-umami-event-lang="en"><strong>AI-Assisted Development in a Zombie Apocalypse</strong></a>, the third in the series. I'm still writing the Spanish edition, and the English one comes after it. If you want to hear when it ships, <a href="https://www.amazon.es/stores/author/B0HHVXPHC5" data-umami-event="follow-author" data-umami-event-from="callout"><strong>follow the author on Amazon</strong></a>: the shelter doesn't send email, but Amazon does.</p></div>
+    </article>
+  </main>
+  <footer class="pie">
+  <nav aria-label="Social">
+    <a href="https://www.linkedin.com/in/joseafs/" target="_blank" rel="noopener noreferrer">[ linkedin ]</a>
+    <a href="https://www.youtube.com/@jafsdeveloper" target="_blank" rel="noopener noreferrer">[ youtube ]</a>
+    <a href="https://www.instagram.com/jafs_developer/" target="_blank" rel="noopener noreferrer">[ instagram ]</a>
+    <a href="https://github.com/jafs" target="_blank" rel="noopener noreferrer">[ github ]</a>
+    <a href="https://ko-fi.com/joseafs" target="_blank" rel="noopener noreferrer" data-umami-event="kofi" data-umami-event-from="pie">[ ko-fi ]</a>
+    <a href="/articles/en/feed.xml">[ rss ]</a>
+  </nav>
+  <span class="cursor">© 2025 José Antonio Fuentes Santiago · end of transmission</span>
+</footer>
+
+</div></div>
+  <script src="/js/highlight.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/lang.js"></script>
+</body>
+</html>

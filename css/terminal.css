@@ -167,6 +167,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; color: var(--fosforo-vivo); letter-spa
 .articulo h3::before { content: "### "; color: var(--fosforo-tenue); }
 .articulo .fecha-articulo { margin-block: 0 2em; font-size: 12px; color: var(--fosforo-tenue); }
 .articulo .fecha-articulo::before { content: "> publicado: "; }
+.articulo .fecha-articulo:lang(en)::before { content: "> published: "; }
 .articulo a { text-decoration: underline; text-decoration-color: var(--linea-viva); text-underline-offset: 3px; }
 .articulo a:hover { text-decoration-color: var(--fosforo-vivo); }
 .articulo :not(pre) > code { background: var(--relleno); border: 1px solid var(--linea); border-radius: 3px; padding: .1em .35em; font-weight: 500; }
@@ -244,3 +245,12 @@ h1, h2, h3 { margin: 0; font-weight: 600; color: var(--fosforo-vivo); letter-spa
   .cursor::after { animation: none; }
   .miniatura img, .articulo img.ampliable { transition: none; }
 }
+
+/* ---------------------------------------------------------------- aviso de idioma (ámbar): libros y artículos, lógica en js/lang.js */
+.aviso-idioma { border: 1px dashed var(--ambar); border-radius: 6px; background: var(--ambar-fondo); color: var(--ambar); text-shadow: none; padding: 12px 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.aviso-idioma p { margin: 0; flex: 1 1 320px; }
+.aviso-idioma .acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+.boton-ambar { border: 1px solid var(--ambar); border-radius: 4px; padding: 5px 12px; color: var(--ambar); }
+.boton-ambar:hover { filter: brightness(1.15); text-decoration: none; }
+.boton-ambar.principal { background: var(--ambar); color: #1a1206; font-weight: 600; }
+button.boton-ambar { font: inherit; background: none; cursor: pointer; }

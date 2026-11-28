@@ -32,6 +32,9 @@
 
   <!-- Canonical & RSS -->
   <link rel="canonical" href="https://jafs.es/articles/posts/20260221.html" />
+  <link rel="alternate" hreflang="es" href="https://jafs.es/articles/posts/20260221.html" />
+  <link rel="alternate" hreflang="en" href="https://jafs.es/articles/en/posts/20260221.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jafs.es/articles/posts/20260221.html" />
   <link rel="alternate" type="application/rss+xml" title="JAFS" href="/feed.xml" />
 
   <!-- Favicons -->
@@ -61,6 +64,10 @@
   "description": "Imaginemos que estamos en pleno apocalipsis zombi. Tu grupo de supervivientes ha encontrado refugio en una vieja central eléctrica abandonada, pero la situac...",
   "url": "https://jafs.es/articles/posts/20260221.html",
   "inLanguage": "es",
+  "workTranslation": {
+    "@type": "Article",
+    "@id": "https://jafs.es/articles/en/posts/20260221.html"
+  },
   "datePublished": "2026-02-22T12:30:00.000Z",
   "image": "https://jafs.es/images/ddd.webp"
 }
@@ -89,9 +96,16 @@
   </div>
 </header>
 
+  <section id="aviso-idioma" class="aviso-idioma" role="status" hidden>
+    <p><b>EN:</b> This terminal is showing the Spanish version, but your browser prefers English. Switch to the English version? This device will remember your choice.</p>
+    <div class="acciones">
+      <a class="boton-ambar principal" id="aviso-si" href="/articles/en/posts/20260221.html" hreflang="en">Switch to English</a>
+      <button class="boton-ambar" type="button" id="aviso-no">Stay in Spanish</button>
+    </div>
+  </section>
   <main>
     <article class="articulo prose caja">
-      <h1>DDD en un apocalipsis zombi. Parte 1</h1><p class="fecha-articulo">22-02-2026</p><p>Imaginemos que estamos en pleno apocalipsis zombi. Tu grupo de supervivientes ha encontrado refugio en una vieja central eléctrica abandonada, pero la situación es crítica: hay que gestionar refugios, coordinar reabastecimientos, controlar infecciones y tomar decisiones que pueden significar vida o muerte. Decides crear un sistema para ayudar a gestionar todo esto.</p>
+      <h1>DDD en un apocalipsis zombi. Parte 1</h1><p class="fecha-articulo">22-02-2026 · <a href="/articles/en/posts/20260221.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">[ read in English ]</a></p><p>Imaginemos que estamos en pleno apocalipsis zombi. Tu grupo de supervivientes ha encontrado refugio en una vieja central eléctrica abandonada, pero la situación es crítica: hay que gestionar refugios, coordinar reabastecimientos, controlar infecciones y tomar decisiones que pueden significar vida o muerte. Decides crear un sistema para ayudar a gestionar todo esto.</p>
 <p>Meses después, el sistema funciona, pero hay un problema: cada vez que el líder del grupo (nuestro &quot;experto de negocio&quot;) pide un cambio, tú y tu equipo os perdéis en traducciones. Él habla de &quot;supervivientes en cuarentena&quot;, tú piensas en <code>user.status = 3</code>. Él menciona &quot;refugio en capacidad crítica&quot;, tú ves <code>shelter.count &gt;= shelter.max</code>. El código funciona, pero nadie entiende realmente qué hace sin abrir cada archivo y desentrañar la lógica. Y en un apocalipsis zombi, perder tiempo tratando de entender el código puede costarte la vida.</p>
 <p>Este es exactamente el tipo de problema que <strong>Domain-Driven Design</strong> vino a resolver. Y no, <strong>DDD no es una arquitectura</strong> ni un framework mágico que instalas con npm. Es una filosofía de desarrollo que propone algo radical y a la vez obvio: el código debe ser un espejo fiel de cómo funcionan las cosas en el mundo real del negocio (o en nuestro caso, del apocalipsis).</p>
 <p>La idea la plasmó <strong>Eric Evans</strong> en 2003 en su libro <a href="https://amzn.to/4kT4iaG">Domain-Driven Design: Tackling Complexity in the Heart of Software</a>, y aunque ya han pasado más de dos décadas, la premisa sigue siendo igual de potente: si el líder de supervivientes y el desarrollador miran el modelo del sistema, ambos deberían ver lo mismo. Mismos conceptos, mismas palabras, mismas reglas.</p>
@@ -453,5 +467,6 @@ console.log(electricShelter.getSupplies());
 </div></div>
   <script src="/js/highlight.min.js"></script>
   <script src="/js/main.js"></script>
+  <script src="/js/lang.js"></script>
 </body>
 </html>

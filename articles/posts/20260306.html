@@ -32,6 +32,9 @@
 
   <!-- Canonical & RSS -->
   <link rel="canonical" href="https://jafs.es/articles/posts/20260306.html" />
+  <link rel="alternate" hreflang="es" href="https://jafs.es/articles/posts/20260306.html" />
+  <link rel="alternate" hreflang="en" href="https://jafs.es/articles/en/posts/20260306.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jafs.es/articles/posts/20260306.html" />
   <link rel="alternate" type="application/rss+xml" title="JAFS" href="/feed.xml" />
 
   <!-- Favicons -->
@@ -61,6 +64,10 @@
   "description": "En la primera parte establecimos los cimientos: el lenguaje ubicuo que hace que la líder del grupo y el desarrollador hablen el mismo idioma, los Bounded Con...",
   "url": "https://jafs.es/articles/posts/20260306.html",
   "inLanguage": "es",
+  "workTranslation": {
+    "@type": "Article",
+    "@id": "https://jafs.es/articles/en/posts/20260306.html"
+  },
   "datePublished": "2026-03-06T18:30:00.000Z",
   "image": "https://jafs.es/images/ddd-3.webp"
 }
@@ -98,9 +105,16 @@
   </div>
 </header>
 
+  <section id="aviso-idioma" class="aviso-idioma" role="status" hidden>
+    <p><b>EN:</b> This terminal is showing the Spanish version, but your browser prefers English. Switch to the English version? This device will remember your choice.</p>
+    <div class="acciones">
+      <a class="boton-ambar principal" id="aviso-si" href="/articles/en/posts/20260306.html" hreflang="en">Switch to English</a>
+      <button class="boton-ambar" type="button" id="aviso-no">Stay in Spanish</button>
+    </div>
+  </section>
   <main>
     <article class="articulo prose caja">
-      <h1>DDD en un apocalipsis zombi. Parte 3</h1><p class="fecha-articulo">06-03-2026</p><p>En la <a href="/articles/posts/20260221.html">primera parte</a> establecimos los cimientos: el <strong>lenguaje ubicuo</strong> que hace que la líder del grupo y el desarrollador hablen el mismo idioma, los <strong>Bounded Contexts</strong> para que Sanidad, Logística y Comando no se pisen entre sí, y los <strong>Agregados</strong> que actúan como guardián en la puerta del refugio. En la <a href="/articles/posts/20260228.html">segunda parte</a> conectamos ese núcleo con el exterior: <strong>Servicios de Dominio</strong> para lógica que involucra a varios actores, <strong>Repositorios</strong> que mantienen el dominio ajeno a la base de datos, la <strong>capa de Aplicación</strong> como directora de orquesta y los <strong>Eventos de Dominio</strong> que permiten que todo el sistema reaccione sin dependencias directas.</p>
+      <h1>DDD en un apocalipsis zombi. Parte 3</h1><p class="fecha-articulo">06-03-2026 · <a href="/articles/en/posts/20260306.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">[ read in English ]</a></p><p>En la <a href="/articles/posts/20260221.html">primera parte</a> establecimos los cimientos: el <strong>lenguaje ubicuo</strong> que hace que la líder del grupo y el desarrollador hablen el mismo idioma, los <strong>Bounded Contexts</strong> para que Sanidad, Logística y Comando no se pisen entre sí, y los <strong>Agregados</strong> que actúan como guardián en la puerta del refugio. En la <a href="/articles/posts/20260228.html">segunda parte</a> conectamos ese núcleo con el exterior: <strong>Servicios de Dominio</strong> para lógica que involucra a varios actores, <strong>Repositorios</strong> que mantienen el dominio ajeno a la base de datos, la <strong>capa de Aplicación</strong> como directora de orquesta y los <strong>Eventos de Dominio</strong> que permiten que todo el sistema reaccione sin dependencias directas.</p>
 <p>Pero hay tres preguntas que todavía están en el aire: ¿qué pasa cuando una sola transacción no basta para coordinar una evacuación completa? ¿Cuáles son los errores más graves que puedes cometer implementando DDD, y cómo los evitas? ¿Y cómo pruebas que todas esas piezas funcionan de verdad antes de que llegue la horda?</p>
 <p>En esta tercera entrega veremos: <strong>consistencia y Sagas</strong>, los <strong>antipatrones</strong> que más daño hacen en producción, y <strong>testing</strong> del dominio.</p>
 <p><img src="/images/20260306/ddd-parte3-portada.webp" alt="Centro de mando coordinando la evacuación"></p>
@@ -440,5 +454,6 @@ describe(&quot;InfectionSpreadService - Cálculo de riesgo&quot;, () =&gt; {
 </div></div>
   <script src="/js/highlight.min.js"></script>
   <script src="/js/main.js"></script>
+  <script src="/js/lang.js"></script>
 </body>
 </html>

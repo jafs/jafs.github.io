@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DDD in a Zombie Apocalypse: Frequently Asked Questions — JAFS</title>
+  <meta name="description" content="In the previous installments we started by building the shelter's vocabulary with the ubiquitous language and ended up with more advanced patterns like the O..." />
+  <meta name="author" content="José Antonio Fuentes Santiago" />
+  <meta name="keywords" content="José Antonio Fuentes Santiago, JAFS, Programming, DDD" />
+  <meta name="article:published_time" content="2026-04-02T00:00:00.000Z" />
+  
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://jafs.es/articles/en/posts/20260402.html" />
+  <meta property="og:title" content="DDD in a Zombie Apocalypse: Frequently Asked Questions" />
+  <meta property="og:description" content="In the previous installments we started by building the shelter's vocabulary with the ubiquitous language and ended up with more advanced patterns like the O..." />
+  <meta property="og:site_name" content="JAFS" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://jafs.es/images/ddd-faq.webp" />
+  
+  <meta property="article:published_time" content="2026-04-02T00:00:00.000Z" />
+  
+  <meta property="article:author" content="José Antonio Fuentes Santiago" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DDD in a Zombie Apocalypse: Frequently Asked Questions" />
+  <meta name="twitter:description" content="In the previous installments we started by building the shelter's vocabulary with the ubiquitous language and ended up with more advanced patterns like the O..." />
+  <meta name="twitter:image" content="https://jafs.es/images/ddd-faq.webp" />
+  
+
+  <!-- Canonical & RSS -->
+  <link rel="canonical" href="https://jafs.es/articles/en/posts/20260402.html" />
+  <link rel="alternate" hreflang="es" href="https://jafs.es/articles/posts/20260402.html" />
+  <link rel="alternate" hreflang="en" href="https://jafs.es/articles/en/posts/20260402.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jafs.es/articles/posts/20260402.html" />
+  <link rel="alternate" type="application/rss+xml" title="JAFS" href="/articles/en/feed.xml" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="stylesheet" href="/css/dist.css">
+  <link rel="stylesheet" href="/css/github-dark.min.css">
+  <link rel="stylesheet" href="/css/terminal.css">
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "DDD in a Zombie Apocalypse: Frequently Asked Questions",
+  "author": {
+    "@type": "Person",
+    "name": "José Antonio Fuentes Santiago"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "José Antonio Fuentes Santiago"
+  },
+  "description": "In the previous installments we started by building the shelter's vocabulary with the ubiquitous language and ended up with more advanced patterns like the O...",
+  "url": "https://jafs.es/articles/en/posts/20260402.html",
+  "inLanguage": "en",
+  "translationOfWork": {
+    "@type": "Article",
+    "@id": "https://jafs.es/articles/posts/20260402.html"
+  },
+  "datePublished": "2026-04-02T00:00:00.000Z",
+  "image": "https://jafs.es/images/ddd-faq.webp"
+}
+  </script>
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="56549d62-265c-4a48-886d-5538b68e16ed"></script>
+</head>
+<body>
+<div class="crt"><div class="envoltorio">
+  <header class="cabecera">
+  <a href="/" class="marca" title="José Antonio Fuentes Santiago" aria-label="José Antonio Fuentes Santiago, home">
+    <img src="/images/logo-mini.webp" alt="" width="40" height="40" />
+    <span><span class="marca-nombre">JAFS</span><span class="marca-sub">José Antonio Fuentes Santiago</span></span>
+  </a>
+  <div class="controles">
+    <nav class="menu" aria-label="Main">
+      <a href="/index.html" class="">home</a>
+      <a href="/articles/en/" class="activo">articles</a>
+      <a href="/books/en/" class="">books</a>
+      <a href="/about.html" class="">about (es)</a>
+    </nav>
+    <form action="/search.html" method="get" class="buscar" role="search">
+      <label for="buscar-cabecera">grep</label>
+      <input type="search" id="buscar-cabecera" name="q" placeholder="search..." aria-label="Search articles (Spanish)" />
+    </form>
+  </div>
+</header>
+
+  <main>
+    <article class="articulo prose caja">
+      <h1>DDD in a Zombie Apocalypse: Frequently Asked Questions</h1><p class="fecha-articulo">2026-04-02 · <a href="/articles/posts/20260402.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><p>In the previous installments we started by building the shelter&#39;s vocabulary with the <a href="/articles/en/posts/20260221.html">ubiquitous language</a> and ended up with more advanced patterns like the <a href="/articles/en/posts/20260322.html">Outbox pattern</a>. It&#39;s been an intense ride, but before we close the shelter door, it&#39;s time to answer the questions that always come up when you try to apply all this to a real project. We&#39;ll also go through a checklist and a short guide to help you decide when DDD makes sense and when it doesn&#39;t.</p>
+<h2>How do I know if something is a Value Object or an Entity?</h2>
+<p>If you&#39;re not sure, use the <strong>substitution test</strong>. Ask yourself: can I replace this object with an identical one without anything happening?</p>
+<ul>
+<li><strong>Value Object</strong>: only its attributes matter. If you&#39;ve got a can of tuna, you don&#39;t care which can it is, as long as it&#39;s tuna and weighs 100g. Swap it for an identical one and the system won&#39;t notice. What matters is <strong>what it is</strong>.</li>
+<li><strong>Entity</strong>: it has a history and an identity. You can&#39;t swap Ana for Borja just because they&#39;re the same age. Ana has her past, her relationships and her spot on the guard rotation. What matters is <strong>which one it is</strong>.</li>
+</ul>
+<p>In other words, if the object has an ID that identifies it over time, it&#39;s an Entity. If it&#39;s just a handful of data, it&#39;s a Value Object.</p>
+<p>A few examples:</p>
+<ul>
+<li>A <strong>walkie-talkie</strong>: it depends. If all you need to know is &quot;we have 3 working walkies&quot;, it&#39;s a VO. If you assign each walkie to a person, with a serial number and a repair history, it&#39;s an Entity.</li>
+<li>A <strong>food ration</strong>: almost always a value object. Nobody cares whether you eat this 100g can of tuna or another one just like it, only <em>how many</em> are left.</li>
+<li>A <strong>scouting mission</strong>: an entity. It has state that changes over time, people assigned to it, and things that happen to <em>that mission</em> in particular.</li>
+</ul>
+<h2>When does logic go in the aggregate and when in a Domain Service?</h2>
+<p>If in doubt, check this little table:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Where it goes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Logic that changes the state of <strong>one</strong> aggregate</td>
+<td>A method on that aggregate</td>
+</tr>
+<tr>
+<td>Logic that involves <strong>several</strong> aggregates</td>
+<td>Domain Service</td>
+</tr>
+<tr>
+<td>A stateless calculation or rule that belongs to nobody</td>
+<td>Domain Service</td>
+</tr>
+</tbody></table>
+<p>Don&#39;t use services to &quot;hollow out&quot; your aggregates (not my best metaphor 😛). If the service does all the work and the aggregate only has getters and setters, you&#39;ve got an anemic model. The service should orchestrate, but the real logic (the business rules) has to stay protected inside your domain classes.</p>
+<h2>Do I always need to implement every DDD concept?</h2>
+<p>No. DDD is a toolbox, and you take out only what you need. You can have Entities and Value Objects without Sagas. You can use the ubiquitous language without implementing Domain Events. You can have Repositories without splitting into Bounded Contexts.</p>
+<p>Start with the ubiquitous language and aggregates with invariants. Add the rest when the problem calls for it. The extra complexity only pays off when it solves a real problem you already have, not one you might have someday.</p>
+<h2>How do I know if my aggregate is too big?</h2>
+<p>A typical mistake is trying to cram everything into the same place. To figure out whether you should split an aggregate, look at the invariants (remember, the rules that can&#39;t be broken).</p>
+<p>If a business rule only holds when data A and data B are saved in the same transaction, no matter what, they belong in the same aggregate.</p>
+<ul>
+<li>Example: you can&#39;t add a survivor if the shelter is full. The &quot;counter&quot; and the &quot;list&quot; have to go hand in hand, so they stay together.</li>
+<li>Counterexample: a survivor&#39;s medical history and the food supplies. When one changes, the other couldn&#39;t care less. Split them.</li>
+</ul>
+<p>If your aggregate has collections that are rarely modified together, or where a change in one part never affects the rules of another, that&#39;s a sign it can be split.</p>
+<h2>How do I integrate models from different contexts without coupling them?</h2>
+<p>When Logistics needs to know something only Medical knows, the temptation is to share the class. Don&#39;t. It&#39;ll wreck the isolation you worked so hard to build.</p>
+<p>Use the right tools so contexts can talk without getting coupled:</p>
+<ul>
+<li><strong>Domain events</strong>: Medical publishes <code>OutbreakDetected</code> with only the information other contexts need (the affected shelter, the people at risk). No internal medical objects.</li>
+<li><strong>DTOs</strong>: plain objects with no behavior that represent exactly what the producing context wants to expose.</li>
+<li><strong>Anti-corruption layer (ACL)</strong>: an adapter in the <em>consuming</em> context that translates what it receives into the local model. If Logistics receives events from Medical, the ACL turns them into logistics concepts, and the logistics model never learns anything about medical histories.</li>
+</ul>
+<p>When the consuming context has to understand the internal structure of the producing context, that&#39;s a clear sign you should switch to an ACL.</p>
+<h2>How do I know my domain design is right?</h2>
+<p>Here&#39;s a question to ask yourself: <strong>if verifying a domain business rule means spinning up a database or setting up infrastructure mocks, something&#39;s off</strong>. A pure domain shouldn&#39;t need anything external for its rules to be testable.</p>
+<p>If, say, the test for &quot;a full shelter rejects new survivors&quot; needs a real repository, that&#39;s because you&#39;ve moved the business logic out of the domain.</p>
+<h2>Can I use different databases in the same context?</h2>
+<p>Sure! What draws the line around a Bounded Context is the <strong>domain</strong>, not the persistence technology.</p>
+<p>A context (Bounded Context) is defined by language and business, not by technology. If you manage survivors with PostgreSQL for the data and Elasticsearch for searches, both repositories live in the same context because they talk about the same thing.</p>
+<p>That&#39;s why the repository interfaces live in the domain:</p>
+<pre><code class="language-typescript">// Domain - defines WHAT it needs, without knowing HOW
+interface SurvivorRepository {
+  save(survivor: Survivor): Promise&lt;void&gt;;
+}
+
+interface SurvivorSearchRepository {
+  searchBySymptoms(symptoms: string[]): Promise&lt;Survivor[]&gt;;
+}
+</code></pre>
+<p>And in infrastructure you have two different implementations, each with its own technology:</p>
+<pre><code class="language-typescript">// Implements saving
+class PostgresSurvivorRepository implements SurvivorRepository { ... }
+
+// Implements search by symptoms
+class ElasticSurvivorSearchRepository implements SurvivorSearchRepository { ... }
+</code></pre>
+<p>Both interfaces live in the same context because they serve the same domain model. The application layer uses each one on its own, depending on what each use case needs.</p>
+<p>The sign that something belongs in another context isn&#39;t that it uses &quot;a different technology&quot;. It&#39;s that it &quot;talks about different concepts or has a model that drifts away from the rest&quot;.</p>
+<h2>How do I know the system works before the horde shows up?</h2>
+<p>A system with Sagas and long-running processes can fail in ways that are very hard to see: a transfer that never finishes, a compensation that never runs, or an event that gets published but nobody processes. If you don&#39;t have everything under control, these failures show up too late, usually when zombies are already coming through the perimeter.</p>
+<p>That&#39;s what observability is: knowing what&#39;s going on inside the system before everything spins out of control.</p>
+<p>First, there&#39;s distributed tracing. To follow the whole flow when something goes wrong, use what&#39;s called a <strong>correlationId</strong>, which works like a case number for each process. If you pass it along through every command and event, you can later rebuild the whole route and see where it stopped.</p>
+<p>On the shelter&#39;s control panel, you should keep an eye on these metrics:</p>
+<ul>
+<li>How long each Saga takes to complete.</li>
+<li>How many end up in compensation.</li>
+<li>How many events are still waiting in the outbox.</li>
+<li>Which error types show up most often.</li>
+</ul>
+<p>You can also set up alerts for when a Saga gets stuck, when the compensation rate goes up or when the outbox queue keeps growing. Those cases mean something&#39;s wrong, and you&#39;ll want to look at it as soon as possible.</p>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>FURTHER READING</strong><p>Observability is a big topic. If you want to dig into it, <a href="https://amzn.to/4brsIF9"><strong>Observability Engineering</strong></a> by Charity Majors, Liz Fong-Jones and George Miranda is the most complete reference out there.</p></div></p>
+<h2>Quick DDD checklist</h2>
+<p>Before you sign off on your implementation, go through these points:</p>
+<h3>Language and communication</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Is there a glossary of domain terms shared by the whole team?</li>
+<li><input disabled="" type="checkbox"> Do the names in the code match exactly the ones the business experts use?</li>
+<li><input disabled="" type="checkbox"> Can you explain the code to someone from the business side without translating in your head?</li>
+</ul>
+<h3>Aggregates and business rules</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Do the aggregates have methods with business logic, not just getters/setters?</li>
+<li><input disabled="" type="checkbox"> Are the invariants protected in the aggregate root?</li>
+<li><input disabled="" type="checkbox"> Is it impossible to break the business rules from outside the aggregate?</li>
+</ul>
+<h3>Persistence and layer separation</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Are the repositories interfaces in the domain, implemented in infrastructure?</li>
+<li><input disabled="" type="checkbox"> Does the domain know nothing about SQL, MongoDB or any other persistence technology?</li>
+<li><input disabled="" type="checkbox"> Do the aggregates expose <code>toSnapshot()</code> and <code>reconstitute()</code> instead of individual getters?</li>
+<li><input disabled="" type="checkbox"> Can you switch databases without touching the domain?</li>
+</ul>
+<h3>Events and consistency</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Are events saved to the outbox in the same transaction as the aggregate&#39;s state?</li>
+<li><input disabled="" type="checkbox"> Are the event consumers idempotent?</li>
+<li><input disabled="" type="checkbox"> Are the command handlers idempotent (do they use a <code>commandId</code> to detect duplicates)?</li>
+<li><input disabled="" type="checkbox"> Do transfers between aggregates use eventual consistency instead of transactions that cross boundaries?</li>
+<li><input disabled="" type="checkbox"> Are invalid intermediate states (like the nomad survivor) modeled as explicit domain concepts?</li>
+<li><input disabled="" type="checkbox"> Do in-flight Sagas have their state persisted so they survive server restarts?</li>
+<li><input disabled="" type="checkbox"> Do you have traces and metrics to catch stuck Sagas or an unusual compensation rate?</li>
+</ul>
+<h3>Bounded Contexts</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Does each context have its own model and language?</li>
+<li><input disabled="" type="checkbox"> Are there clear contracts between contexts (events, DTOs, APIs)?</li>
+<li><input disabled="" type="checkbox"> Can you change one context without automatically breaking the others?</li>
+<li><input disabled="" type="checkbox"> Do you have contract tests to make sure events and DTOs don&#39;t break the consumers?</li>
+</ul>
+<h3>Tests</h3>
+<ul>
+<li><input disabled="" type="checkbox"> Do the tests check domain invariants, not implementation details?</li>
+<li><input disabled="" type="checkbox"> Can you test the domain without spinning up a database?</li>
+<li><input disabled="" type="checkbox"> Does every important business rule have at least one test?</li>
+<li><input disabled="" type="checkbox"> Do the Saga tests check that each event produces the right command?</li>
+<li><input disabled="" type="checkbox"> Do the Saga tests check that a failure triggers the right compensation?</li>
+</ul>
+<p>If you answered &quot;no&quot; to several of these, it may just be that you don&#39;t need every DDD tool. But watch out if you answered <code>no</code> to nearly all of them, because there&#39;s surely a zombie behind you while you think you&#39;re doing DDD.</p>
+<h2>When to use DDD (and when NOT to)</h2>
+<p>Not every system needs the engineering of a high-security shelter. A temporary lookout post, a stopover warehouse, a hideout for a single night: each scenario has its own needs and its own costs. Giving a simple CRUD the same architecture as a coordinated evacuation system makes about as much sense as installing decontamination airlocks in a treehouse: it&#39;ll cost you, it&#39;ll waste your time, and it might come down with the first gust of wind.</p>
+<p>DDD isn&#39;t a cure-all. It&#39;s a powerful tool, but remember: &quot;with great power comes great responsibility&quot;.</p>
+<p>Anyway, you don&#39;t need to go 100% DDD from day one. You can pick out the most complex parts of the domain, apply it there and leave the rest alone. Over time, you can evolve the system bit by bit as it grows and the problems show up.</p>
+<p>DDD is a philosophy, not a religion. Take what works for you and apply it where it makes sense.</p>
+<h3>Use DDD when...</h3>
+<ul>
+<li><strong>The domain is complex and keeps changing</strong>: interdependent business rules that change often. An insurance management system with hundreds of special cases, a financial trading platform with complex risk rules, or our zombie apocalypse with shelters, infections and coordinated evacuations.</li>
+<li><strong>There are valuable business rules to protect</strong>: if your application has logic that can&#39;t break under any circumstances, DDD gives you the mechanisms to guarantee it.</li>
+<li><strong>You work closely with domain experts</strong>: DDD works best when you can talk directly with the people who understand the business, and those conversations feed straight into the code. If you can&#39;t talk to the experts, building a ubiquitous language is pretty much impossible.</li>
+<li><strong>It&#39;s a long-term project</strong>: DDD has a learning curve that will slow you down at first. But if the project is going to live for many months, or even years, the investment pays off: the code is easier to maintain, new features fit in more naturally, and domain knowledge doesn&#39;t walk out the door when someone leaves the team.</li>
+</ul>
+<h3>DON&#39;T use DDD when...</h3>
+<ul>
+<li><strong>The domain is trivial</strong>: if your application is a form hooked up to a database with no complex rules, DDD is overkill. A well-built CRUD with Active Record (even if it&#39;s considered an antipattern) may well be the right answer, and there&#39;s nothing wrong with that.</li>
+<li><strong>You don&#39;t have access to domain experts</strong>: without working with the people who understand the business, you can&#39;t model it properly or build a shared language. Skip that and you&#39;ll start slipping assumptions into the ubiquitous language and introducing the wrong business rules.</li>
+<li><strong>You&#39;re building a prototype or a short-lived MVP</strong>: if you need to validate an idea quickly and don&#39;t know whether the project will survive, don&#39;t invest in DDD. Build the quick CRUD, validate the hypothesis, and if the project grows there&#39;ll be time to refactor toward a richer model. Even more so now that AI can help you refactor in very little time.</li>
+<li><strong>The team isn&#39;t ready</strong>: DDD requires a solid grasp of OOP, encapsulation and dependency inversion. Trying to apply it with a team that&#39;s still learning those basics is a recipe for chaos.</li>
+</ul>
+<h2>The shelter closes its doors (for now)</h2>
+<p>With this installment we wrap up the DDD in a Zombie Apocalypse series. Five articles later, we&#39;ve come a long way. If you&#39;ve made it this far, first of all, thank you. You now have the tools to make your code speak the language of the domain and survive production without spreading the Z virus.</p>
+<p>That said, some topics didn&#39;t make it into the articles, either because of length or complexity. They deserve their own space too.</p>
+<p>That&#39;s why I wrote <a href="/books/en/ddd-zombie.html"><strong>Domain-Driven Design in a Zombie Apocalypse</strong></a>, a book that works as an alternate story to the <a href="/books/en/programming-guide.html"><strong>Programming Guide for a Zombie Apocalypse</strong></a> and expands on everything we&#39;ve seen here. On the technical side, it covers the topics from the series plus everything that was left out.</p>
+<p>If you found the series useful, the book takes it a lot further.</p>
+<p>Remember: keep the doors locked and the code clean!</p>
+<p><strong>Other articles in the series</strong></p>
+<ul>
+<li><a href="/articles/en/posts/20260221.html">Part 1</a>: Ubiquitous language, bounded contexts, entities, value objects and aggregates.</li>
+<li><a href="/articles/en/posts/20260228.html">Part 2</a>: Domain services, repositories, the application layer and domain events.</li>
+<li><a href="/articles/en/posts/20260306.html">Part 3</a>: Sagas, antipatterns and tests.</li>
+<li><a href="/articles/en/posts/20260322.html">Part 4</a>: The Outbox pattern, eventual consistency between aggregates and the Snapshot pattern.</li>
+</ul>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS CONTINUES IN THE SHELTER</strong><p>If this left you wanting more architecture, <a href="/books/en/ddd-zombie.html" data-umami-event="book-callout" data-umami-event-book="ddd" data-umami-event-lang="en"><strong>Domain-Driven Design in a Zombie Apocalypse</strong></a> tells the whole story: entities, aggregates, bounded contexts, and a shelter that holds up as the project grows. In paperback and on Kindle, with a free sample if you want to look inside first.</p><p>To pick up where this article leaves off, the book has:</p><ul><li>Chapter 11, “Sagas”: the "Stuck sagas" section, with timeouts, retry limits and what context to store.</li><li>Chapter 14, “Event Storming”: the workshop phase by phase, from the wall to the code.</li><li>Appendix A, “When to use DDD (and when not to)”.</li><li>Appendix B, “DDD in other domains”: an online store, a streaming platform and a pharmaceutical company.</li><li>Appendix C, “Frequently asked questions”: more questions like the ones in this article.</li></ul></div>
+    </article>
+  </main>
+  <footer class="pie">
+  <nav aria-label="Social">
+    <a href="https://www.linkedin.com/in/joseafs/" target="_blank" rel="noopener noreferrer">[ linkedin ]</a>
+    <a href="https://www.youtube.com/@jafsdeveloper" target="_blank" rel="noopener noreferrer">[ youtube ]</a>
+    <a href="https://www.instagram.com/jafs_developer/" target="_blank" rel="noopener noreferrer">[ instagram ]</a>
+    <a href="https://github.com/jafs" target="_blank" rel="noopener noreferrer">[ github ]</a>
+    <a href="https://ko-fi.com/joseafs" target="_blank" rel="noopener noreferrer" data-umami-event="kofi" data-umami-event-from="pie">[ ko-fi ]</a>
+    <a href="/articles/en/feed.xml">[ rss ]</a>
+  </nav>
+  <span class="cursor">© 2025 José Antonio Fuentes Santiago · end of transmission</span>
+</footer>
+
+</div></div>
+  <script src="/js/highlight.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/lang.js"></script>
+</body>
+</html>

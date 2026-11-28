@@ -6,7 +6,7 @@
     <description>Articles on programming, software architecture, and AI-assisted development.</description>
     <language>en</language>
     <managingEditor>contact@jafs.es (José Antonio Fuentes Santiago)</managingEditor>
-    <lastBuildDate>Sat, 28 Nov 2026 18:49:28 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 18:57:52 GMT</lastBuildDate>
     <atom:link href="https://jafs.es/articles/en/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://jafs.es/favicon-96x96.png</url>
@@ -46,6 +46,56 @@
       <category>Programming</category>
       <category>SDD</category>
       <media:content url="https://jafs.es/images/20260517/SDD.webp" medium="image" />
+    </item>
+    <item>
+      <title>DDD in a Zombie Apocalypse: Frequently Asked Questions</title>
+      <link>https://jafs.es/articles/en/posts/20260402.html</link>
+      <guid isPermaLink="true">https://jafs.es/articles/en/posts/20260402.html</guid>
+      <description>In the previous installments we started by building the shelter's vocabulary with the ubiquitous language and ended up with more advanced patterns like the Outbox pattern. It's been an intense ride, but before we close the shelter door, it's time to answer the questions that always come up when you try to apply all this to a real project. We'll also go through a checklist and a short guide to help you decide when DDD makes sense and when it doesn't.</description>
+      <pubDate>Thu, 02 Apr 2026 00:00:00 GMT</pubDate>
+      <category>Programming</category>
+      <category>DDD</category>
+      <media:content url="https://jafs.es/images/ddd-faq.webp" medium="image" />
+    </item>
+    <item>
+      <title>DDD in a Zombie Apocalypse. Part 4</title>
+      <link>https://jafs.es/articles/en/posts/20260322.html</link>
+      <guid isPermaLink="true">https://jafs.es/articles/en/posts/20260322.html</guid>
+      <description>In the last three parts we laid the shelter's foundations: the ubiquitous language and bounded contexts that get everyone speaking the same language, the domain services, repositories, application layer and domain events that connect the core to the outside world, and the Sagas, antipatterns and tests that keep things consistent when they get messy.</description>
+      <pubDate>Sun, 22 Mar 2026 00:00:00 GMT</pubDate>
+      <category>Programming</category>
+      <category>DDD</category>
+      <media:content url="https://jafs.es/images/ddd-4.webp" medium="image" />
+    </item>
+    <item>
+      <title>DDD in a Zombie Apocalypse. Part 3</title>
+      <link>https://jafs.es/articles/en/posts/20260306.html</link>
+      <guid isPermaLink="true">https://jafs.es/articles/en/posts/20260306.html</guid>
+      <description>In part one we laid the foundations: the ubiquitous language that gets the group leader and the developer speaking the same language, bounded contexts so Medical, Logistics and Command don't step on each other's toes, and aggregates standing guard at the shelter door. In part two we connected that core to the outside world: domain services for logic that involves several players, repositories that keep the domain unaware of the database, the application layer as the conductor, and domain events that let the whole system react without direct dependencies.</description>
+      <pubDate>Fri, 06 Mar 2026 00:00:00 GMT</pubDate>
+      <category>Programming</category>
+      <category>DDD</category>
+      <media:content url="https://jafs.es/images/ddd-3.webp" medium="image" />
+    </item>
+    <item>
+      <title>DDD in a Zombie Apocalypse. Part 2</title>
+      <link>https://jafs.es/articles/en/posts/20260228.html</link>
+      <guid isPermaLink="true">https://jafs.es/articles/en/posts/20260228.html</guid>
+      <description>In the first installment of this series we laid the groundwork for bringing DDD into our camp. We set up a ubiquitous language to close the gap between what the group leader says and what the developer writes. We split the system into bounded contexts so Medical, Logistics and Command stop stepping on each other's toes. We learned to tell entities from value objects, and finally we saw how aggregates act as the guard at the shelter door: nobody changes anything without going through them. I'd read that one first, because we'll reuse several of the classes we defined there.</description>
+      <pubDate>Sat, 28 Feb 2026 00:00:00 GMT</pubDate>
+      <category>Programming</category>
+      <category>DDD</category>
+      <media:content url="https://jafs.es/images/ddd-2.webp" medium="image" />
+    </item>
+    <item>
+      <title>DDD in a Zombie Apocalypse. Part 1</title>
+      <link>https://jafs.es/articles/en/posts/20260221.html</link>
+      <guid isPermaLink="true">https://jafs.es/articles/en/posts/20260221.html</guid>
+      <description>Picture this: we're in the middle of a zombie apocalypse. Your group of survivors has holed up in an old abandoned power plant, and things are bad. Someone has to manage shelters, coordinate supply runs, keep infections in check and make calls that can mean life or death. So you decide to build a system to help with all of it.</description>
+      <pubDate>Sun, 22 Feb 2026 00:00:00 GMT</pubDate>
+      <category>Programming</category>
+      <category>DDD</category>
+      <media:content url="https://jafs.es/images/ddd.webp" medium="image" />
     </item>
   </channel>
 </rss>

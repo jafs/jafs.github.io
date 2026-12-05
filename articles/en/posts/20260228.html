@@ -99,17 +99,17 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>DDD in a Zombie Apocalypse. Part 2</h1><p class="fecha-articulo">2026-02-28 · 14 min read · <a href="/articles/posts/20260228.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><p>In the <a href="/articles/en/posts/20260221.html">first installment</a> of this series we laid the groundwork for bringing DDD into our camp. We set up a <strong>ubiquitous language</strong> to close the gap between what the group leader says and what the developer writes. We split the system into <strong>bounded contexts</strong> so Medical, Logistics and Command stop stepping on each other&#39;s toes. We learned to tell <strong>entities</strong> from <strong>value objects</strong>, and finally we saw how <strong>aggregates</strong> act as the guard at the shelter door: nobody changes anything without going through them. I&#39;d read that one first, because we&#39;ll reuse several of the classes we defined there.</p>
+      <h1>DDD in a Zombie Apocalypse. Part 2</h1><p class="fecha-articulo">2026-02-28 · 14 min read · <a href="/articles/posts/20260228.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><div class="con-indice"><nav class="indice" aria-label="Table of contents"><details><summary>contents</summary><ol><li class="h2"><a href="#1-domain-services">1. Domain Services</a></li><li class="h3"><a href="#when-do-you-need-a-domain-service">When do you need a domain service?</a></li><li class="h3"><a href="#a-real-example-calculating-infection-risk">A real example: calculating infection risk</a></li><li class="h3"><a href="#who-uses-this-service">Who uses this service?</a></li><li class="h3"><a href="#when-the-service-coordinates-several-aggregates">When the service coordinates several aggregates</a></li><li class="h2"><a href="#2-repositories">2. Repositories</a></li><li class="h3"><a href="#the-persistence-problem">The persistence problem</a></li><li class="h3"><a href="#the-fix-repositories-as-abstractions">The fix: repositories as abstractions</a></li><li class="h3"><a href="#implementations-go-in-infrastructure">Implementations go in infrastructure</a></li><li class="h3"><a href="#what-you-get-out-of-it">What you get out of it</a></li><li class="h2"><a href="#3-the-application-layer-the-conductor">3. The application layer: the conductor</a></li><li class="h3"><a href="#what-does-the-application-layer-do">What does the application layer do?</a></li><li class="h3"><a href="#use-cases-and-the-command-handler-pattern">Use cases and the Command + Handler pattern</a></li><li class="h3"><a href="#the-whole-flow">The whole flow</a></li><li class="h3"><a href="#domain-service-vs-application-layer">Domain service vs. application layer</a></li><li class="h2"><a href="#4-domain-events">4. Domain Events</a></li><li class="h3"><a href="#why-do-they-matter">Why do they matter?</a></li><li class="h3"><a href="#the-fix-domain-events">The fix: domain events</a></li><li class="h3"><a href="#who-listens-to-the-events">Who listens to the events?</a></li><li class="h3"><a href="#why-use-events">Why use events</a></li><li class="h2"><a href="#wrapping-up">Wrapping up</a></li></ol></details></nav><div class="cuerpo"><p>In the <a href="/articles/en/posts/20260221.html">first installment</a> of this series we laid the groundwork for bringing DDD into our camp. We set up a <strong>ubiquitous language</strong> to close the gap between what the group leader says and what the developer writes. We split the system into <strong>bounded contexts</strong> so Medical, Logistics and Command stop stepping on each other&#39;s toes. We learned to tell <strong>entities</strong> from <strong>value objects</strong>, and finally we saw how <strong>aggregates</strong> act as the guard at the shelter door: nobody changes anything without going through them. I&#39;d read that one first, because we&#39;ll reuse several of the classes we defined there.</p>
 <p>All of that was the inside. The core. The logic that keeps order within the walls.</p>
 <p>But a shelter needs more than that to survive. It needs operations that involve several people at once, ways to communicate without creating direct dependencies between contexts, and a way to persist state without the domain knowing whether you&#39;re on PostgreSQL or a pile of beat-up notebooks. Someone has to coordinate all of it without becoming the one person who knows everything and controls everything. You know how zombie apocalypses go: whoever knows where the generator keys are, has access to the critical supplies and understands how the ventilation works is, without fail, the first one to turn at the worst possible moment. And when that happens, the whole system goes down because nobody else knows how it works.</p>
 <p>That&#39;s what this second part is about: <strong>domain services</strong>, <strong>repositories</strong>, the <strong>application layer</strong> and <strong>domain events</strong>.</p>
 <p><img src="/images/20260228/ddd-parte2-refugio.webp" alt="Outside the shelter: capacity maxed out and zombies prowling around (labels in Spanish)"></p>
-<h2>1. Domain Services</h2>
+<h2 id="1-domain-services"><a class="ancla" href="#1-domain-services" aria-label="Link to this section"></a>1. Domain Services</h2>
 <p>Sometimes you run into business logic that doesn&#39;t fit naturally in any entity or value object. It isn&#39;t the job of a single aggregate. It touches concepts from several of them, or it&#39;s just a domain operation that doesn&#39;t &quot;belong&quot; to anyone in particular.</p>
-<h3>When do you need a domain service?</h3>
+<h3 id="when-do-you-need-a-domain-service"><a class="ancla" href="#when-do-you-need-a-domain-service" aria-label="Link to this section"></a>When do you need a domain service?</h3>
 <p>Ask yourself: is this logic the responsibility of a Survivor? Of a Shelter? If the answer is &quot;not really, it&#39;s something that happens between them&quot; or &quot;it&#39;s a calculation that pulls information from several places&quot;, you probably need a <strong>domain service</strong>.</p>
 <p>A domain service holds pure business logic. It doesn&#39;t do I/O (no databases, no external services), it keeps no internal state, and it works on the parameters it receives to return a result. It shouldn&#39;t turn into a junk drawer of assorted utilities either: it exists to express domain rules under a clear name.</p>
-<h3>A real example: calculating infection risk</h3>
+<h3 id="a-real-example-calculating-infection-risk"><a class="ancla" href="#a-real-example-calculating-infection-risk" aria-label="Link to this section"></a>A real example: calculating infection risk</h3>
 <p>Picture this. Luis, one of our scouts, just got back with a torn suit and a scared look on his face. He was surrounded by infected, but he says he kept his distance... more or less. The shelter&#39;s doctor needs to work out his real chance of infection based on how close he got to the zombies and how long he was exposed. This logic:</p>
 <ul>
 <li>Isn&#39;t Luis&#39;s responsibility (the <code>Survivor</code>). He doesn&#39;t decide whether he gets infected, he just suffers the consequences.</li>
@@ -160,7 +160,7 @@ const risk3 = infectionSpreadService.chanceOfInfection(1, 120);
 console.log(risk3);
 // ~0.95 (95% chance: Luis is pretty much gone)
 </code></pre>
-<h3>Who uses this service?</h3>
+<h3 id="who-uses-this-service"><a class="ancla" href="#who-uses-this-service" aria-label="Link to this section"></a>Who uses this service?</h3>
 <p>This service is <strong>pure domain logic</strong>, so it can be used by:</p>
 <ul>
 <li>The <code>Shelter</code> aggregate, when it decides whether to trigger an automatic quarantine.</li>
@@ -168,7 +168,7 @@ console.log(risk3);
 <li>The application layer, when it has to decide whether an <code>ExposedSurvivor</code> should be marked as <code>Infected</code> (we&#39;ll get to that layer in section 3).</li>
 </ul>
 <p>What matters is that the business logic (how infection is calculated) lives in one place, under a clear name that says what it does. If tomorrow the zombie experts announce that &quot;actually, it spreads faster through the air&quot;, you only change this service.</p>
-<h3>When the service coordinates several aggregates</h3>
+<h3 id="when-the-service-coordinates-several-aggregates"><a class="ancla" href="#when-the-service-coordinates-several-aggregates" aria-label="Link to this section"></a>When the service coordinates several aggregates</h3>
 <p>The previous example is a &quot;pure&quot; service: it just does math on primitive values. There&#39;s another situation that&#39;s just as valid, though: business logic that <strong>involves several aggregates at once</strong>.</p>
 <p>Say we need to move a survivor from one shelter to another. The operation has specific business rules:</p>
 <ul>
@@ -217,9 +217,9 @@ console.log(risk3);
 <p>The key is in the comment: <strong>the aggregates arrive already loaded</strong>. This service doesn&#39;t know or care whether the data came from PostgreSQL, a cache or a grimy filing cabinet. It just applies domain rules to domain objects.</p>
 <p>Even though <code>SurvivorTransferService</code> coordinates the move between two shelters, the aggregates still have the final say. The service doesn&#39;t do <code>shelter.count++</code> by hand (that would break encapsulation). It calls <code>toShelter.admit()</code>, and the aggregate makes sure its invariant (&quot;never go over maximum capacity&quot;, for example) holds. If the service tried to force something illegal, the aggregate would throw and protect the shelter&#39;s integrity.</p>
 <p><img src="/images/20260228/ddd-parte2-diagrama-servicio.png" alt="Class diagram (labels in Spanish)"></p>
-<h2>2. Repositories</h2>
+<h2 id="2-repositories"><a class="ancla" href="#2-repositories" aria-label="Link to this section"></a>2. Repositories</h2>
 <p>We have aggregates with well-guarded business rules and domain services that calculate important things. One piece is still missing, and it&#39;s a big one: how do we save these aggregates to the database and get them back?</p>
-<h3>The persistence problem</h3>
+<h3 id="the-persistence-problem"><a class="ancla" href="#the-persistence-problem" aria-label="Link to this section"></a>The persistence problem</h3>
 <p>Think of it this way. The shelter&#39;s doctor knows how to treat wounds, stitch up bites and spot the first symptoms of a zombie infection. But there&#39;s no reason for them to know where the cabinet with the medical records is, or how the medical supply room is organized. Those are two completely different jobs. The day we change the filing system, the doctor doesn&#39;t have to learn anything new. They just keep doing their job.</p>
 <p>Same with the domain and persistence.</p>
 <p>If we let our aggregates know how they get stored in the database, we&#39;d be mixing two completely different responsibilities:</p>
@@ -235,7 +235,7 @@ class Shelter {
 }
 </code></pre>
 <p>That throws separation of concerns out the window. The domain shouldn&#39;t know whether you persist data with PostgreSQL, MongoDB, JSON files or carrier pigeons.</p>
-<h3>The fix: repositories as abstractions</h3>
+<h3 id="the-fix-repositories-as-abstractions"><a class="ancla" href="#the-fix-repositories-as-abstractions" aria-label="Link to this section"></a>The fix: repositories as abstractions</h3>
 <p>A <strong>repository</strong> is an abstraction that behaves like an in-memory collection, while underneath it can store the data wherever it needs to. It&#39;s the go-between for the pure domain and the dirty infrastructure. In DDD it&#39;s always an <strong>interface</strong> (or an abstract class). The domain uses that interface without knowing how it&#39;s implemented:</p>
 <pre><code class="language-typescript">// This goes in the DOMAIN layer
 // It defines WHAT operations we need, not HOW they&#39;re done
@@ -260,7 +260,7 @@ export interface ShelterRepository {
 <li>❌ Nothing about connections, transactions or pooling</li>
 </ul>
 <p>Only domain operations, in the language of the business: &quot;find shelter&quot;, &quot;save shelter&quot;, &quot;find nearby&quot;.</p>
-<h3>Implementations go in infrastructure</h3>
+<h3 id="implementations-go-in-infrastructure"><a class="ancla" href="#implementations-go-in-infrastructure" aria-label="Link to this section"></a>Implementations go in infrastructure</h3>
 <p>The concrete implementation (SQL, Mongo, in-memory) lives in the <strong>infrastructure layer</strong>, fully separated from the domain:</p>
 <pre><code class="language-typescript">// This goes in the INFRASTRUCTURE layer
 export class PostgreSQLShelterRepository implements ShelterRepository {
@@ -298,7 +298,7 @@ export class InMemoryShelterRepository implements ShelterRepository {
   // ... other methods
 }
 </code></pre>
-<h3>What you get out of it</h3>
+<h3 id="what-you-get-out-of-it"><a class="ancla" href="#what-you-get-out-of-it" aria-label="Link to this section"></a>What you get out of it</h3>
 <ol>
 <li><strong>A pure domain</strong>: Aggregates know nothing about persistence. They only hold business logic.</li>
 <li><strong>Testability</strong>: You can test your domain with an <code>InMemoryRepository</code>, no real database to spin up.</li>
@@ -306,10 +306,10 @@ export class InMemoryShelterRepository implements ShelterRepository {
 <li><strong>Dependency inversion</strong>: The domain defines the interface it needs, and infrastructure implements it. The domain doesn&#39;t depend on infrastructure, it&#39;s the other way around (that&#39;s the <a href="/articles/posts/20220131.html">D in SOLID</a>, an older article of mine in Spanish).</li>
 </ol>
 <p>In short, repositories are the border between the clean world of business rules and the messy world of databases, APIs and files. And that border is drawn very precisely by an interface.</p>
-<h2>3. The application layer: the conductor</h2>
+<h2 id="3-the-application-layer-the-conductor"><a class="ancla" href="#3-the-application-layer-the-conductor" aria-label="Link to this section"></a>3. The application layer: the conductor</h2>
 <p>We now have aggregates with business rules and repositories that persist data. Something&#39;s still missing, though: who coordinates all this? Who takes requests from the outside and turns them into domain operations?</p>
 <p>That&#39;s the job of the <strong>application layer</strong>. It <strong>orchestrates</strong>, and it holds no business logic. It&#39;s the orchestra conductor saying &quot;you do this, then you do that, and finally you do the other thing&quot;.</p>
-<h3>What does the application layer do?</h3>
+<h3 id="what-does-the-application-layer-do"><a class="ancla" href="#what-does-the-application-layer-do" aria-label="Link to this section"></a>What does the application layer do?</h3>
 <p>The application layer is in charge of:</p>
 <ol>
 <li><strong>Receiving commands or requests</strong> from the outside (REST API, GraphQL, CLI, etc.)</li>
@@ -325,7 +325,7 @@ export class InMemoryShelterRepository implements ShelterRepository {
 <li>❌ Know about persistence details (that&#39;s infrastructure)</li>
 <li>❌ Format responses for HTTP, GraphQL, etc. (that&#39;s the presentation layer)</li>
 </ul>
-<h3>Use cases and the Command + Handler pattern</h3>
+<h3 id="use-cases-and-the-command-handler-pattern"><a class="ancla" href="#use-cases-and-the-command-handler-pattern" aria-label="Link to this section"></a>Use cases and the Command + Handler pattern</h3>
 <p>Every operation the system exposes to the outside world is a <strong>use case</strong>. For example:</p>
 <ul>
 <li>Admit a survivor</li>
@@ -369,7 +369,7 @@ export class AdmitSurvivorHandler {
   }
 }
 </code></pre>
-<h3>The whole flow</h3>
+<h3 id="the-whole-flow"><a class="ancla" href="#the-whole-flow" aria-label="Link to this section"></a>The whole flow</h3>
 <p>One big win of organizing the application layer into use cases is that the same use case can be called from any entry point into the system: a REST API, a command-line tool, an event coming from another service or an automated batch job. The business logic and the orchestration stay the same every time. The only thing that changes is who builds the <code>Command</code> and hands it to the <code>Handler</code>.</p>
 <p>Here&#39;s an example, with a REST API calling the use case we just defined:</p>
 <pre><code class="language-typescript">// The API receives an HTTP request (presentation layer)
@@ -393,7 +393,7 @@ app.post(&quot;/shelters/:id/admit&quot;, async (req, res) =&gt; {
 <li><strong>Repository (infrastructure)</strong>: Persists to the database</li>
 </ul>
 <p>If tomorrow you wanted to admit survivors from a CLI, from a message sent by another system or from a nightly job, the only thing that would change is how the <code>AdmitSurvivorCommand</code> gets built. The use case (the <code>AdmitSurvivorHandler</code>) stays untouched. And the domain doesn&#39;t even notice.</p>
-<h3>Domain service vs. application layer</h3>
+<h3 id="domain-service-vs-application-layer"><a class="ancla" href="#domain-service-vs-application-layer" aria-label="Link to this section"></a>Domain service vs. application layer</h3>
 <p>This is where a lot of people get confused, because an application use case also &quot;coordinates&quot; things. The difference matters a lot:</p>
 <pre><code class="language-typescript">// DOMAIN SERVICE
 // Receives objects already loaded, applies business rules, no I/O
@@ -461,9 +461,9 @@ class TransferSurvivorHandler {
 </tbody></table>
 <p>Put another way: the domain service knows <strong>which rules</strong> govern a business operation. The application service knows <strong>how to run</strong> that use case from start to finish. One is logic; the other is coordination, or orchestration.</p>
 <p>If you ever catch yourself asking &quot;should this be a domain service or a use case?&quot;, look at the I/O. If the code needs to hit repositories or any other external infrastructure, it&#39;s application. If it only works on domain objects you already have in memory, it&#39;s domain.</p>
-<h2>4. Domain Events</h2>
+<h2 id="4-domain-events"><a class="ancla" href="#4-domain-events" aria-label="Link to this section"></a>4. Domain Events</h2>
 <p><strong>Domain events</strong> represent facts that already happened and that matter to the business. They aren&#39;t orders or requests. They&#39;re <strong>notifications</strong> of something that happened and that other parts of the system might want to know about.</p>
-<h3>Why do they matter?</h3>
+<h3 id="why-do-they-matter"><a class="ancla" href="#why-do-they-matter" aria-label="Link to this section"></a>Why do they matter?</h3>
 <p>Events are the key to <strong>decoupling</strong> parts of the system that shouldn&#39;t know about each other directly. Back to our apocalypse.</p>
 <p>Say a zombie squeezes through a gap in the perimeter fence. The lookout who spots it can&#39;t run off to warn the doctor, then the Logistics lead, then the commander, one at a time. By the time he finished the rounds, half the shelter would be infected. So he rings the alarm instead, and everyone who needs to react does. The lookout doesn&#39;t know or care who hears it. His job is to spot and warn, not to coordinate. That&#39;s exactly what domain events are.</p>
 <p>As usual, a code example makes this easier. Think about what has to happen when someone gets admitted into the shelter&#39;s group of survivors:</p>
@@ -487,7 +487,7 @@ public admit(survivor: Survivor): void {
 <li>If tomorrow you want something else to react to an admission, you have to change the <code>Shelter</code></li>
 <li>You&#39;re coupling contexts that should stay apart</li>
 </ul>
-<h3>The fix: domain events</h3>
+<h3 id="the-fix-domain-events"><a class="ancla" href="#the-fix-domain-events" aria-label="Link to this section"></a>The fix: domain events</h3>
 <p>Instead of calling all those services directly, the Handler (the one we met in the previous section) publishes an <strong>event</strong> after saving the aggregate. Whoever cares about that event can react to it.</p>
 <p>First we define the events as types named in the past tense (they already happened, they&#39;re done deals):</p>
 <pre><code class="language-typescript">type DomainEvent =
@@ -545,7 +545,7 @@ public admit(survivor: Survivor): void {
 }
 </code></pre>
 <p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTE FROM THE CABIN</strong><p>In production systems, people usually reach for the Outbox pattern to guarantee the event really gets published once all the transactions have gone through. That&#39;s out of scope for this article, but you can read about it in <a href="/articles/en/posts/20260322.html">part four</a> of this series.</p></div></p>
-<h3>Who listens to the events?</h3>
+<h3 id="who-listens-to-the-events"><a class="ancla" href="#who-listens-to-the-events" aria-label="Link to this section"></a>Who listens to the events?</h3>
 <p>Different parts of the system can subscribe to the events they care about:</p>
 <pre><code class="language-typescript">// The Logistics service listens for admissions
 eventBus.on(&quot;SurvivorAdmitted&quot;, (event) =&gt; {
@@ -569,7 +569,7 @@ eventBus.on(&quot;QuarantineActivated&quot;, (event) =&gt; {
   );
 });
 </code></pre>
-<h3>Why use events</h3>
+<h3 id="why-use-events"><a class="ancla" href="#why-use-events" aria-label="Link to this section"></a>Why use events</h3>
 <ol>
 <li><strong>Decoupling</strong>: The <code>Shelter</code> doesn&#39;t know who reacts to its events, and doesn&#39;t care. It just publishes what happened.</li>
 <li><strong>Extensibility</strong>: If tomorrow another service needs to react to <code>SurvivorAdmitted</code>, you add a listener. You don&#39;t touch the <code>Shelter</code> code.</li>
@@ -579,7 +579,7 @@ eventBus.on(&quot;QuarantineActivated&quot;, (event) =&gt; {
 </ol>
 <p>Events are the backbone of well-designed complex systems. In DDD, they&#39;re the glue that holds bounded contexts together without creating direct dependencies between them.</p>
 <p><img src="/images/20260228/ddd-parte2-eventos.webp" alt="Chain reaction when a zombie breach is spotted: each team reacts to the same event without anyone coordinating them directly"></p>
-<h2>Wrapping up</h2>
+<h2 id="wrapping-up"><a class="ancla" href="#wrapping-up" aria-label="Link to this section"></a>Wrapping up</h2>
 <p>Building these layers can look like a lot of extra work when there are zombies pounding on the door, but it&#39;s what separates an organized group of survivors from an all-you-can-eat buffet for the undead. Because the medical team (domain) and the supply crew (infrastructure) speak the same language and respect each other&#39;s borders, Luis is now in a safe isolation area instead of shambling around the mess hall looking for brains.</p>
 <p>We&#39;ve gone from &quot;code that works&quot; to a system that reflects the reality of our survival.</p>
 <p>In the <a href="/articles/en/posts/20260306.html">next article</a> we take the final step: how to keep everything from blowing up when several things happen at once (transactions), which mistakes you should never make (antipatterns) and how to prove our shelter really is impenetrable (testing). Keep the doors locked and the code clean!</p>
@@ -590,7 +590,7 @@ eventBus.on(&quot;QuarantineActivated&quot;, (event) =&gt; {
 <li><a href="/articles/en/posts/20260322.html">Part 4</a>: The Outbox pattern, eventual consistency between aggregates, the Snapshot pattern.</li>
 <li><a href="/articles/en/posts/20260402.html">FAQ</a>: Frequently asked questions.</li>
 </ul>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS CONTINUES IN THE SHELTER</strong><p>If this left you wanting more architecture, <a href="/books/en/ddd-zombie.html" data-umami-event="book-callout" data-umami-event-book="ddd" data-umami-event-lang="en"><strong>Domain-Driven Design in a Zombie Apocalypse</strong></a> tells the whole story: entities, aggregates, bounded contexts, and a shelter that holds up as the project grows. In paperback and on Kindle, with a free sample if you want to look inside first.</p><p>To pick up where this article leaves off, the book has:</p><ul><li>Chapter 9, “Domain events”: where an event is born, domain events vs. integration events, projections and Event Sourcing.</li><li>Chapter 10, “Hexagonal architecture”: the domain at the center, adapters and folder structure.</li></ul></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS CONTINUES IN THE SHELTER</strong><p>If this left you wanting more architecture, <a href="/books/en/ddd-zombie.html" data-umami-event="book-callout" data-umami-event-book="ddd" data-umami-event-lang="en"><strong>Domain-Driven Design in a Zombie Apocalypse</strong></a> tells the whole story: entities, aggregates, bounded contexts, and a shelter that holds up as the project grows. In paperback and on Kindle, with a free sample if you want to look inside first.</p><p>To pick up where this article leaves off, the book has:</p><ul><li>Chapter 9, “Domain events”: where an event is born, domain events vs. integration events, projections and Event Sourcing.</li><li>Chapter 10, “Hexagonal architecture”: the domain at the center, adapters and folder structure.</li></ul></div></div></div>
     </article>
   </main>
   <footer class="pie">

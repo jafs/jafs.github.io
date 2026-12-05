@@ -92,8 +92,8 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>11 cosas que quizás no sabías de JavaScript</h1><p class="fecha-articulo">31-12-2021 · 5 min de lectura</p><p>Todo lenguaje de programación tiene sus pequeños secretos que no todo el mundo conoce. Hoy vamos a ver once características, cualidades, o mejoras de JavaScript que son poco conocidas. No me enrollo más, y pasemos ¡al turrón! (buenas fechas para decirlo).</p>
-<h2>1. Cargar módulos sin librerías</h2>
+      <h1>11 cosas que quizás no sabías de JavaScript</h1><p class="fecha-articulo">31-12-2021 · 5 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#1-cargar-modulos-sin-librerias">1. Cargar módulos sin librerías</a></li><li class="h2"><a href="#2-esperar-a-que-terminen-todas-las-promesas">2. Esperar a que terminen todas las promesas</a></li><li class="h2"><a href="#3-dejar-de-esperar-varias-promesas-en-cuanto-termine-una">3. Dejar de esperar varias promesas en cuanto termine una</a></li><li class="h2"><a href="#4-hay-un-this-global-pero-de-verdad-de-la-buena">4. Hay un this global, pero de verdad de la buena</a></li><li class="h2"><a href="#5-acceder-a-atributos-que-pueden-ser-nulos-o-indefinidos">5. Acceder a atributos que pueden ser nulos o indefinidos</a></li><li class="h2"><a href="#6-aplanar-arrays">6. &quot;Aplanar&quot; arrays</a></li><li class="h2"><a href="#7-el-magico-operador">7. El mágico operador ??</a></li><li class="h2"><a href="#8-operadores-de-asignacion-logicos">8. Operadores de asignación lógicos</a></li><li class="h2"><a href="#9-separador-numerico">9. Separador numérico</a></li><li class="h2"><a href="#10-reemplazos-en-cadenas-sin-expresiones-regulares">10. Reemplazos en cadenas sin expresiones regulares</a></li><li class="h2"><a href="#11-en-los-arrays-no-todo-son-corchetes">11. En los arrays no todo son corchetes</a></li></ol></details></nav><div class="cuerpo"><p>Todo lenguaje de programación tiene sus pequeños secretos que no todo el mundo conoce. Hoy vamos a ver once características, cualidades, o mejoras de JavaScript que son poco conocidas. No me enrollo más, y pasemos ¡al turrón! (buenas fechas para decirlo).</p>
+<h2 id="1-cargar-modulos-sin-librerias"><a class="ancla" href="#1-cargar-modulos-sin-librerias" aria-label="Enlace a esta sección"></a>1. Cargar módulos sin librerías</h2>
 <p>De un tiempo a esta parte, es posible importar módulos en JavaScript sin necesidad de librerías externas gracias a la sentencia <code>import</code> (<a href="https://caniuse.com/mdn-javascript_statements_import">Ver compatibilidad en Can I Use?</a>). Veamos como funciona con un ejemplo sencillo:</p>
 <pre><code class="language-javascript">// Fichero module.js
 export function hiWorld() {
@@ -120,7 +120,7 @@ loadModule();
 
 // Por consola veremos: Hi world from module!!
 </code></pre>
-<h2>2. Esperar a que terminen todas las promesas</h2>
+<h2 id="2-esperar-a-que-terminen-todas-las-promesas"><a class="ancla" href="#2-esperar-a-que-terminen-todas-las-promesas" aria-label="Enlace a esta sección"></a>2. Esperar a que terminen todas las promesas</h2>
 <p>El método <code>Promise.all()</code> (<a href="https://caniuse.com/mdn-javascript_builtins_promise_all">Ver compatibilidad en Can I Use?</a>) termina en cuanto una promesa de las que recibe falla. Sin embargo en ocasiones puede que nos interese esperar a que todas las promesas vayan bien o mal. Para ello podemos usar <code>Promise.allSettled()</code>.</p>
 <p>Como siempre veamos un ejemplo aprovechando los <code>import</code> que vimos antes (que devuelven una promesa):</p>
 <pre><code class="language-javascript">Promise.all([import(&quot;./module.js&quot;), import(&quot;./notexisting.js&quot;)])
@@ -154,7 +154,7 @@ Promise.allSettled([import(&quot;./module.js&quot;), import(&quot;./notexisting.
 <p>Podemos ver como con <code>allSettled()</code>, recibimos un array de resultados de promesa como argumento de la función utilizada en <code>then</code>. Así podremos saber que llamadas han funcionado y las que han fallado.</p>
 <p>Una buen caso de uso para este ejemplo, se da en el caso de que necesitemos hacer varias llamadas REST de forma simultánea. Así aunque una falle, podremos saber el resultado de las demás.</p>
 <p>Un último apunte a destacar de <code>allSettled()</code>, y es que aunque fallen todas las promesas, siempre pasará por el camino <code>then</code>. En nuestro ejemplo lo pusimos a modo ilustrativo para ver que por ahí no pasa.</p>
-<h2>3. Dejar de esperar varias promesas en cuanto termine una</h2>
+<h2 id="3-dejar-de-esperar-varias-promesas-en-cuanto-termine-una"><a class="ancla" href="#3-dejar-de-esperar-varias-promesas-en-cuanto-termine-una" aria-label="Enlace a esta sección"></a>3. Dejar de esperar varias promesas en cuanto termine una</h2>
 <p>En esta ocasión, si lo que queremos es que se termine la espera en cuanto se resuelva una promesa de varias, lo que usaremos es <code>any()</code> (<a href="https://caniuse.com/mdn-javascript_builtins_promise_any%22">Ver compatibilidad en Can I Use?</a>). Con ella, para que el código pase por el <code>catch</code>, deberán fallar todas las promesas.</p>
 <pre><code class="language-javascript">Promise.any([import(&quot;./module.js&quot;), import(&quot;./alsoExisting.js&quot;)])
   .then(function(data) {
@@ -176,10 +176,10 @@ Promise.any([import(&quot;./notExisting1.js&quot;), import(&quot;./notExisting2.
 // La ejecución del código anterior mostrará lo siguiente por consola:
 // Como no existen los dos módulos ahora si sale este mensaje
 </code></pre>
-<h2>4. Hay un this global, pero de verdad de la buena</h2>
+<h2 id="4-hay-un-this-global-pero-de-verdad-de-la-buena"><a class="ancla" href="#4-hay-un-this-global-pero-de-verdad-de-la-buena" aria-label="Enlace a esta sección"></a>4. Hay un this global, pero de verdad de la buena</h2>
 <p>Toda la gente que nos hemos peleado con JavaScript, hemos visto que dependiendo del entorno en que ejecutemos nuestros scripts, si llamamos a <code>this</code> a secas fuera de todo ámbito, el objeto global cambia. En los navegadores es <code>window</code>, en Node.js es <code>global</code> y en los WebWorker es <code>self</code>.</p>
 <p>Pues a partir de ahora, si queréis hacer algo más unificado, tan sólo tendréis que llamar a <code>globalThis</code> (<a href="https://caniuse.com/mdn-javascript_builtins_globalthis">Ver compatibilidad en Can I Use?</a>). Esta palabra clave tendrá la instancia del objeto global que corresponda sin depender del entorno.</p>
-<h2>5. Acceder a atributos que pueden ser nulos o indefinidos</h2>
+<h2 id="5-acceder-a-atributos-que-pueden-ser-nulos-o-indefinidos"><a class="ancla" href="#5-acceder-a-atributos-que-pueden-ser-nulos-o-indefinidos" aria-label="Enlace a esta sección"></a>5. Acceder a atributos que pueden ser nulos o indefinidos</h2>
 <p>A esta técnica se le llama Optional chaining. Y para ello usamos el operador <code>?.</code> (<a href="https://caniuse.com/mdn-javascript_operators_optional_chaining">Ver compatibilidad en Can I Use?</a>). Con esto ya no tendremos errores si un atributo no existe:</p>
 <pre><code class="language-javascript">const vehiculo = {
   ruedas: 4,
@@ -196,7 +196,7 @@ vehiculo.alas.tipo;
 vehiculo.modelo.marca; 
 </code></pre>
 <p>El operador provoca un “cortocircuito” cuando la propiedad a su izquierda no existe, o tiene valor <code>null</code>. Devolviendo automáticamente el valor <code>undefined</code>, en lugar de un error como ocurre si quitamos este nuevo operador.</p>
-<h2>6. &quot;Aplanar&quot; arrays</h2>
+<h2 id="6-aplanar-arrays"><a class="ancla" href="#6-aplanar-arrays" aria-label="Enlace a esta sección"></a>6. &quot;Aplanar&quot; arrays</h2>
 <p>Otra cosita genial, es que ahora podemos pasar un array de varias dimensiones a sólo una, gracias el método <code>flat()</code> (<a href="https://caniuse.com/array-flat">Ver compatibilidad en Can I Use?</a>). En el código siguiente, pongo varios saltos de línea para que os quede más claro cada array de ejemplo:</p>
 <pre><code class="language-javascript">let arr = [
   [1, 2],
@@ -220,7 +220,7 @@ arr.flat();
 arr.flat(2);
 </code></pre>
 <p>Si no pasamos parámetros, por defecto, sólo &quot;aplana&quot; la segunda dimensión (equivaldría a poner 1 como parámetro), pero le podemos pasar el número de dimensiones extra a comprobar.</p>
-<h2>7. El mágico operador ??</h2>
+<h2 id="7-el-magico-operador"><a class="ancla" href="#7-el-magico-operador" aria-label="Enlace a esta sección"></a>7. El mágico operador ??</h2>
 <p>Este nuevo amiguito con nombre y apellidos, se llama <strong>nullish coalescing operator</strong> y viene representado por <code>??</code> (<a href="https://caniuse.com/mdn-javascript_operators_nullish_coalescing">Ver compatibilidad en Can I Use?</a>). En primera instancia puede parecer que su uso es como el operador <code>||</code>, que nos devuelve el primer valor que no sea <code>falsy</code>, pero es mejor, ya que sólo funciona con <code>null</code> y <code>undefined</code>, devolviendo el resto de valores <code>falsy</code>. Mejor que lo veáis con un ejemplo:</p>
 <pre><code class="language-javascript">// Con estos devuelve el primer valor
 &quot;&quot; ?? 123;        // &quot;&quot;
@@ -232,7 +232,7 @@ NaN ?? 123;       // NaN
 null ?? 123;      // 123
 undefined ?? 123; // 123
 </code></pre>
-<h2>8. Operadores de asignación lógicos</h2>
+<h2 id="8-operadores-de-asignacion-logicos"><a class="ancla" href="#8-operadores-de-asignacion-logicos" aria-label="Enlace a esta sección"></a>8. Operadores de asignación lógicos</h2>
 <p>El anterior operador más los ya conocidos <code>&amp;&amp;</code>, <code>||</code> ya se pueden utilizar en la asignación de valores, en este caso, se les llama <strong>operadores de asignación lógicos</strong> (<a href="https://caniuse.com/?search=logical%20assignment">Ver compatibilidad en Can I Use?</a>:</p>
 <pre><code class="language-javascript">// Operador ||=
 // Cuando tiene un valor falsy se asigna el valor tras la igualdad
@@ -283,14 +283,14 @@ name ??= &quot;Juan&quot;; // Asigna la cadena &quot;null&quot;
 name = undefined;
 name ??= &quot;Juan&quot;; // Asigna la cadena &quot;undefined&quot;
 </code></pre>
-<h2>9. Separador numérico</h2>
+<h2 id="9-separador-numerico"><a class="ancla" href="#9-separador-numerico" aria-label="Enlace a esta sección"></a>9. Separador numérico</h2>
 <p>Puede que manejemos cifras que son grandes en nuestra aplicación, y queda a veces enrevesado poder distinguir que cifra hay escrita si no se pone cierta atención en su lectura. Pues el nuevo separador de miles de JavaScript acude en nuestra ayuda cual Chapulín Colorado. Es tan sencillo como poner el símbolo <code>_</code> (<a href="https://caniuse.com/mdn-javascript_grammar_numeric_separators">Ver compatibilidad en Can I Use?</a>) para separar los miles:</p>
 <pre><code class="language-javascript">// Hace más legibles números grandes como los siguientes:
 345_432_534.23         // 345.432.534,23
 10_343_039             // 10.343.039
 12_345_677_865_320.459 // 12.345.677.865.320,459
 </code></pre>
-<h2>10. Reemplazos en cadenas sin expresiones regulares</h2>
+<h2 id="10-reemplazos-en-cadenas-sin-expresiones-regulares"><a class="ancla" href="#10-reemplazos-en-cadenas-sin-expresiones-regulares" aria-label="Enlace a esta sección"></a>10. Reemplazos en cadenas sin expresiones regulares</h2>
 <p>¿Cuántas veces hemos usado una expresión regular para reemplazar todas las veces que aparecía un texto en una cadena? Pues ¡el &quot;expresionar&quot; se va a acabar! (Aquellas personas de cierta edad entenderán el “chiste”).</p>
 <p>Ahora las cadenas tienen un método nuevo llamado <code>replaceAll()</code> (<a href="https://caniuse.com/mdn-javascript_builtins_string_replaceall">Ver compatibilidad en Can I Use?</a>) que hace todo el trabajo... sucio. Sólo hay que pasar el texto a reemplazar y el que queremos poner en su lugar, y hará toda la magia.</p>
 <pre><code class="language-javascript">const something = &quot;hola adios que tal hola que ase&quot;;
@@ -304,14 +304,14 @@ something.replace(/hola/g, &quot;#####&quot;);   // &quot;##### adios que tal ##
 // Pero ahora con el nuevo método:
 something.replaceAll(&quot;hola&quot;, &quot;#####&quot;); // &quot;##### adios que tal ##### que ase&quot;
 </code></pre>
-<h2>11. En los arrays no todo son corchetes</h2>
+<h2 id="11-en-los-arrays-no-todo-son-corchetes"><a class="ancla" href="#11-en-los-arrays-no-todo-son-corchetes" aria-label="Enlace a esta sección"></a>11. En los arrays no todo son corchetes</h2>
 <p>Seguro que muchas veces para acceder al último elemento de un array, has jugado con ir a la posición dada por <strong>la longitud del array - 1</strong>. Ahora tenemos el método <code>at()</code> (<a href="https://caniuse.com/mdn-javascript_builtins_array_at">Ver compatibilidad en Can I Use?</a>) que con posiciones positivas funciona como los corchetes, pero al que si le pasamos posiciones negativas, comienza desde la parte de atrás del array. Veamos a nuestro amiguito en acción:</p>
 <pre><code class="language-javascript">const myArray = [1, 2, 3, 4, 5];
 myArray.at(2);  // =&gt; 3 | De momento aquí nada nuevo
 myArray.at(-1); // =&gt; 5 | Ahora podemos obtener el último elemento
 myArray.at(-2); // =&gt; 4 | Y otros más contando desde el final
 </code></pre>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

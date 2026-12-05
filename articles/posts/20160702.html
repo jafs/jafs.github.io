@@ -92,21 +92,21 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Benckmark: redondear un número a decenas en JavaScript</h1><p class="fecha-articulo">02-07-2016 · 3 min de lectura</p><p>En ocasiones puede que necesitemos redondear un número entero a su valor en decenas (también se podría aplicar a centenas, miles, etc). Por ejemplo, en mi caso, fue necesario para generar un calendario y pasar del año actual a su década correspondiente.</p>
+      <h1>Benckmark: redondear un número a decenas en JavaScript</h1><p class="fecha-articulo">02-07-2016 · 3 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#funcion-1-multiplicacion-y-division">Función 1. Multiplicación y división</a></li><li class="h2"><a href="#funcion-2-resto">Función 2. Resto</a></li><li class="h2"><a href="#funcion-3-redondeo-con-math">Función 3. Redondeo con Math</a></li><li class="h2"><a href="#funcion-4-uso-de-cadenas">Función 4. Uso de cadenas</a></li><li class="h2"><a href="#la-bateria-de-pruebas">La batería de pruebas</a></li><li class="h2"><a href="#resultados">Resultados</a></li></ol></details></nav><div class="cuerpo"><p>En ocasiones puede que necesitemos redondear un número entero a su valor en decenas (también se podría aplicar a centenas, miles, etc). Por ejemplo, en mi caso, fue necesario para generar un calendario y pasar del año actual a su década correspondiente.</p>
 <p>En este artículo veremos cuatro funciones JavaScript para realizar dicha operación y cuál nos ofrece mejores resultados.</p>
-<h2>Función 1. Multiplicación y división</h2>
+<h2 id="funcion-1-multiplicacion-y-division"><a class="ancla" href="#funcion-1-multiplicacion-y-division" aria-label="Enlace a esta sección"></a>Función 1. Multiplicación y división</h2>
 <p>Esta primera función se <strong>divide</strong> el número entre 10, posteriormente se <strong>convierte a entero</strong> (por lo que se pierde la unidad que habría quedado en la parte decimal) y finalmente se <strong>multiplica</strong> por 10 para obtener el valor redondeado.</p>
 <pre><code class="language-javascript">function round(value) {
     return parseInt(value / 10) * 10;
 }
 </code></pre>
-<h2>Función 2. Resto</h2>
+<h2 id="funcion-2-resto"><a class="ancla" href="#funcion-2-resto" aria-label="Enlace a esta sección"></a>Función 2. Resto</h2>
 <p>En este caso, se calculará el <strong>resto</strong> sobre 10 del valor indicado <strong>restándose</strong> al valor original. De esta forma, puesto que obtenemos el valor de unidad lo podremos restar al número original.</p>
 <pre><code class="language-javascript">function round(value) {
     return value - (value % 10);
 }
 </code></pre>
-<h2>Función 3. Redondeo con Math</h2>
+<h2 id="funcion-3-redondeo-con-math"><a class="ancla" href="#funcion-3-redondeo-con-math" aria-label="Enlace a esta sección"></a>Función 3. Redondeo con Math</h2>
 <p>La última función es parecida a la primera, pero en lugar de pasar a entero el valor, realiza un <strong>redondeo</strong> usando la librería <strong>Math</strong> para posteriormente <strong>multiplicar</strong> por 10. Curiosamente, pese a utilizar la librería Math y tener una condición en su interior, pudiera parecer que es más lenta que la primera opción, pero os sorprenderá el resultado.</p>
 <pre><code class="language-javascript">function round(value) {
     if (0 &gt; value) {
@@ -115,13 +115,13 @@
     return Math.floor(value / 10) * 10;
 }
 </code></pre>
-<h2>Función 4. Uso de cadenas</h2>
+<h2 id="funcion-4-uso-de-cadenas"><a class="ancla" href="#funcion-4-uso-de-cadenas" aria-label="Enlace a esta sección"></a>Función 4. Uso de cadenas</h2>
 <p>Algunas personas están cómodas con el uso de cadenas, pero supone una gran penalización de rendimiento. En esta función, se <strong>convierte</strong> a cadena el valor, se <strong>suprime</strong> el último carácter y finalmente se <strong>concatena el 0</strong>, realizando un parseo a entero. El resultado es nefasto como podréis observar en la tabla de tiempos.</p>
 <pre><code class="language-javascript">function round(value) {
     return parseInt((&#39;&#39; + value).slice(0, -1) + &#39;0&#39;);
 }
 </code></pre>
-<h2>La batería de pruebas</h2>
+<h2 id="la-bateria-de-pruebas"><a class="ancla" href="#la-bateria-de-pruebas" aria-label="Enlace a esta sección"></a>La batería de pruebas</h2>
 <p>El código para todas las pruebas será el mismo, por un lado tendremos un HTML muy básico que mostrará una tabla de resultados:</p>
 <pre><code class="language-html">&lt;table&gt;
     &lt;tr id=&quot;data&quot;&gt;
@@ -160,7 +160,7 @@ function test() {
 
 test();
 </code></pre>
-<h2>Resultados</h2>
+<h2 id="resultados"><a class="ancla" href="#resultados" aria-label="Enlace a esta sección"></a>Resultados</h2>
 <p>Tras ejecutar el código anterior con cada función de redondeo, los resultados han sido los siguientes (los valores son en milisegundos):</p>
 <table>
 <thead>
@@ -246,7 +246,7 @@ test();
 <li><a href="https://jsfiddle.net/juglan/u8ss5n16/">Método 3 en JSFiddle</a></li>
 <li><a href="https://jsfiddle.net/juglan/xqo5hqq9/">Método 4 en JSFiddle</a></li>
 </ul>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

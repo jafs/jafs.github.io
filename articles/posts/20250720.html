@@ -92,7 +92,7 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Introducción a las redes neuronales</h1><p class="fecha-articulo">20-07-2025 · 5 min de lectura</p><p>En el <a href="/articles/posts/20250622.html">artículo anterior</a> pudimos revisar en qué consisten las neuronas artificiales, y además vimos cómo poder implementar una neurona en JavaScript. Si aún no lo has leído, te recomiendo que empieces por ahí para entender la base de lo que vamos a ver ahora.</p>
+      <h1>Introducción a las redes neuronales</h1><p class="fecha-articulo">20-07-2025 · 5 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#que-es-una-red-neuronal">¿Qué es una red neuronal?</a></li><li class="h2"><a href="#construyendo-nuestra-primera-red-neuronal">Construyendo nuestra primera red neuronal</a></li><li class="h2"><a href="#codigo-y-explicacion-paso-a-paso">Código y explicación paso a paso</a></li><li class="h3"><a href="#clase-neuron">Clase Neuron</a></li><li class="h3"><a href="#definiendo-la-red-neuronal">Definiendo la red neuronal</a></li><li class="h3"><a href="#entrenando-la-red">Entrenando la red</a></li><li class="h2"><a href="#resumiendo">Resumiendo...</a></li></ol></details></nav><div class="cuerpo"><p>En el <a href="/articles/posts/20250622.html">artículo anterior</a> pudimos revisar en qué consisten las neuronas artificiales, y además vimos cómo poder implementar una neurona en JavaScript. Si aún no lo has leído, te recomiendo que empieces por ahí para entender la base de lo que vamos a ver ahora.</p>
 <p>Si aún así quieres empezar a leer este artículo, a modo de resumen, en el anterior hablábamos de neuronas como pequeñas funciones matemáticas que ajustaban pesos y sesgos para intentar dar una salida lo más precisa posible a partir de unas entradas. Hasta ahí todo sencillo.</p>
 <p>Pero, si intentamos resolver un problema tan simple como la operación <strong>XOR</strong>, nos encontraremos con una sorpresa. Lo primero de todo, recordemos su tabla de la verdad:</p>
 <pre><code class="language-text">A | B | Salida
@@ -102,7 +102,7 @@
 1 | 1 | 0
 </code></pre>
 <p>El problema de XOR es que <strong>no es linealmente separable</strong>. Una neurona, como la que programamos en el artículo anterior, sólo puede establecer un límite mediante una recta (o un plano si hablamos de más dimensiones) para separar las salidas, o dicho de otra forma, sólo puede crear separaciones lineales entre las entradas y las salidas. En cambio, las capas ocultas permiten que la red combine múltiples límites simples para formar decisiones más complejas y precisas.</p>
-<h2>¿Qué es una red neuronal?</h2>
+<h2 id="que-es-una-red-neuronal"><a class="ancla" href="#que-es-una-red-neuronal" aria-label="Enlace a esta sección"></a>¿Qué es una red neuronal?</h2>
 <p>Una <strong>red neuronal artificial</strong> es un conjunto de neuronas conectadas entre sí que trabajan juntas para procesar información. Se inspiran en cómo funciona el cerebro humano, aunque de forma muy simplificada. Ya vimos, que cada neurona recibe entradas, las transforma aplicando una función matemática (lo que llamamos activación) y genera una salida. Pues bien, en una red neuronal, esta salida llega a otras neuronas conectadas. Al unir muchas neuronas, se consigue que la red pueda aprender patrones complejos que una sola neurona no es capaz de distinguir.</p>
 <p>Las redes al igual que las cebollas, como diría Shrek, se organizan en <strong>capas</strong>:</p>
 <ul>
@@ -118,7 +118,7 @@
 <li>Coches autónomos</li>
 </ul>
 <p>Y un largo etcétera de posibilidades.</p>
-<h2>Construyendo nuestra primera red neuronal</h2>
+<h2 id="construyendo-nuestra-primera-red-neuronal"><a class="ancla" href="#construyendo-nuestra-primera-red-neuronal" aria-label="Enlace a esta sección"></a>Construyendo nuestra primera red neuronal</h2>
 <p>Para resolver la operación XOR, nuestra red neuronal va a ser muy sencilla:</p>
 <ul>
 <li>La <strong>capa oculta</strong> tendrá dos neuronas.</li>
@@ -126,8 +126,8 @@
 </ul>
 <p>Esto es suficiente para resolver XOR. Cada neurona de la capa oculta aprenderá a distinguir una de las condiciones necesarias para que XOR funcione. La neurona de salida simplemente combinará esa información.</p>
 <p>Para entender cómo &quot;mapeamos&quot; de las neuronas ocultas a la de salida, piensa que cada neurona oculta detecta un patrón concreto (por ejemplo, que A sea 1 y B sea 0). La neurona de salida aprenderá a usar esas &quot;pistas&quot; que proporcionan las neuronas de la capa oculta para decidir su salida.</p>
-<h2>Código y explicación paso a paso</h2>
-<h3>Clase Neuron</h3>
+<h2 id="codigo-y-explicacion-paso-a-paso"><a class="ancla" href="#codigo-y-explicacion-paso-a-paso" aria-label="Enlace a esta sección"></a>Código y explicación paso a paso</h2>
+<h3 id="clase-neuron"><a class="ancla" href="#clase-neuron" aria-label="Enlace a esta sección"></a>Clase Neuron</h3>
 <p>En el artículo anterior ya vimos la clase Neuron. Aquí os pongo que métodos públicos tiene a modo de recordatorio:</p>
 <pre><code class="language-javascript">class Neuron {
   /**
@@ -150,7 +150,7 @@
   adjust(inputs, gradient) { }
 }
 </code></pre>
-<h3>Definiendo la red neuronal</h3>
+<h3 id="definiendo-la-red-neuronal"><a class="ancla" href="#definiendo-la-red-neuronal" aria-label="Enlace a esta sección"></a>Definiendo la red neuronal</h3>
 <p>El constructor simplemente inicializa la capa oculta y genera la neurona de salida. Aunque sólo es necesario dos neurona para resolver la operación XOR, ya hemos dejado el código genérico para recibir cualquier número de neuronas.</p>
 <pre><code class="language-javascript">class NeuralNetowrk {
   constructor(inputsNumber, activationFunction, derivateFunction, neuronsNumber, learningRate = 0.1) {
@@ -228,7 +228,7 @@
   return this.#derivateFunction(output) * weight * adjust;
 }
 </code></pre>
-<h3>Entrenando la red</h3>
+<h3 id="entrenando-la-red"><a class="ancla" href="#entrenando-la-red" aria-label="Enlace a esta sección"></a>Entrenando la red</h3>
 <p>El entrenamiento es muy parecido al que realizamos con una sóla neurona, así que hemos aprovechado para hacer que la API pública de la red neuronal sea similar a la de una neurona.</p>
 <pre><code class="language-javascript">const xorData = [
   { inputs: [0, 0], output: 0 },
@@ -251,7 +251,7 @@ console.log(Math.round(neuralNetwork.activate([1, 0]))); // Imprime 1
 console.log(Math.round(neuralNetwork.activate([1, 1]))); // Imprime 0
 </code></pre>
 <p>Bien, el código que hemos visto nos permite generar una red neuronal de forma muy sencilla. Hay formas de desarrollarla mucho más avanzadas y correctas como sería usar un <strong>gradiente descendente</strong>, pero como siempre digo, eso será tema para otros artículos.</p>
-<h2>Resumiendo...</h2>
+<h2 id="resumiendo"><a class="ancla" href="#resumiendo" aria-label="Enlace a esta sección"></a>Resumiendo...</h2>
 <ul>
 <li>Una <strong>neurona aislada</strong> es muy limitada, por lo que no sirve para operaciones complejas.</li>
 <li>Cuando unimos varias neuronas y les permitimos aprender juntas generamos una <strong>red neuronal</strong>.</li>
@@ -261,7 +261,7 @@ console.log(Math.round(neuralNetwork.activate([1, 1]))); // Imprime 0
 <p>Espero que os haya servido para entender un poco más las bases de este apasionante mundillo.</p>
 <p>El código del proyecto ya está actualizado en <a href="https://github.com/jafs/mini-ai">GitHub</a>, con la red neuronal. Podéis descargarlo, mejorarlo, experimentar y todo lo que se os ocurra.</p>
 <p>Muchas gracias si habéis llegado hasta aquí. Nos vemos en el próximo artículo.</p>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SE ESTÁ ESCRIBIENDO</strong><p>Todo esto está tomando forma de libro: <a href="/books/ia-zombi.html" data-umami-event="book-callout" data-umami-event-book="ia"><strong>Desarrollo con IA en un Apocalipsis Zombi</strong></a>, el tercero de la saga. Aún está en preparación; en su ficha tienes el índice y lo que ya se puede contar. Si quieres que te avisen cuando salga, <a href="https://www.amazon.es/stores/author/B0HHVXPHC5" data-umami-event="follow-author" data-umami-event-from="callout"><strong>sigue al autor en Amazon</strong></a>: el refugio no manda correos, pero Amazon sí.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SE ESTÁ ESCRIBIENDO</strong><p>Todo esto está tomando forma de libro: <a href="/books/ia-zombi.html" data-umami-event="book-callout" data-umami-event-book="ia"><strong>Desarrollo con IA en un Apocalipsis Zombi</strong></a>, el tercero de la saga. Aún está en preparación; en su ficha tienes el índice y lo que ya se puede contar. Si quieres que te avisen cuando salga, <a href="https://www.amazon.es/stores/author/B0HHVXPHC5" data-umami-event="follow-author" data-umami-event-from="callout"><strong>sigue al autor en Amazon</strong></a>: el refugio no manda correos, pero Amazon sí.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

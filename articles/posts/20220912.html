@@ -92,10 +92,10 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Faker: usa datos realistas en tus pruebas y demos</h1><p class="fecha-articulo">12-09-2022 · 2 min de lectura</p><p>¿Te has cansado de usar siempre John Doe o Juanita Banana como nombre en tus pruebas? ¿Sientes que los tests no tienen datos realistas? ¿Quieres hacer una demo con datos que parezcan completamente auténticos?</p>
+      <h1>Faker: usa datos realistas en tus pruebas y demos</h1><p class="fecha-articulo">12-09-2022 · 2 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#instalacion-del-proyecto">Instalación del proyecto</a></li><li class="h2"><a href="#uso-basico">Uso básico</a></li><li class="h2"><a href="#ejemplo-realista-generar-usuarios-para-una-api-o-demo">Ejemplo realista: generar usuarios para una API o demo</a></li><li class="h2"><a href="#conclusion">Conclusión</a></li></ol></details></nav><div class="cuerpo"><p>¿Te has cansado de usar siempre John Doe o Juanita Banana como nombre en tus pruebas? ¿Sientes que los tests no tienen datos realistas? ¿Quieres hacer una demo con datos que parezcan completamente auténticos?</p>
 <p>En ese caso, <a href="https://fakerjs.dev/"><strong>Faker</strong></a> es exactamente lo que necesitas. Esta librería para JavaScript y TypeScript te permite generar datos aleatorios pero increíblemente verosímiles: nombres, direcciones, correos electrónicos, colores, contraseñas, títulos de trabajo, elementos químicos, palabras, imágenes y muchísimo más.</p>
 <p>En este artículo ampliado veremos cómo usarla y añadiremos un ejemplo completo de generación de datos falsos para una aplicación realista.</p>
-<h2>Instalación del proyecto</h2>
+<h2 id="instalacion-del-proyecto"><a class="ancla" href="#instalacion-del-proyecto" aria-label="Enlace a esta sección"></a>Instalación del proyecto</h2>
 <p>Para que puedas hacer una prueba rápida, lo primero será inicializar un proyecto con TypeScript e instalar la librería:</p>
 <pre><code class="language-bash">npm init -y
 npm install --save-dev typescript
@@ -109,7 +109,7 @@ npm install @faker-js/faker --save-dev
 }
 </code></pre>
 <p>Listo. Ya podemos comenzar a generar datos realistas.</p>
-<h2>Uso básico</h2>
+<h2 id="uso-basico"><a class="ancla" href="#uso-basico" aria-label="Enlace a esta sección"></a>Uso básico</h2>
 <pre><code class="language-typescript">import { faker } from &quot;@faker-js/faker&quot;;
 
 // Si necesitas usar un idioma en específico, por ejemplo, en español puedes
@@ -143,7 +143,7 @@ console.log(faker.science.chemicalElement());
 // /media/fine.kar
 console.log(faker.system.filePath());
 </code></pre>
-<h2>Ejemplo realista: generar usuarios para una API o demo</h2>
+<h2 id="ejemplo-realista-generar-usuarios-para-una-api-o-demo"><a class="ancla" href="#ejemplo-realista-generar-usuarios-para-una-api-o-demo" aria-label="Enlace a esta sección"></a>Ejemplo realista: generar usuarios para una API o demo</h2>
 <p>Imagina que quieres poblar una base de datos local o simular un backend para una demo de frontend. Necesitas 20 usuarios <strong>coherentes</strong>, con su nombre, email, imagen de avatar, dirección completa y un rol laboral.</p>
 <p>Con Faker es tan sencillo como esto:</p>
 <pre><code class="language-typescript">import { faker } from &quot;@faker-js/faker&quot;;
@@ -209,10 +209,10 @@ console.log(JSON.stringify(usuarios, null, 2));
 <li>Quieres simular peticiones a una API con datos realistas.</li>
 <li>Vas a preparar demos sin datos personales reales.</li>
 </ul>
-<h2>Conclusión</h2>
+<h2 id="conclusion"><a class="ancla" href="#conclusion" aria-label="Enlace a esta sección"></a>Conclusión</h2>
 <p>Hemos podido ver como Faker es una herramienta imprescindible para demos, prototipos y testing. Te ahorra tiempo, te evita tener que inventar datos y te permite trabajar con ejemplos mucho más naturales. Además, de añadir un punto de aletoriedad que puede venir bien a la hora de testear el código.</p>
 <p>Aún hay muchas más funciones a utilizar. Pero lo mejor es dar una vuelta a la <a href="https://fakerjs.dev/api/">documentación</a> para descubrirlas todas. Espero que de ahora en adelante, puedas enriquecer los datos simulados gracias a esta librería.</p>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

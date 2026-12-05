@@ -93,7 +93,7 @@
   <main id="contenido">
     <article class="articulo prose caja">
       <h1>Aritmética binaria</h1><p class="fecha-articulo">01-03-2024 · 8 min de lectura</p><p>Hoy vamos a ver algo que se sale un poco de la tónica habitual de este blog. Pero, siempre viene bien volver a las bases de la informática. Así que espero que esta pequeña introducción al sistema binario y a su aritmética, pueda serte útil.</p>
-<h2>Sistemas de Numeración</h2>
+<h2 id="sistemas-de-numeracion"><a class="ancla" href="#sistemas-de-numeracion" aria-label="Enlace a esta sección"></a>Sistemas de Numeración</h2>
 <p>Un sistema de numeración lo podemos definir como un conjunto de reglas y convenios que nos permiten la representación de todos los números mediante varias cifras o símbolos. Los múltiples sistemas de numeración que existen podemos agruparlos principalmente en dos familias:</p>
 <p>Por un lado, están los que se rigen por reglas estrictas sin importar dónde esté la cifra o el símbolo. Estos son los sistemas basados en el <strong>Valor Absoluto</strong>. Un ejemplo de esto es el sistema de numeración romana, que utiliza las letras <code>I</code>, <code>V</code>, <code>X</code>, <code>L</code>, <code>C</code>, <code>D</code> y <code>M</code>. En este sistema, el valor de una letra siempre es el mismo, sin importar su posición dentro del número. Por ejemplo, el valor de <code>C</code> siempre será 100 independientemente de su posición:</p>
 <pre><code class="language-text">  MC = 1000 + (100)
@@ -108,7 +108,7 @@ CDLI = (-100) + 500 + 50 + 1
 4000  + 300   + 50    + 2 =
 4352
 </code></pre>
-<h3>Sistemas de numeración con valores relativos</h3>
+<h3 id="sistemas-de-numeracion-con-valores-relativos"><a class="ancla" href="#sistemas-de-numeracion-con-valores-relativos" aria-label="Enlace a esta sección"></a>Sistemas de numeración con valores relativos</h3>
 <p>La construcción de un sistema de numeración basado en valores relativos seguirá la definición siguiente:</p>
 <p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="3" y="0" width="4" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="4"/><rect x="8" y="2" width="1" height="4"/><rect x="2" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="3" y="7" width="4" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="8" y="8" width="2" height="2"/><rect x="10" y="10" width="2" height="2"/></svg><strong>DEFINICIÓN</strong><p>El valor decimal de un número es igual a la suma de los valores de los dígitos o símbolos correspondientes, multiplicados por la base elevada a la potencia definida por su posición.</p></div></p>
 <p>es decir, si:</p>
@@ -126,7 +126,7 @@ T = total de cifras que tiene el número
     369
 </code></pre>
 <p>Con lo que tenemos que el valor decimal del número <code>561</code> en base 8 es <code>369</code>; lo que podemos expresar como <code>591₈ = 369₁₀</code>.</p>
-<h3>Equivalencias entre sistemas de valores relativos</h3>
+<h3 id="equivalencias-entre-sistemas-de-valores-relativos"><a class="ancla" href="#equivalencias-entre-sistemas-de-valores-relativos" aria-label="Enlace a esta sección"></a>Equivalencias entre sistemas de valores relativos</h3>
 <p>En la tabla siguiente se pueden observar las equivalencias de distintos sistemas de numeración.</p>
 <table>
 <thead>
@@ -253,7 +253,7 @@ T = total de cifras que tiene el número
 </tbody></table>
 <!-- /wp:table -->
 
-<h2>Sistema Binario (Base 2)</h2>
+<h2 id="sistema-binario-base-2"><a class="ancla" href="#sistema-binario-base-2" aria-label="Enlace a esta sección"></a>Sistema Binario (Base 2)</h2>
 <p>El sistema binario, es la piedra angular del mundo de la informática. Es más, sólo nos tenemos que detener en el significado de <strong>bit</strong>, para comprobar como es una abreviatura de &quot;<em>binary digit</em>&quot; o dígito binario.</p>
 <p>Este sistema utiliza solamente dos símbolos diferentes: <code>0</code> y <code>1</code>. En el mundo informático esto es justo lo que representa un bit de información, podemos hablar de <code>verdadero</code> y <code>falso</code>, <code>encendido</code> y <code>apagado</code>, etc.</p>
 <p>Pero, ¿por qué es tan crucial el sistema binario en la programación? Básicamente por dos razones entre otras:</p>
@@ -261,7 +261,7 @@ T = total de cifras que tiene el número
 <li><strong>Eficiencia</strong>: Las computadoras digitales utilizan el sistema binario debido a su eficiencia. Es más fácil construir máquinas que solo necesitan distinguir entre dos estados.</li>
 <li><strong>Operaciones lógicas</strong>: Las operaciones fundamentales de la lógica booleana (<code>AND</code>, <code>OR</code>, <code>NOT</code>, etc.) se pueden representar y manipular fácilmente en el sistema binario.</li>
 </ul>
-<h3>Conversión de decimal a binario</h3>
+<h3 id="conversion-de-decimal-a-binario"><a class="ancla" href="#conversion-de-decimal-a-binario" aria-label="Enlace a esta sección"></a>Conversión de decimal a binario</h3>
 <p>Para convertir enteros decimales a la notación binaria, tan sólo hay que dividir el número decimal por 2 hasta que el cociente sea cero. Los restos de cada división formarán el número binario equivalente; el primer resto será la cifra que se encuentre más a la derecha mientras que el último resto será la cifra que se encuentre más a la izquierda.</p>
 <p>Como ejemplo, vamos a convertir el número <code>13</code> a su valor binario:</p>
 <pre><code class="language-text">13 : 2 = 6 + (1)
@@ -278,7 +278,7 @@ T = total de cifras que tiene el número
     (0)  3 |_2_
         (1) (1)
 </code></pre>
-<h3>Conversión de binario a decimal</h3>
+<h3 id="conversion-de-binario-a-decimal"><a class="ancla" href="#conversion-de-binario-a-decimal" aria-label="Enlace a esta sección"></a>Conversión de binario a decimal</h3>
 <p>Al igual que con el resto de sistemas de numeración, cada símbolo tiene un valor en función del lugar que ocupa. Así, por ejemplo, el valor decimal del número 101011₂ es:</p>
 <pre><code class="language-text">N = 1×2⁵ + 0×2⁴ + 1×2³ + 0×2² + 1×2¹ + 1×2⁰ =
     32   +   0  +   8  +   0  +   2  +   1 = 43
@@ -308,7 +308,7 @@ Le sumamos la cifra siguiente: 1010(1)1       |  20  + 1₁ = 21
 Multiplicamos por 2 el nuevo resultado        |  21  × 2  = 42
 Le sumamos la cifra siguiente: 10101(1)       |  42  + 1₀ = 43
 </code></pre>
-<h3>Fracciones</h3>
+<h3 id="fracciones"><a class="ancla" href="#fracciones" aria-label="Enlace a esta sección"></a>Fracciones</h3>
 <h4>Conversión de fracciones decimales en binarias</h4>
 <p>En general el proceso de conversión de un sistema a otro de la parte fraccionaria de un número es diferente al utilizado para la parte entera. Con frecuencia este proceso es el inverso para la fracción.</p>
 <p>Para convertir una fracción decimal en binaria se multiplica la fracción binaria por 2, correspondiendo la parte entera del producto al primer dígito binario. Se repite la operación con la parte decimal del producto anterior obteniendo un nuevo entero que será el siguiente dígito binario. Así sucesivamente hasta que la fracción quede reducida a cero, o se haya quedado una cantidad suficiente de dígitos binarios, en el caso de una fracción periódica.</p>
@@ -348,7 +348,7 @@ Le sumamos la cifra siguiente: 10101(1)       |  42  + 1₀ = 43
             0    + 0,5   + 0,25  + 0     + 0,0625 + 0     + 0,015625 = 0,828125
 0,110101₂ = 0,828125₁₀
 </code></pre>
-<h3>Suma binaria</h3>
+<h3 id="suma-binaria"><a class="ancla" href="#suma-binaria" aria-label="Enlace a esta sección"></a>Suma binaria</h3>
 <p>En esencia, la suma binaria es muy semejante a la suma decimal; la tabla de sumar binaria, es mucho más reducida que la decimal, como se puede observar a continuación.</p>
 <pre><code class="language-text">0 + 0 = 0
 0 + 1 = 1
@@ -369,7 +369,7 @@ Le sumamos la cifra siguiente: 10101(1)       |  42  + 1₀ = 43
 -------
  101110
 </code></pre>
-<h3>Resta binaria</h3>
+<h3 id="resta-binaria"><a class="ancla" href="#resta-binaria" aria-label="Enlace a esta sección"></a>Resta binaria</h3>
 <p>Las reglas de la resta binaria aparecen esquematizadas a continuación:</p>
 <pre><code class="language-text">0 - 0 = 0
 1 - 1 = 0
@@ -412,7 +412,7 @@ Le sumamos la cifra siguiente: 10101(1)       |  42  + 1₀ = 43
 
 # Con esto tenemos que 11101 - 111 = 10110&lt;/pre&gt;
 </code></pre>
-<h3>Multiplicación binaria</h3>
+<h3 id="multiplicacion-binaria"><a class="ancla" href="#multiplicacion-binaria" aria-label="Enlace a esta sección"></a>Multiplicación binaria</h3>
 <p>Las reglas de multiplicar en binario serían las siguientes:</p>
 <pre><code class="language-text">0 × 0 = 0
 0 × 1 = 0
@@ -431,7 +431,7 @@ Le sumamos la cifra siguiente: 10101(1)       |  42  + 1₀ = 43
  1010110001
 </code></pre>
 <p>Como se puede observar, sólo hay dos casos, o repetir el multiplicando cuando el valor a usar del multiplicador es 1 o tener el valor 0, en caso de que ese sea el valor a usar del multiplicador.</p>
-<h3>División binaria</h3>
+<h3 id="division-binaria"><a class="ancla" href="#division-binaria" aria-label="Enlace a esta sección"></a>División binaria</h3>
 <p>La división binaria debe hacerse de idéntica manera a como se hace la división decimal con la salvedad de que la diferencia entre la parte correspondiente del dividendo y el producto obtenido al multiplicar el divisor por la cifra correspondiente del cociente, debe hacerse e binario. Veamos un ejemplo:</p>
 <pre><code class="language-text">100010 |_110_
 -110     101

@@ -92,8 +92,8 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Benckmark: switch con caracteres</h1><p class="fecha-articulo">23-10-2018 · 2 min de lectura</p><p>En esta ocasión traemos una prueba sencilla para comprobar si es más rápido tener un switch en el que se comprueben cadenas de un carácter, o por el contrario es más veloz convertir antes dichos caracteres a su valor ASCII. En el segundo caso nos valdremos del uso de <a href="https://developer.mozilla.org/es/docs/Web/JavaScript/Referencia/Objetos_globales/String/charCodeAt"><code>charCodeAt()</code></a>.</p>
-<h2>Función 1. Switch con cadenas</h2>
+      <h1>Benckmark: switch con caracteres</h1><p class="fecha-articulo">23-10-2018 · 2 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#funcion-1-switch-con-cadenas">Función 1. Switch con cadenas</a></li><li class="h2"><a href="#funcion-2-switch-con-ascii">Función 2. Switch con ASCII</a></li><li class="h2"><a href="#la-bateria-de-pruebas">La batería de pruebas</a></li><li class="h2"><a href="#resultados">Resultados</a></li></ol></details></nav><div class="cuerpo"><p>En esta ocasión traemos una prueba sencilla para comprobar si es más rápido tener un switch en el que se comprueben cadenas de un carácter, o por el contrario es más veloz convertir antes dichos caracteres a su valor ASCII. En el segundo caso nos valdremos del uso de <a href="https://developer.mozilla.org/es/docs/Web/JavaScript/Referencia/Objetos_globales/String/charCodeAt"><code>charCodeAt()</code></a>.</p>
+<h2 id="funcion-1-switch-con-cadenas"><a class="ancla" href="#funcion-1-switch-con-cadenas" aria-label="Enlace a esta sección"></a>Función 1. Switch con cadenas</h2>
 <p>Para la primera función, tan sólo tendremos un switch que compruebe las cadenas que queramos &quot;controlar&quot;. Tanto, en esta función, como en la siguiente, se ha dejado el código del case vacío, de forma que se evite obtener datos falseados por operaciones que se realicen en dicho case.</p>
 <pre><code class="language-javascript">function switchString(value) {
   switch (value) {
@@ -106,7 +106,7 @@
   }
 }
 </code></pre>
-<h2>Función 2. Switch con ASCII</h2>
+<h2 id="funcion-2-switch-con-ascii"><a class="ancla" href="#funcion-2-switch-con-ascii" aria-label="Enlace a esta sección"></a>Función 2. Switch con ASCII</h2>
 <p>Con la segunda función se convierte el &quot;caracter&quot; recibido en su correspondiente valor ASCII. De forma que, el switch se llevará a cabo sobre dicho valor. Como podréis comprobar el código no contiene comprobaciones extra para evitar que se alteren los resultados.</p>
 <pre><code class="language-javascript">function switchAscii(value) {
   let code = value.charCodeAt(0);
@@ -120,7 +120,7 @@
   }
 }
 </code></pre>
-<h2>La batería de pruebas</h2>
+<h2 id="la-bateria-de-pruebas"><a class="ancla" href="#la-bateria-de-pruebas" aria-label="Enlace a esta sección"></a>La batería de pruebas</h2>
 <p>El código encargado de medir los tiempos para las dos pruebas será el mismo en ambos casos. Llamando a una u otra función dependiendo de la prueba.</p>
 <pre><code class="language-javascript">function test() {
     var roundTime = 0,
@@ -143,7 +143,7 @@
     console.log(&#39;Media: &#39; + (roundTime / 10) + &#39;ms&#39;);
 }
 </code></pre>
-<h2>Resultados</h2>
+<h2 id="resultados"><a class="ancla" href="#resultados" aria-label="Enlace a esta sección"></a>Resultados</h2>
 <p>Para mí ha sido una sorpresa ver lo lento que ha funcionado convertir a ASCII, siendo el ganador con diferencia el switch de caracteres:</p>
 <table>
 <thead>
@@ -192,7 +192,7 @@
 </tr>
 </tbody></table>
 <p>Como resultado de las pruebas, se observa una clara vencedora, la función con el switch de cadenas. Esta función es casi 30 veces más rápida que la encargada de convertir el carácter a ASCII.</p>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

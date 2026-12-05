@@ -92,7 +92,7 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>3 formas extra de definir constantes con TypeScript</h1><p class="fecha-articulo">04-01-2022 · 2 min de lectura</p><p>Seguramente ya te has habituado al uso de <code>const</code> en TypeScript (y espero que en JavaScript también, no me declares constantes con <code>let</code> o <code>var</code> &#x1f609;). Y sabemos que con elementos de tipo primitivo funciona de lujo:</p>
+      <h1>3 formas extra de definir constantes con TypeScript</h1><p class="fecha-articulo">04-01-2022 · 2 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#metodo-1-declarando-un-objeto-como-const">Método 1. Declarando un objeto como const</a></li><li class="h2"><a href="#metodo-2-usando-readonly">Método 2. Usando readonly</a></li><li class="h2"><a href="#metodo-3-arrays-constantes">Método 3. Arrays constantes</a></li></ol></details></nav><div class="cuerpo"><p>Seguramente ya te has habituado al uso de <code>const</code> en TypeScript (y espero que en JavaScript también, no me declares constantes con <code>let</code> o <code>var</code> &#x1f609;). Y sabemos que con elementos de tipo primitivo funciona de lujo:</p>
 <pre><code class="language-javascript">const NAME: string = &quot;Juan&quot;;
 // Esta sentencia da error, puesto que no puedes reasignar una primitiva
 // declarada con const.
@@ -110,7 +110,7 @@ person.hobbies = [&quot;mirar al horizonte pensativo&quot;];
 </code></pre>
 <p>Y es que el declarar como constante un objeto, lo que no permite es reasignar la referencia al objeto, pero sí podremos modificar el valor de sus atributos. Es decir, con el ejemplo superior, lo único que no podremos hacer es tener lo siguiente: <code>person = { nuevo contenido }</code> o <code>person = anotherPerson</code>.</p>
 <p>Hoy veremos varias formas de poder declarar objetos como constantes, de forma que no podamos tampoco cambiar sus atributos. Eso sí, sólo desde TypeScript, en JavaScript no existen estas restricciones, por desgracia.</p>
-<h2>Método 1. Declarando un objeto como const</h2>
+<h2 id="metodo-1-declarando-un-objeto-como-const"><a class="ancla" href="#metodo-1-declarando-un-objeto-como-const" aria-label="Enlace a esta sección"></a>Método 1. Declarando un objeto como const</h2>
 <p>En este caso, lo que usaremos es <code>const</code> como tipo del objeto. De esta forma ya no será posible modificar sus atributos.</p>
 <pre><code class="language-javascript">const person: Person = {
  hobbies: [] as string[],
@@ -126,7 +126,7 @@ person.hobbies = [&quot;leer&quot;];
 // propios métodos.
 person.contents.push(&quot;escribir&quot;);
 </code></pre>
-<h2>Método 2. Usando readonly</h2>
+<h2 id="metodo-2-usando-readonly"><a class="ancla" href="#metodo-2-usando-readonly" aria-label="Enlace a esta sección"></a>Método 2. Usando readonly</h2>
 <p>Si usamos el modificador <code>readonly</code> en un atributo de una clase, un tipo, o una interfaz. Éste pasará a ser de sólo lectura.</p>
 <pre><code class="language-typescript">// Ejemplo con tipos
 // -----------------
@@ -195,7 +195,7 @@ class Car {
 // }
 </code></pre>
 <p>En este caso te recomiendo que llegues a un consenso para o inicializar los atributos readonly de las clases nada más declararlos, o en el constructor, simplemente por claridad.</p>
-<h2>Método 3. Arrays constantes</h2>
+<h2 id="metodo-3-arrays-constantes"><a class="ancla" href="#metodo-3-arrays-constantes" aria-label="Enlace a esta sección"></a>Método 3. Arrays constantes</h2>
 <p>Este es otro de los casos mágicos que nos permite TypeScript, y es tener arrays con elementos constantes. Es decir, que una vez creado el array, ya no podrá ser modificado. Para ello, los métodos <code>push</code>, <code>pop</code>, <code>splice</code>, etc, dejan de estar disponibles (es sólo a nivel de compilación de TypeScript, si accedes a ese array desde JavaScript será como cualquier otro).</p>
 <pre><code class="language-typescript">const hobbies: readonly string[] = [&quot;leer&quot;, &quot;nadar&quot;, &quot;series de ciencia ficción&quot;];
 
@@ -209,7 +209,7 @@ hobbies[3] = &quot;pasear&quot;;
 </code></pre>
 <hr>
 <p>Si quieres ver un resumen puedes revisar este <a href="https://www.instagram.com/p/CYUftUCoEU4/">cheat sheet de atributos constantes  en Instagram</a>.</p>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

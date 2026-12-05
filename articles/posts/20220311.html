@@ -92,11 +92,11 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Convertir una imagen en caracteres con JavaScript</h1><p class="fecha-articulo">11-03-2022 · 3 min de lectura</p><p>Peleándome un poco con los canvas de JavaScript, estuve viendo que era posible extraer la información de color de cada pixel. Por lo que pensé ¿y si convierto esa información de color en un carácter? Pues dicho y hecho, en este artículo vamos a ver el código de un proyecto de ejemplo (del que puedes ver todo su código en <a href="https://github.com/jafs/ascii_art">Github</a>), y que es capaz de transformar una fotografía en un conjunto de caracteres.</p>
+      <h1>Convertir una imagen en caracteres con JavaScript</h1><p class="fecha-articulo">11-03-2022 · 3 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#dentro-del-codigo">Dentro del código</a></li><li class="h2"><a href="#de-regalo">De regalo...</a></li><li class="h2"><a href="#en-conclusion">En conclusión</a></li></ol></details></nav><div class="cuerpo"><p>Peleándome un poco con los canvas de JavaScript, estuve viendo que era posible extraer la información de color de cada pixel. Por lo que pensé ¿y si convierto esa información de color en un carácter? Pues dicho y hecho, en este artículo vamos a ver el código de un proyecto de ejemplo (del que puedes ver todo su código en <a href="https://github.com/jafs/ascii_art">Github</a>), y que es capaz de transformar una fotografía en un conjunto de caracteres.</p>
 <p>Por ejemplo, gracias a él he podido convertir una foto con muchos años en la que salimos mi hermana y yo, en lo siguiente:</p>
 <p><img src="/images/ascii.png" alt="Ejemplo"></p>
 <p>Además, es posible escoger un conjunto personalizado de caracteres, así como el número de caracteres utilizado como ancho y como alto de la imagen convertida. Pero, dejo de enrollarme y pasamos a ver cómo funciona todo esto.</p>
-<h2>Dentro del código</h2>
+<h2 id="dentro-del-codigo"><a class="ancla" href="#dentro-del-codigo" aria-label="Enlace a esta sección"></a>Dentro del código</h2>
 <p>El código está escrito en TypeScript, pero no es complicado, por lo que cualquier persona debería poder comprender qué es lo que hace.</p>
 <p>Comenzaremos por la parte de más bajo nivel. Lo primero que necesitamos es una de las varias fórmulas que hay para convertir los colores RGB a un tono de gris, para ello tenemos la función siguiente:</p>
 <pre><code class="language-typescript">function rgbToGray(red: number, green: number, blue: number): number {
@@ -187,7 +187,7 @@ function loadImageOnCanvas(canvas: HTMLCanvasElement, imageElement: HTMLImageEle
 <pre><code class="language-typescript">const DEFAULT_CHARACTERS: string[] = [&quot;@&quot;, &quot;M&quot;, &quot;#&quot;, &quot;A&quot;, &quot;3&quot;, &quot;?&quot;, &quot;*&quot;, &quot;-&quot;, &quot; &quot;];
 </code></pre>
 <p>Estos vendrán ordenados del que represente tonos más oscuros, a tonos más claros.</p>
-<h2>De regalo...</h2>
+<h2 id="de-regalo"><a class="ancla" href="#de-regalo" aria-label="Enlace a esta sección"></a>De regalo...</h2>
 <p>Como extra, parte del código anterior podría servirnos para hacer una copia en blanco y negro de una imagen. Para ello, podemos crear un canvas con las mismas dimensiones y por cada pixel podríamos hacer lo siguiente:</p>
 <pre><code class="language-typescript">function canvasToString(canvas: HTMLCanvasElement, characters: string[]): string {
 ...
@@ -221,9 +221,9 @@ function toHexadecimalString(value) {
   return stringValue;
 }
 </code></pre>
-<h2>En conclusión</h2>
+<h2 id="en-conclusion"><a class="ancla" href="#en-conclusion" aria-label="Enlace a esta sección"></a>En conclusión</h2>
 <p>Espero que este código te haya servido como curiosidad, y estás invitados a sugerir cualquier mejora o avisar de cualquier error en cualquiera de mis redes. También puedes trastear con el código, probar vuestros propios ajustes de caracteres, etc.</p>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

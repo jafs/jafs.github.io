@@ -92,8 +92,8 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Benckmark: concatenación en JavaScript</h1><p class="fecha-articulo">14-07-2016 · 3 min de lectura</p><p>La concatenación de cadenas es una de las operaciones que con más frecuencia se repiten en los desarrollos de aplicaciones. Es por ello, realizar dicha operación de forma óptima incrementará el rendimiento y disminuirá el uso de recursos de nuestra aplicación. En este banco de pruebas vamos a observar cuatro funciones distintas para realizar concatenar y descubrir cuál es la más rápida.</p>
-<h2>Función 1. Concatenación por instrucción</h2>
+      <h1>Benckmark: concatenación en JavaScript</h1><p class="fecha-articulo">14-07-2016 · 3 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#funcion-1-concatenacion-por-instruccion">Función 1. Concatenación por instrucción</a></li><li class="h2"><a href="#funcion-2-concatenacion-con-arrays">Función 2. Concatenación con arrays</a></li><li class="h2"><a href="#funcion-3-concatenacion-en-una-instruccion">Función 3. Concatenación en una instrucción</a></li><li class="h2"><a href="#funcion-4-interpolacion-de-cadenas">Función 4. Interpolación de cadenas</a></li><li class="h2"><a href="#la-bateria-de-pruebas">La batería de pruebas</a></li><li class="h2"><a href="#resultados">Resultados</a></li></ol></details></nav><div class="cuerpo"><p>La concatenación de cadenas es una de las operaciones que con más frecuencia se repiten en los desarrollos de aplicaciones. Es por ello, realizar dicha operación de forma óptima incrementará el rendimiento y disminuirá el uso de recursos de nuestra aplicación. En este banco de pruebas vamos a observar cuatro funciones distintas para realizar concatenar y descubrir cuál es la más rápida.</p>
+<h2 id="funcion-1-concatenacion-por-instruccion"><a class="ancla" href="#funcion-1-concatenacion-por-instruccion" aria-label="Enlace a esta sección"></a>Función 1. Concatenación por instrucción</h2>
 <p>En esta primera función, se irá concatenando en cada instrucción una cadena. Se presenta el problema que así se genera una cadena nueva en cada concatenación, lo que provoca un mayor consumo de memoria. Pero presenta la ventaja de que no es necesario conocer de antemano cuantas cadenas intervienen en la operación.</p>
 <pre><code class="language-javascript">function concatenate() {
     var text = &#39;&#39;,
@@ -104,7 +104,7 @@
     }
 }
 </code></pre>
-<h2>Función 2. Concatenación con arrays</h2>
+<h2 id="funcion-2-concatenacion-con-arrays"><a class="ancla" href="#funcion-2-concatenacion-con-arrays" aria-label="Enlace a esta sección"></a>Función 2. Concatenación con arrays</h2>
 <p>En varios artículos y libros he llegado a leer que una alternativa al uso de concatenación estándar, es ir añadiendo cadenas a un array y luego realizar una operación <code>join()</code> con cadena vacía. Como se observará en los resultados, esta operación es la más lenta.</p>
 <pre><code class="language-javascript">function concatenate() {
     var text = [],
@@ -117,7 +117,7 @@
     text = text.join(&#39;&#39;);
 }
 </code></pre>
-<h2>Función 3. Concatenación en una instrucción</h2>
+<h2 id="funcion-3-concatenacion-en-una-instruccion"><a class="ancla" href="#funcion-3-concatenacion-en-una-instruccion" aria-label="Enlace a esta sección"></a>Función 3. Concatenación en una instrucción</h2>
 <p>En esta ocasión, se realizan todas las operaciones de concatenación en una única instrucción. Claro para esta alternativa es necesario conocer de antemano cuales son las variables y cadenas a concatenar, pero es sin lugar a dudas la más rápida.</p>
 <pre><code class="language-javascript">function concatenate() {
     var text = &#39;&#39;,
@@ -130,7 +130,7 @@
     text = values[0] + values[1] + values[2] + values[3] + values[4];
 }
 </code></pre>
-<h2>Función 4. Interpolación de cadenas</h2>
+<h2 id="funcion-4-interpolacion-de-cadenas"><a class="ancla" href="#funcion-4-interpolacion-de-cadenas" aria-label="Enlace a esta sección"></a>Función 4. Interpolación de cadenas</h2>
 <p>En el estándar ES6 se ha incluido la interpolación de cadenas, esto es, que se pueden introducir valores de variables dentro de una cadena (lo veremos en profundidad en un futuro artículo). En esta ocasión el rendimiento es más rápido que la función 1, pero recordad que hay que revisar la compatibilidad con todos los navegadores.</p>
 <pre><code class="language-javascript">function concatenate() {
     var text = &#39;&#39;,
@@ -143,7 +143,7 @@
     text = `${values[0]}${values[1]}${values[2]}${values[3]}${values[4]}`
 }
 </code></pre>
-<h2>La batería de pruebas</h2>
+<h2 id="la-bateria-de-pruebas"><a class="ancla" href="#la-bateria-de-pruebas" aria-label="Enlace a esta sección"></a>La batería de pruebas</h2>
 <p>El código para todas las pruebas será el mismo, por un lado tendremos un HTML muy básico que mostrará una tabla de resultados:</p>
 <pre><code class="language-html">&lt;table&gt;
     &lt;tr id=&quot;data&quot;&gt;
@@ -180,7 +180,7 @@ function test() {
     addResult((roundTime / 10) + &#39;ms&#39;, row, true);
 }
 </code></pre>
-<h2>Resultados</h2>
+<h2 id="resultados"><a class="ancla" href="#resultados" aria-label="Enlace a esta sección"></a>Resultados</h2>
 <p>Una vez ejecutadas nuestras tres funciones de pruebas, se obtienen los siguientes resultados:</p>
 <table>
 <thead>
@@ -265,7 +265,7 @@ function test() {
 <li><a href="https://jsfiddle.net/juglan/hsuwzb3o/">Función 3 en JSFiddle</a></li>
 <li><a href="https://jsfiddle.net/juglan/vtyjw1ub/">Función 4 en JSFiddle</a></li>
 </ul>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

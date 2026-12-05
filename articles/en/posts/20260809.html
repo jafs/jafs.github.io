@@ -99,9 +99,9 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>The Brains, the Good, the Bad and the Ugly: When SRP Meets GBU</h1><p class="fecha-articulo">2026-08-09 · 20 min read · <a href="/articles/posts/20260809.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><p>The <a href="/articles/en/posts/20260802.html">previous article</a> had a small limitation that I didn&#39;t notice until I started using the pattern more often, on more complex projects.</p>
+      <h1>The Brains, the Good, the Bad and the Ugly: When SRP Meets GBU</h1><p class="fecha-articulo">2026-08-09 · 20 min read · <a href="/articles/posts/20260809.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><div class="con-indice"><nav class="indice" aria-label="Table of contents"><details><summary>contents</summary><ol><li class="h2"><a href="#enter-the-brains">Enter the Brains</a></li><li class="h3"><a href="#the-brains-the-thinker-and-strategist">🥸 The Brains (the thinker and strategist)</a></li><li class="h3"><a href="#the-good-the-optimistic-developer">🤠 The Good (the optimistic developer)</a></li><li class="h2"><a href="#the-law-of-the-town-the-pattern-clean">The law of the town: the pattern, clean</a></li><li class="h2"><a href="#the-roles-don-t-come-with-an-actor">The roles don&#39;t come with an actor</a></li><li class="h2"><a href="#welcome-to-code-city-implementing-the-gbu-pattern-in-claude-code">Welcome to Code City: implementing the GBU pattern in Claude Code</a></li><li class="h2"><a href="#the-flow-phase-by-phase">The flow, phase by phase</a></li><li class="h2"><a href="#day-to-day-flows">Day-to-day flows</a></li><li class="h3"><a href="#later-runs">Later runs</a></li><li class="h3"><a href="#the-cautious-version-for-big-tasks">The cautious version for big tasks</a></li><li class="h3"><a href="#the-individual-pieces">The individual pieces</a></li><li class="h2"><a href="#quirks-of-this-implementation">Quirks of this implementation</a></li><li class="h2"><a href="#the-sheriff-s-shortcuts">The Sheriff&#39;s shortcuts</a></li><li class="h2"><a href="#when-things-go-sideways">When things go sideways</a></li><li class="h2"><a href="#wrapping-up">Wrapping up</a></li></ol></details></nav><div class="cuerpo"><p>The <a href="/articles/en/posts/20260802.html">previous article</a> had a small limitation that I didn&#39;t notice until I started using the pattern more often, on more complex projects.</p>
 <p>In this one we&#39;re going to fix it by adding a new character at the start of the pattern, and we&#39;ll see how to apply it to a real case with Claude Code. So here begins a new adventure in the Wild West of software.</p>
-<h2>Enter the Brains</h2>
+<h2 id="enter-the-brains"><a class="ancla" href="#enter-the-brains" aria-label="Link to this section"></a>Enter the Brains</h2>
 <p><img src="/resources/20260809/gbu-2-full.webp" alt="Cartoon of the four agents in the sheriff's office: the Brains makes the plan, the Good codes the step, the Bad attacks the code and the Ugly audits against the plan (labels in Spanish)"></p>
 <p>Every group has one. The guy who leans back the moment a problem shows up and says &quot;well, obviously, what you should&#39;ve done is...&quot; Mr. Know-It-All. (People usually call him something ruder, but you get the idea.)</p>
 <p>That&#39;s exactly what the pattern was missing. And no, I don&#39;t mean the smart-a... (I can see you coming). I mean the Brains. Several of you pointed out the same thing after the first article: why did the Good have to do two different jobs, planning and programming?</p>
@@ -112,7 +112,7 @@
 </ul>
 <p>The beauty of this upgrade is that now each agent has exactly one responsibility: the Brains thinks, the Good implements, the Ugly reviews and the Bad tries to break the result.</p>
 <p>Following the template from the previous article, two things change:</p>
-<h3>🥸 The Brains (the thinker and strategist)</h3>
+<h3 id="the-brains-the-thinker-and-strategist"><a class="ancla" href="#the-brains-the-thinker-and-strategist" aria-label="Link to this section"></a>🥸 The Brains (the thinker and strategist)</h3>
 <p>He&#39;s the quiet type who never draws first. When a new case comes in, he shuts himself in the sheriff&#39;s office with all the reports, studies the situation and comes out with a clear plan, so the Good doesn&#39;t improvise or wander into a dead end. He never writes a line of code: his job is done once the trail is clearly marked.</p>
 <ul>
 <li><strong>Input</strong>: The functional spec, the technical spec and the current state of the project.</li>
@@ -122,7 +122,7 @@
 <blockquote>
 <p>&quot;You are the Brains. You are a Senior Software Architect who specializes in turning a spec into an incremental implementation plan. Read the functional and technical spec, analyze the current state of the project and produce a plan broken into small steps. Do not write code. Your only output must be the plan.&quot;</p>
 </blockquote>
-<h3>🤠 The Good (the optimistic developer)</h3>
+<h3 id="the-good-the-optimistic-developer"><a class="ancla" href="#the-good-the-optimistic-developer" aria-label="Link to this section"></a>🤠 The Good (the optimistic developer)</h3>
 <p>You already know he&#39;s the agent in charge of the implementation. Now he takes the next step in the plan the Brains prepared and implements it, following the project&#39;s functional and technical spec. He no longer has to figure out what to do, just follow the trail.</p>
 <ul>
 <li><strong>Input</strong>: The plan, the functional spec and the technical spec.</li>
@@ -134,7 +134,7 @@
 </blockquote>
 <hr>
 <p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTE FROM THE CABIN</strong><p>These are short sample prompts to give you the idea. In the hands-on part of the article you&#39;ll see much more complete prompts, tailored to a real workflow.</p></div></p>
-<h2>The law of the town: the pattern, clean</h2>
+<h2 id="the-law-of-the-town-the-pattern-clean"><a class="ancla" href="#the-law-of-the-town-the-pattern-clean" aria-label="Link to this section"></a>The law of the town: the pattern, clean</h2>
 <p>Before we get down in the mud with more complex examples, let&#39;s look at the whole flow:</p>
 <pre><code class="language-text">🥸 The Brains (only once)
    analyzes the task and the project and writes the plan:
@@ -161,7 +161,7 @@ For each pending step in the plan:
 <li><strong>Verdicts with an exact token, loops with a cap.</strong> The verifiers don&#39;t narrate their process or list what&#39;s fine: they answer with the exact approval token or with a report of what&#39;s failing. Nothing else. Demanding literally <code>SOBREVIVIO_AL_MALO</code> (&quot;survived the Bad&quot;) and <code>APROBADO_POR_EL_FEO</code> (&quot;approved by the Ugly&quot;) rules out the classic &quot;I approve, although I&#39;d suggest...&quot;, which would cost the Sheriff more inference and, a lot of the time, stop the run to ask you what to do. That&#39;s also why each verifier gets a maximum number of rounds per step: give an LLM a fuzzy stopping condition and it can go around in circles forever.</li>
 </ol>
 <p>As you can see, there aren&#39;t hundreds of rules to learn, just five simple ones. Also notice there&#39;s nothing about which tool runs it, how it&#39;s launched, which model each agent uses, who commits or when, or what exactly happens when a verifier runs out of rounds. All of that depends on who implements it and what they need.</p>
-<h2>The roles don&#39;t come with an actor</h2>
+<h2 id="the-roles-don-t-come-with-an-actor"><a class="ancla" href="#the-roles-don-t-come-with-an-actor" aria-label="Link to this section"></a>The roles don&#39;t come with an actor</h2>
 <p>Something else to keep in mind: nowhere did we say the same tool has to play every character. Or even that they all have to be AI. The pattern defines the plot each role follows in this western, but the casting is up to you.</p>
 <ul>
 <li>🥸 <strong>The Brains can be a human.</strong> An architect or a tech lead who writes the plan by hand, or who corrects the draft the AI suggests. For very large tasks that&#39;s worth considering, since the plan is the cheapest moment in the whole movie to bring in human judgment. And even if an AI plays the part, there are tools made to help it: the spec kits sprouting up around SDD exist precisely to refine specs before anyone writes a line of code.</li>
@@ -174,7 +174,7 @@ For each pending step in the plan:
 <p>One advantage of using some of these tools for the roles is that the actors who don&#39;t use AI are <strong>deterministic</strong>. Same input, same verdict, every time, which saves us hallucinations and tokens. And a role doesn&#39;t have to be played by a single actor, either: nothing stops you from casting a Bad who&#39;s really a whole gang, an LLM agent, a fuzzer and a property-based suite all working together, or an Ugly who&#39;s Sonar plus an agent that interprets whatever falls below a warning. In those cases, the role&#39;s verdict is the verdict of the group, so the output is still <code>SOBREVIVIO_AL_MALO</code> as long as nobody manages to break anything.</p>
 <p>In the end, the pattern only asks three things of each role: that it <strong>exists</strong>, that it&#39;s <strong>isolated from whoever implements</strong> and that it <strong>delivers a clear verdict</strong>.</p>
 <p>After all that, let&#39;s look at <strong>my</strong> personal cast for working with Claude Code. Every role is played by an LLM agent, with a Sheriff orchestrating. So this is a reference implementation, set up for one particular workflow. Feel free to copy it if it fits, but you&#39;re completely free to tweak every step. Also, I wrote the prompts in Spanish, so that none of the tricky parts are left open to interpretation because of a translation slip on my end. Like everything else here, write yours in whatever language you prefer.</p>
-<h2>Welcome to Code City: implementing the GBU pattern in Claude Code</h2>
+<h2 id="welcome-to-code-city-implementing-the-gbu-pattern-in-claude-code"><a class="ancla" href="#welcome-to-code-city-implementing-the-gbu-pattern-in-claude-code" aria-label="Link to this section"></a>Welcome to Code City: implementing the GBU pattern in Claude Code</h2>
 <p>Now it&#39;s time to get off the horse. The pattern lives in a handful of markdown files you can copy into any project. You&#39;ll find them all in the <a href="https://github.com/jafs/gbu">gbu repository</a>.</p>
 <pre><code class="language-text">your-project/
 └── .claude/
@@ -225,7 +225,7 @@ For each pending step in the plan:
 <p>The Brains and the Good are roles the Sheriff himself plays, with all the context of the session: whoever implements needs to know everything. But the Bad and the Ugly are subagents that start without that context: they haven&#39;t seen the implementation or the conversation that produced it. All they have is the plan and the code on disk.</p>
 <p>The central artifact is <code>PLAN.md</code>, with four sections: <strong>Task</strong> (the expected behavior), <strong>Context</strong> (the project conventions that shape the implementation), <strong>Execution mode</strong> (more on that in a second) and <strong>Steps</strong> (checkboxes). A checked box means that step is done.</p>
 <p>I added the <strong>Execution mode</strong> section, which the pattern doesn&#39;t say anything about, because depending on the case I sometimes trust an automatic commit (test projects, mini PoCs and so on), and other times I&#39;d rather take a look, even a quick one, at everything that was generated before pushing it. So the first time <code>/gbu</code> starts a plan, the Sheriff asks you what to do when each step closes.</p>
-<h2>The flow, phase by phase</h2>
+<h2 id="the-flow-phase-by-phase"><a class="ancla" href="#the-flow-phase-by-phase" aria-label="Link to this section"></a>The flow, phase by phase</h2>
 <pre><code class="language-text">PHASE 0 (only once)
   🥸 The Brains analyzes the project and the team agreements
      and writes PLAN.md: Task + Context + Steps with checkboxes
@@ -258,7 +258,7 @@ For each pending step in the plan:
 When no steps are left: COMPLETED SUCCESSFULLY
 </code></pre>
 <p>Each run of <code>/gbu</code> moves the plan forward step by step, and a step only closes once the Bad has said exactly <code>SOBREVIVIO_AL_MALO</code> (or whatever he couldn&#39;t break has been logged as debt, more on that later) and then the Ugly has said exactly <code>APROBADO_POR_EL_FEO</code>. If the Ugly rejects the work three times in a row, the Sheriff doesn&#39;t keep pushing blindly: he stops and asks you for help.</p>
-<h2>Day-to-day flows</h2>
+<h2 id="day-to-day-flows"><a class="ancla" href="#day-to-day-flows" aria-label="Link to this section"></a>Day-to-day flows</h2>
 <p>With all the pieces on the table, let&#39;s see which hands you can play.</p>
 <p><strong>First run.</strong> There&#39;s no plan yet, so you pass the task to the command:</p>
 <pre><code class="language-text">claude
@@ -272,13 +272,13 @@ When no steps are left: COMPLETED SUCCESSFULLY
 <li><strong>An issue</strong>: <code>/gbu Start with the story at https://github.com/org/repo/issues/123</code>. The Brains will read it with whatever tools he has available.</li>
 </ul>
 <p>And once the plan exists, the arguments can also steer the Sheriff: a path to a different plan file, a specific step to start from, or &quot;just one step&quot; so he runs one and stops. None of this is part of the pattern. It&#39;s basically there to make the command nicer to use.</p>
-<h3>Later runs</h3>
+<h3 id="later-runs"><a class="ancla" href="#later-runs" aria-label="Link to this section"></a>Later runs</h3>
 <p>The plan already exists, so a bare <code>/gbu</code> is enough: it checks which step the last run stopped at, skips the planning and goes after the first unchecked box. You can stop and restart whenever you like, because with the plan on disk the state doesn&#39;t live in the conversation.</p>
-<h3>The cautious version for big tasks</h3>
+<h3 id="the-cautious-version-for-big-tasks"><a class="ancla" href="#the-cautious-version-for-big-tasks" aria-label="Link to this section"></a>The cautious version for big tasks</h3>
 <p>My advice is to run <code>/listo &lt;task&gt;</code> on its own first, and once it&#39;s done, <strong>review the plan yourself</strong>, since that&#39;s the cheapest moment in the whole movie to correct course. Once everything&#39;s reviewed, you can launch <code>/gbu</code>, which will see there&#39;s a plan and start with the first step.</p>
-<h3>The individual pieces</h3>
+<h3 id="the-individual-pieces"><a class="ancla" href="#the-individual-pieces" aria-label="Link to this section"></a>The individual pieces</h3>
 <p>The way the code is set up, you can run each character separately: <code>/bueno</code> implements the next step without verification, <code>/malo</code> runs just the attack on the current changes and <code>/feo</code> only does the audit. That&#39;s handy for bringing the pattern back in when you&#39;re halfway through a task you started by hand.</p>
-<h2>Quirks of this implementation</h2>
+<h2 id="quirks-of-this-implementation"><a class="ancla" href="#quirks-of-this-implementation" aria-label="Link to this section"></a>Quirks of this implementation</h2>
 <p>The implementation carries a few decisions of its own that piled up from using it every day, each one born from a specific problem, not from a bout of architectitis. I&#39;m telling you about them in case they&#39;re useful, and so you know exactly what to change if they don&#39;t fit.</p>
 <ol>
 <li><strong>Git staging marks the border between steps</strong>: Whatever&#39;s approved gets staged, so the rest of the changes are the step in progress. That way the verifiers never re-audit work that&#39;s already been validated: they only look at the unstaged diff.</li>
@@ -290,7 +290,7 @@ When no steps are left: COMPLETED SUCCESSFULLY
 <li><strong>Regression tests are verified by mutation</strong>: Every fix the Good makes has to be covered by a test that he verifies himself by breaking the line he just fixed, by hand: if the test doesn&#39;t fail, the test is no good. Restore it and move on. It costs a few seconds and saves you from a green test that isn&#39;t guarding anything.</li>
 <li><strong>The Brains has a review mode</strong>: The pattern says the Brains comes in once and leaves. But the implementation adds an exception for when <code>PLAN.md</code> exists but doesn&#39;t meet the contract (it&#39;s missing the task, the context or the steps). This covers hand-written plans that leave something out.</li>
 </ol>
-<h2>The Sheriff&#39;s shortcuts</h2>
+<h2 id="the-sheriff-s-shortcuts"><a class="ancla" href="#the-sheriff-s-shortcuts" aria-label="Link to this section"></a>The Sheriff&#39;s shortcuts</h2>
 <p>We already saw that the Sheriff can&#39;t wait to retire, so there are times he&#39;d rather skip the paperwork. For example, if the step only changes comments, what&#39;s the Bad going to do? However badly written a comment is, it won&#39;t return a 500. So before calling in the verifiers, the Sheriff takes a look at the changes and decides whether there&#39;s a shortcut:</p>
 <ol>
 <li><strong>Only comments or documentation</strong>: The Bad sits this one out, since there&#39;s no behavior to break. The Ugly sits it out too, as long as the comments don&#39;t document public contracts.</li>
@@ -299,7 +299,7 @@ When no steps are left: COMPLETED SUCCESSFULLY
 <li><strong>Purely cosmetic assets</strong>: CSS, images and so on. The Bad stays out here too, he&#39;s not there to critique color palettes. The Ugly does come in, because if, say, the spec talks about a dark mode, the CSS has to match.</li>
 </ol>
 <p>The bottom line: if the diff makes the shortcut obvious, we take it. If there&#39;s too much fog to see the end of the trail, we run the full flow.</p>
-<h2>When things go sideways</h2>
+<h2 id="when-things-go-sideways"><a class="ancla" href="#when-things-go-sideways" aria-label="Link to this section"></a>When things go sideways</h2>
 <p>I don&#39;t think there&#39;s a western where nobody fires a shot. So here&#39;s a list of some of the less happy endings, and what you could do in each:</p>
 <ul>
 <li><strong>The Bad won&#39;t stop finding bugs</strong>: after the third run, remember that whatever&#39;s left gets logged in <code>TECHNICAL_DEBT.md</code> and the flow carries on. When the step closes, you should review that debt:<ul>
@@ -312,12 +312,12 @@ When no steps are left: COMPLETED SUCCESSFULLY
 <li><strong>The plan turns out to be wrong halfway through</strong>: at the end of the day, you&#39;re the Sheriff&#39;s boss. Edit the plan by hand or ask <code>/listo</code> to replan what&#39;s left. Remember that in the ideal flow the Brains &quot;only comes in once&quot;, but in this case the plan was wrong.</li>
 <li><strong>The steps come out too big</strong>: ask for it explicitly in the task (&quot;steps that touch fewer than X files&quot;) or edit the plan to spell out how small each step should be. A step should leave the project working, whether it&#39;s a complete feature or new domain entities that can be committed on their own.</li>
 </ul>
-<h2>Wrapping up</h2>
+<h2 id="wrapping-up"><a class="ancla" href="#wrapping-up" aria-label="Link to this section"></a>Wrapping up</h2>
 <p>We started with three agents who cordially hated each other, and now the Sheriff&#39;s office is packed to the rafters, so you go from doing all the work to being a plain analyst who reviews the plan and decides how much to delegate each time a step closes.</p>
 <p>The code for my specific Claude Code implementation is in the <a href="https://github.com/jafs/gbu">GBU repository</a>. And if you adapt it to your favorite tool or find that some character needs a firmer hand, tell me on LinkedIn or Instagram: in the Wild West of software there&#39;s always room for one more stranger in town.</p>
 <p>Also remember this isn&#39;t just for programming. Any task you hand off to an LLM can be run through this pattern, so you don&#39;t have to take a leap of faith every time a step finishes.</p>
 <p>I hope GBU helps you get more out of automation in your projects and trust LLMs a bit more when you hand them the work.</p>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS ONE IS STILL BEING WRITTEN</strong><p>All of this is turning into a book: <a href="/books/en/ai-zombie.html" data-umami-event="book-callout" data-umami-event-book="ia" data-umami-event-lang="en"><strong>AI-Assisted Development in a Zombie Apocalypse</strong></a>, the third in the series. I'm still writing the Spanish edition, and the English one comes after it. If you want to hear when it ships, <a href="https://www.amazon.es/stores/author/B0HHVXPHC5" data-umami-event="follow-author" data-umami-event-from="callout"><strong>follow the author on Amazon</strong></a>: the shelter doesn't send email, but Amazon does.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS ONE IS STILL BEING WRITTEN</strong><p>All of this is turning into a book: <a href="/books/en/ai-zombie.html" data-umami-event="book-callout" data-umami-event-book="ia" data-umami-event-lang="en"><strong>AI-Assisted Development in a Zombie Apocalypse</strong></a>, the third in the series. I'm still writing the Spanish edition, and the English one comes after it. If you want to hear when it ships, <a href="https://www.amazon.es/stores/author/B0HHVXPHC5" data-umami-event="follow-author" data-umami-event-from="callout"><strong>follow the author on Amazon</strong></a>: the shelter doesn't send email, but Amazon does.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

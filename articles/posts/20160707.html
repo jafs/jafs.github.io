@@ -92,8 +92,8 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Internacionalización en ES6 2: La clase DateTimeFormat</h1><p class="fecha-articulo">07-07-2016 · 3 min de lectura</p><p>En nuestro <a href="/articles/posts/20160623.html">artículo anterior</a>, aprendimos en qué consiste el namespace <strong>Intl</strong> y las ventajas que ofrece el uso de las clases que contiene, centrándonos en la clase <code>Collator</code>. En este artículo, aprenderemos a trabajar con fechas internacionalizadas mediante el uso de la clase <code>DateTimeFormat</code>.</p>
-<h2>DateTimeFormat</h2>
+      <h1>Internacionalización en ES6 2: La clase DateTimeFormat</h1><p class="fecha-articulo">07-07-2016 · 3 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#datetimeformat">DateTimeFormat</a></li><li class="h2"><a href="#el-atributo-options">El atributo options</a></li><li class="h3"><a href="#weekday">weekday</a></li><li class="h3"><a href="#hour12">hour12</a></li><li class="h3"><a href="#year">year</a></li><li class="h3"><a href="#month">month</a></li><li class="h3"><a href="#day">day</a></li><li class="h3"><a href="#hour">hour</a></li><li class="h3"><a href="#minute">minute</a></li><li class="h3"><a href="#second">second</a></li><li class="h2"><a href="#ejemplos">Ejemplos</a></li><li class="h2"><a href="#compatibilidad">Compatibilidad</a></li></ol></details></nav><div class="cuerpo"><p>En nuestro <a href="/articles/posts/20160623.html">artículo anterior</a>, aprendimos en qué consiste el namespace <strong>Intl</strong> y las ventajas que ofrece el uso de las clases que contiene, centrándonos en la clase <code>Collator</code>. En este artículo, aprenderemos a trabajar con fechas internacionalizadas mediante el uso de la clase <code>DateTimeFormat</code>.</p>
+<h2 id="datetimeformat"><a class="ancla" href="#datetimeformat" aria-label="Enlace a esta sección"></a>DateTimeFormat</h2>
 <p>Como indicamos anteriormente, gracias al objeto <code>Intl.DateTimeFormat</code> podremos construir objetos que nos permitirán trabajar con fechas internacionalizadas. Su sintaxis básica es la siguiente:</p>
 <pre><code class="language-javascript">const local = &#39;es-ES&#39;;
 const options = {};
@@ -135,13 +135,13 @@ const dateConverter = new Intl.DateTimeFormat(language, options);
 dateConverter.format(myDate);
 </code></pre>
 <p>Ahora hemos pasado de requerir dos objetos, a sólo uno, quedando además mucho más legible el código. Y no sólo eso, sino que creando alguna función para centralizar la conversión, se podría cambiar la configurar de formato y todo seguiría funcionando correctamente con el nuevo formato.</p>
-<h2>El atributo options</h2>
+<h2 id="el-atributo-options"><a class="ancla" href="#el-atributo-options" aria-label="Enlace a esta sección"></a>El atributo options</h2>
 <p>El atributo options, es un objeto con el que indicamos a la case DateTimeFormat el formato de la cadena de salida. A continuación indicaremos algunas de las opciones más comunes, partiendo de la base siguiente:</p>
 <pre><code class="language-javascript">// Al instanciar la fecha tenemos que su valor es:
 // Thu Jul 07 2016 21:26:48 GMT+0200 (Hora de verano romance)
 const date = new Date();
 </code></pre>
-<h3>weekday</h3>
+<h3 id="weekday"><a class="ancla" href="#weekday" aria-label="Enlace a esta sección"></a>weekday</h3>
 <p>Indica la representación que se utilizará para mostrar el nombre del día de la semana. Sus valores son: &quot;narrow&quot;, &quot;short&quot; o &quot;long&quot;.</p>
 <pre><code class="language-javascript">dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {weekday: &#39;narrow&#39;});
 dateFormat.format(date); // Salida: J
@@ -152,7 +152,7 @@ dateFormat.format(date); // Salida: jue.
 dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {weekday: &#39;long&#39;});
 dateFormat.format(date); // Salida: jueves
 </code></pre>
-<h3>hour12</h3>
+<h3 id="hour12"><a class="ancla" href="#hour12" aria-label="Enlace a esta sección"></a>hour12</h3>
 <p>Indica si se utiliza el formato de 12 horas, en lugar del formato de 24 horas. Es un valor booleano, por lo que sus posibles valores son <code>true</code> y <code>false</code>.</p>
 <pre><code class="language-javascript">dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {hour12: true, hour: &#39;numeric&#39;});
 dateFormat.format(date); // Salida: 9 p. m.
@@ -160,7 +160,7 @@ dateFormat.format(date); // Salida: 9 p. m.
 dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {hour12: false, hour: &#39;numeric&#39;});
 dateFormat.format(date); // Salida: 21
 </code></pre>
-<h3>year</h3>
+<h3 id="year"><a class="ancla" href="#year" aria-label="Enlace a esta sección"></a>year</h3>
 <p>Indica el tipo de representación utilizado para el año, siendo sus posibles valores: &quot;numeric&quot; y &quot;2-digit&quot;.</p>
 <pre><code class="language-javascript">dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {year: &#39;numeric&#39;});
 dateFormat.format(date); // Salida: 2016
@@ -168,7 +168,7 @@ dateFormat.format(date); // Salida: 2016
 dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {year: &#39;2-digit&#39;});
 dateFormat.format(date); // Salida: 16
 </code></pre>
-<h3>month</h3>
+<h3 id="month"><a class="ancla" href="#month" aria-label="Enlace a esta sección"></a>month</h3>
 <p>Formato que se utilizará para representar el mes. Los valores a utilizar serían: &quot;numeric&quot;, &quot;2-digit&quot;, &quot;narrow&quot;, &quot;short&quot; y &quot;long&quot;.</p>
 <pre><code class="language-javascript">dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {month: &#39;numeric&#39;});
 dateFormat.format(date); // Salida: 7
@@ -185,7 +185,7 @@ dateFormat.format(date); // Salida: jul.
 dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {month: &#39;long&#39;});
 dateFormat.format(date); // Salida: julio
 </code></pre>
-<h3>day</h3>
+<h3 id="day"><a class="ancla" href="#day" aria-label="Enlace a esta sección"></a>day</h3>
 <p>Con este parámetro se indica como se mostrará el día del mes, siendo sus posibles valores: &quot;numeric&quot; y &quot;2-digit&quot;.</p>
 <pre><code class="language-javascript">dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {day: &#39;numeric&#39;});
 dateFormat.format(date); // Salida: 7
@@ -193,7 +193,7 @@ dateFormat.format(date); // Salida: 7
 dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {day: &#39;2-digit&#39;});
 dateFormat.format(date); // Salida: 07
 </code></pre>
-<h3>hour</h3>
+<h3 id="hour"><a class="ancla" href="#hour" aria-label="Enlace a esta sección"></a>hour</h3>
 <p>Con este parámetro se especifica que formato tendrá la hora. Los valores que puede tomar son: &quot;numeric&quot; y &quot;2-digit&quot;.</p>
 <pre><code class="language-javascript">// En este caso suponemos que la hora tiene el valor 9.
 dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {hour: &#39;numeric&#39;});
@@ -202,7 +202,7 @@ dateFormat.format(date); // Salida: 9
 dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {hour: &#39;2-digit&#39;});
 dateFormat.format(date); // Salida: 09
 </code></pre>
-<h3>minute</h3>
+<h3 id="minute"><a class="ancla" href="#minute" aria-label="Enlace a esta sección"></a>minute</h3>
 <p>Representación que se utilizará para mostrar los minutos. Sus valores son: &quot;numeric&quot; y &quot;2-digit&quot;.</p>
 <pre><code class="language-javascript">// Suponemos que los minutos son 7.
 dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {minute: &#39;numeric&#39;});
@@ -211,7 +211,7 @@ dateFormat.format(date); // Salida: 7
 dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {minute: &#39;2-digit&#39;});
 dateFormat.format(date); // Salida: 07
 </code></pre>
-<h3>second</h3>
+<h3 id="second"><a class="ancla" href="#second" aria-label="Enlace a esta sección"></a>second</h3>
 <p>Para terminar, este parámetro especifica el formato de los segundos. Sus valores son: &quot;numeric&quot; y &quot;2-digit&quot;.</p>
 <pre><code class="language-javascript">// Suponemos que los segundos son 4.
 dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {second: &#39;numeric&#39;});
@@ -220,7 +220,7 @@ dateFormat.format(date); // Salida: 4
 dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, {second: &#39;2-digit&#39;});
 dateFormat.format(date); // Salida: 04
 </code></pre>
-<h2>Ejemplos</h2>
+<h2 id="ejemplos"><a class="ancla" href="#ejemplos" aria-label="Enlace a esta sección"></a>Ejemplos</h2>
 <p>Como se ha observado en los ejemplos anteriores, si sólo se especifica un parámetros, será el único que devolverá format. Pero se puede realizar cualquier combinación, como se puede observar en los ejemplos siguientes:</p>
 <pre><code class="language-javascript">// Se parte de la fecha:
 // Thu Jul 07 2016 21:26:48 GMT+0200 (Hora de verano romance)
@@ -248,7 +248,7 @@ options = {
 dateFormat = new Intl.DateTimeFormat(&#39;es-ES&#39;, options);
 dateFormat.format(date); // Salida: jue., 07 de julio de 2016 21:26
 </code></pre>
-<h2>Compatibilidad</h2>
+<h2 id="compatibilidad"><a class="ancla" href="#compatibilidad" aria-label="Enlace a esta sección"></a>Compatibilidad</h2>
 <table>
 <thead>
 <tr>
@@ -289,7 +289,7 @@ dateFormat.format(date); // Salida: jue., 07 de julio de 2016 21:26
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DateTimeFormat">Descripción de la clase en MDN</a></li>
 <li><a href="http://jafs.es/2807/es6_collator/">Internacionalización en ES6 1: La clase Collator</a></li>
 </ul>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

@@ -92,10 +92,10 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Métodos del objeto Promise en JavaScript</h1><p class="fecha-articulo">09-02-2022 · 3 min de lectura</p><p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="3" y="1" width="2" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="1" y="3" width="2" height="2"/><rect x="1" y="5" width="4" height="4"/><rect x="9" y="1" width="2" height="1"/><rect x="8" y="2" width="2" height="1"/><rect x="7" y="3" width="2" height="2"/><rect x="7" y="5" width="4" height="4"/></svg><strong>CITA</strong><blockquote><p>Había permanecido en la sombra, esperando, sin prisa, a que alguna fuerza lo trajese de nuevo al mundo de los vivos. Y nada tiene tanta fuerza como una promesa…</p></blockquote><cite>Carlos Ruiz Zafón, El Príncipe de la Niebla</cite></div></p>
+      <h1>Métodos del objeto Promise en JavaScript</h1><p class="fecha-articulo">09-02-2022 · 3 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#introduccion">Introducción</a></li><li class="h2"><a href="#metodos-del-objeto-promise">Métodos del objeto Promise</a></li><li class="h3"><a href="#resolve-y-reject">resolve() y reject()</a></li><li class="h3"><a href="#any">any()</a></li><li class="h3"><a href="#race">race()</a></li><li class="h3"><a href="#all">all()</a></li><li class="h3"><a href="#allsettled">allSettled()</a></li><li class="h2"><a href="#resumen">Resumen</a></li></ol></details></nav><div class="cuerpo"><p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="3" y="1" width="2" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="1" y="3" width="2" height="2"/><rect x="1" y="5" width="4" height="4"/><rect x="9" y="1" width="2" height="1"/><rect x="8" y="2" width="2" height="1"/><rect x="7" y="3" width="2" height="2"/><rect x="7" y="5" width="4" height="4"/></svg><strong>CITA</strong><blockquote><p>Había permanecido en la sombra, esperando, sin prisa, a que alguna fuerza lo trajese de nuevo al mundo de los vivos. Y nada tiene tanta fuerza como una promesa…</p></blockquote><cite>Carlos Ruiz Zafón, El Príncipe de la Niebla</cite></div></p>
 <p>Como hasta ahora no hemos hablado de promesas en este blog, vamos a comenzar haciendo una pequeña introducción a la breve pero apasionante historia de las promesas en JavaScript, para a continuación ver los distintos métodos para trabajar con promesas.</p>
 <p>En caso de que os interese el tema, principalmente el caso de <code>async...await</code> que puede llegar a ser confuso en algunos ámbitos, podéis escribir en comentarios las dudas, y puedo preparar un artículo para ampliarlas.</p>
-<h2>Introducción</h2>
+<h2 id="introduccion"><a class="ancla" href="#introduccion" aria-label="Enlace a esta sección"></a>Introducción</h2>
 <p>En un principio, al trabajar con JavaScript, cuando nos encontrábamos con un código que se debía ejecutar de forma asíncrona se utilizaban callbacks para controlar cuando había terminado la ejecución del código asíncrono. Pondremos en los siguientes ejemplos, el mismo código evolucionando:</p>
 <pre><code class="language-javascript">function onFileListReceived(fileList) {}
 function onFileListFail(errorMessage) {}
@@ -121,8 +121,8 @@ fetchFileList(onFileListReceived, onFileListFail);
   // Código en caso de fallo de la promesa.
 }
 </code></pre>
-<h2>Métodos del objeto Promise</h2>
-<h3>resolve() y reject()</h3>
+<h2 id="metodos-del-objeto-promise"><a class="ancla" href="#metodos-del-objeto-promise" aria-label="Enlace a esta sección"></a>Métodos del objeto Promise</h2>
+<h3 id="resolve-y-reject"><a class="ancla" href="#resolve-y-reject" aria-label="Enlace a esta sección"></a>resolve() y reject()</h3>
 <p>Estos dos métodos son los más sencillos de utilizar y permiten generar una promesa resuelta (con resolve) o una promesa rechazada con (reject).</p>
 <pre><code class="language-javascript">function resolveName() {
   return Promise.resolve(&quot;John&quot;);
@@ -142,7 +142,7 @@ try {
   // promiseError tendrá el valor &quot;Error message&quot;;
 }
 </code></pre>
-<h3>any()</h3>
+<h3 id="any"><a class="ancla" href="#any" aria-label="Enlace a esta sección"></a>any()</h3>
 <p>Este método puede recibir varias promesas, y terminará en cuanto la primera de ellas se cumpla. El resto de promesas serán &quot;omitidas&quot;.</p>
 <pre><code class="language-javascript">const firstPromise = new Promise(
   (resolve) =&gt; setTimeout(resolve, 50, &quot;Promesa a 50ms&quot;)
@@ -157,7 +157,7 @@ const promises = [firstPromise, secondPromise, thirdPromise];
 // Esto mostrará en consola: &quot;Promesa a 10ms&quot; pues es la que termina primero
 console.log(await Promise.any(promises));
 </code></pre>
-<h3>race()</h3>
+<h3 id="race"><a class="ancla" href="#race" aria-label="Enlace a esta sección"></a>race()</h3>
 <p>En esta ocasión, el método terminará en cuanto una promesa se cumpla o finalice erróneamente.</p>
 <pre><code class="language-javascript">const firstPromise = new Promise(
   (resolve) =&gt; setTimeout(resolve, 50, &quot;Promesa a 50ms&quot;)
@@ -178,7 +178,7 @@ try {
 }
 </code></pre>
 <p>Como resumen de los métodos <code>any()</code> y <code>race()</code>. Tenemos que, con <code>any</code> esperamos a que al menos una promesa termine bien, y si ninguna termina correctamente el flujo finalizará con la última promesa. Con <code>race</code>, sin embargo, el código se espera a que la promesa más rápida termine, ya sea correcta o erróneamente.</p>
-<h3>all()</h3>
+<h3 id="all"><a class="ancla" href="#all" aria-label="Enlace a esta sección"></a>all()</h3>
 <p>Se resuelve cuando terminan todas las promesas correctamente. En caso de que una de ellas falle, la promesa generada por <code>all()</code> será rechazada.</p>
 <pre><code class="language-javascript">const firstPromise1 = Promise.resolve(&quot;first promise&quot;);
 const secondPromise = Promise.resolve(&quot;second promise&quot;;
@@ -192,7 +192,7 @@ const promises = [firstPromise, secondPromise, thirdPromise];
 // &#39;[&quot;first promise&quot;, &quot;second promise&quot;, &quot;third promise&quot;]&#39;.
 console.log(await Promise.all(promises));
 </code></pre>
-<h3>allSettled()</h3>
+<h3 id="allsettled"><a class="ancla" href="#allsettled" aria-label="Enlace a esta sección"></a>allSettled()</h3>
 <p>El último de los métodos de Promise, lo que hará es terminar cuando hayan acabado todas las promesas que recibe, ya sea correcta, o erróneamente. Para ello, el resultado será un array con las promesas.</p>
 <pre><code class="language-javascript">const firstPromise = Promise.resolve(&quot;first promise&quot;);
 const secondPromise = Promise.reject(&quot;failed promise&quot;);
@@ -206,7 +206,7 @@ const promises = [firstPromise, secondPromise];
 // ]
 console.log(await Promise.allSettled(promises));
 </code></pre>
-<h2>Resumen</h2>
+<h2 id="resumen"><a class="ancla" href="#resumen" aria-label="Enlace a esta sección"></a>Resumen</h2>
 <table>
 <thead>
 <tr>
@@ -245,7 +245,7 @@ console.log(await Promise.allSettled(promises));
 <li><a href="https://amzn.to/34NFOg0">JavaScript with Promises: Managing Asynchronous Code – Daniel Parker</a></li>
 <li><a href="https://amzn.to/3HHnAuW">Mastering JavaScript Promises – Muzzamil Hussain</a></li>
 </ul>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

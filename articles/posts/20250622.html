@@ -92,10 +92,10 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Introducción a las neuronas artificiales</h1><p class="fecha-articulo">22-06-2025 · 9 min de lectura</p><p>Para bien o para mal, la Inteligencia Artificial hoy está en todas partes. Muchas personas se centran en explicar los distintos modelos, pero en este artículo me gustaría que llegáramos hasta el nivel más bajo de este mundillo, lo que es la mínima unidad de inteligencia artificial: <strong>una neurona</strong>.</p>
+      <h1>Introducción a las neuronas artificiales</h1><p class="fecha-articulo">22-06-2025 · 9 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#que-es-una-neurona-artificial">¿Qué es una neurona artificial?</a></li><li class="h2"><a href="#pero-como-aprende">¿Pero cómo “aprende”?</a></li><li class="h2"><a href="#cuantas-veces-hay-que-entrenarla">¿Cuántas veces hay que entrenarla?</a></li><li class="h2"><a href="#caso-practico">Caso práctico</a></li><li class="h3"><a href="#la-clase-neuron">La clase Neuron</a></li><li class="h3"><a href="#entrenamiento">Entrenamiento</a></li><li class="h3"><a href="#activacion">Activación</a></li><li class="h3"><a href="#finalmente">Finalmente</a></li></ol></details></nav><div class="cuerpo"><p>Para bien o para mal, la Inteligencia Artificial hoy está en todas partes. Muchas personas se centran en explicar los distintos modelos, pero en este artículo me gustaría que llegáramos hasta el nivel más bajo de este mundillo, lo que es la mínima unidad de inteligencia artificial: <strong>una neurona</strong>.</p>
 <p>A continuación aprenderemos desde los conceptos básicos, hasta como hacer que una sola neurona resuelva un problema lógico como una sencilla operación booleana AND.</p>
 <p>Y como quiero innovar un poco, esta última parte más práctica no será con código Python (del cual hay miles de ejemplos), sino con JavaScript, ya que la idea es demostrar que con cualquier lenguaje podemos llevar a cabo la mayor parte de ideas en general.</p>
-<h2>¿Qué es una neurona artificial?</h2>
+<h2 id="que-es-una-neurona-artificial"><a class="ancla" href="#que-es-una-neurona-artificial" aria-label="Enlace a esta sección"></a>¿Qué es una neurona artificial?</h2>
 <p>Básicamente, una neurona artificial es un modelo matemático inspirado en nuestras neuronas biológicas.</p>
 <p>Su algoritmo más básico consiste en lo siguiente:</p>
 <ul>
@@ -114,7 +114,7 @@
 <p>A este último paso, es decir, al de proporcionar entradas para obtener una salida lo llamamos <strong>activar</strong> la neurona. El usar dicho verbo viene directamente de cómo funcionan las neuronas reales en nuestro cerebro: una neurona recibe señales a través de sus conexiones, las procesa, y si la señal es suficientemente fuerte, <strong>se activa</strong> y dispara una respuesta eléctrica.</p>
 <p>El siguiente esquema muestra el flujo básico de aprendizaje:</p>
 <p><img src="/images/funcionamiento_neurona.webp" alt="Esquema funcionamiento neurona"></p>
-<h2>¿Pero cómo “aprende”?</h2>
+<h2 id="pero-como-aprende"><a class="ancla" href="#pero-como-aprende" aria-label="Enlace a esta sección"></a>¿Pero cómo “aprende”?</h2>
 <p>El aprendizaje de una neurona artificial no es más que un proceso de prueba y error. Le damos ejemplos, calcula una salida, ve cuánto se ha equivocado y <strong>ajusta sus parámetros internos</strong> para hacerlo mejor la próxima vez. Este proceso seguro que te suena, pues lo que hacemos cuando aprendemos una habilidad nueva, ya sea programar, aprender a tocar un instrumento musical, etc.</p>
 <p>Pero yendo a la parte más técnica. ¿Qué parámetros son los que ajusta la neurona?</p>
 <ul>
@@ -129,7 +129,7 @@
 <li>Usa el error de la salida para <strong>ajustar los pesos y el sesgo</strong>, guiándose por la derivada de la función de activación.</li>
 <li>Repite el proceso.</li>
 </ul>
-<h2>¿Cuántas veces hay que entrenarla?</h2>
+<h2 id="cuantas-veces-hay-que-entrenarla"><a class="ancla" href="#cuantas-veces-hay-que-entrenarla" aria-label="Enlace a esta sección"></a>¿Cuántas veces hay que entrenarla?</h2>
 <p>Una pregunta común es: <strong>¿cuántas veces hay que entrenar una neurona artificial?</strong></p>
 <p>Para eso usamos el número de <strong>épocas</strong> o <strong>iteraciones</strong>, es decir, cuántas veces la neurona recorre todos los ejemplos para ajustar sus pesos y su sesgo.</p>
 <p>Si usamos <em>muy pocas iteraciones</em>, la neurona apenas aprende. Los pesos se quedan mal ajustados y la predicción será incorrecta en muchos casos. Pero si usamos <em>demasiadas</em>, también puede ser un problema. ¿Por qué?</p>
@@ -139,8 +139,8 @@
 <li><strong>Oscilación de pesos</strong>: Si no se ha afinado bien la <strong>tasa de aprendizaje</strong>, demasiadas iteraciones pueden provocar que los pesos “se pasen de largo” en cada ajuste, impidiendo que la neurona estabilice una solución.</li>
 </ul>
 <p>Por eso, <strong>buscar el equilibrio es la clave</strong>. ¿Siempre deberemos usar el mismo número de iteraciones? Pues como diría Pau Donés: &quot;depende&quot;. En ejemplos sencillos como las operaciones AND u OR, 1000 iteraciones funcionan bien. Pero en problemas más grandes, elegir el número de iteraciones se convierte en toda una ciencia.</p>
-<h2>Caso práctico</h2>
-<h3>La clase Neuron</h3>
+<h2 id="caso-practico"><a class="ancla" href="#caso-practico" aria-label="Enlace a esta sección"></a>Caso práctico</h2>
+<h3 id="la-clase-neuron"><a class="ancla" href="#la-clase-neuron" aria-label="Enlace a esta sección"></a>La clase Neuron</h3>
 <p>Esta clase representa una neurona artificial, y tiene todo lo necesario para poder entrenarse y activarse posteriormente.</p>
 <p>Sus atributos son los siguientes:</p>
 <ul>
@@ -176,7 +176,7 @@
   #calculateAdjust(error, generatedOutput, derivateFunction) { }
 }
 </code></pre>
-<h3>Entrenamiento</h3>
+<h3 id="entrenamiento"><a class="ancla" href="#entrenamiento" aria-label="Enlace a esta sección"></a>Entrenamiento</h3>
 <p>Para cada paso del entrenamiento tendríamos lo siguiente:</p>
 <pre><code class="language-javascript">#train(inputs, expectedOutput) {
   const computedOutput = this.activate(inputs);
@@ -225,7 +225,7 @@ neuron.training(andData, 1000);
 <li>Tiene una tasa de aprendizaje de 0.1. O lo que es lo mismo, irá haciendo ajustes de pesos de 0.1 por cada iteracion.</li>
 </ul>
 <p>Finalmente, le damos los datos con los que entrenar y le indicamos que itere 1000 veces con dichos datos.</p>
-<h3>Activación</h3>
+<h3 id="activacion"><a class="ancla" href="#activacion" aria-label="Enlace a esta sección"></a>Activación</h3>
 <p>Como indicamos anteriormente, cuando activamos la neurona, hacemos referencia al momento en el que &quot;piensa&quot; y da una respuesta. No está aprendiendo, está actuando según lo que ya aprendió.</p>
 <p>En nuestro código JavaScript la activación consistiría en lo siguiente:</p>
 <pre><code class="language-javascript">activate(inputs) {
@@ -252,7 +252,7 @@ Inputs: [0, 1] - Output: 0.19194909494974405
 Inputs: [1, 0] - Output: 0.19261658021780448
 Inputs: [1, 1] - Output: 0.768161278046628
 </code></pre>
-<h3>Finalmente</h3>
+<h3 id="finalmente"><a class="ancla" href="#finalmente" aria-label="Enlace a esta sección"></a>Finalmente</h3>
 <p>El código que he generado durante el desarrollo de este artículo lo he publicado en <a href="https://github.com/jafs/mini-ai">GitHub</a>. En intentado poner bastantes comentarios, principalmente en la clase Neuron, para que os pueda ser más sencillo seguirlo. Ya que explicarlo al completo en este artículo se haría demasiado extenso.</p>
 <p>Aún nos queda mucho por aprender, por lo que en futuros artículos:</p>
 <ul>
@@ -261,7 +261,7 @@ Inputs: [1, 1] - Output: 0.768161278046628
 <li>Aprenderemos a persistir la información de las neuronas, para evitar entrenarlas cada vez.</li>
 </ul>
 <p>Para terminar, como ejercicio sencillo si descargáis el código: probad a entrenar una neurona para que funcione con las operaciones OR.</p>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SE ESTÁ ESCRIBIENDO</strong><p>Todo esto está tomando forma de libro: <a href="/books/ia-zombi.html" data-umami-event="book-callout" data-umami-event-book="ia"><strong>Desarrollo con IA en un Apocalipsis Zombi</strong></a>, el tercero de la saga. Aún está en preparación; en su ficha tienes el índice y lo que ya se puede contar. Si quieres que te avisen cuando salga, <a href="https://www.amazon.es/stores/author/B0HHVXPHC5" data-umami-event="follow-author" data-umami-event-from="callout"><strong>sigue al autor en Amazon</strong></a>: el refugio no manda correos, pero Amazon sí.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SE ESTÁ ESCRIBIENDO</strong><p>Todo esto está tomando forma de libro: <a href="/books/ia-zombi.html" data-umami-event="book-callout" data-umami-event-book="ia"><strong>Desarrollo con IA en un Apocalipsis Zombi</strong></a>, el tercero de la saga. Aún está en preparación; en su ficha tienes el índice y lo que ya se puede contar. Si quieres que te avisen cuando salga, <a href="https://www.amazon.es/stores/author/B0HHVXPHC5" data-umami-event="follow-author" data-umami-event-from="callout"><strong>sigue al autor en Amazon</strong></a>: el refugio no manda correos, pero Amazon sí.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

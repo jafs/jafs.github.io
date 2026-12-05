@@ -92,7 +92,7 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>5 cosas que haces mal en JavaScript</h1><p class="fecha-articulo">03-02-2022 · 3 min de lectura</p><h2>1. Añadir saltos de línea donde no corresponde</h2>
+      <h1>5 cosas que haces mal en JavaScript</h1><p class="fecha-articulo">03-02-2022 · 3 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#1-anadir-saltos-de-linea-donde-no-corresponde">1. Añadir saltos de línea donde no corresponde</a></li><li class="h2"><a href="#2-usar-siempre-los-bucles-for-tradicionales-con-arrays">2. Usar siempre los bucles for tradicionales con arrays</a></li><li class="h2"><a href="#3-usar-y-en-lugar-de-y">3. Usar == y !=, en lugar de === y !==</a></li><li class="h2"><a href="#4-seguir-usando-funciones-para-definir-las-clases">4. Seguir usando funciones para definir las clases</a></li><li class="h2"><a href="#5-usar-var-en-lugar-de-let-y-const">5. Usar var en lugar de let y const</a></li></ol></details></nav><div class="cuerpo"><h2 id="1-anadir-saltos-de-linea-donde-no-corresponde"><a class="ancla" href="#1-anadir-saltos-de-linea-donde-no-corresponde" aria-label="Enlace a esta sección"></a>1. Añadir saltos de línea donde no corresponde</h2>
 <p>JavaScript en ocasiones añade el &quot;;&quot; de forma explicita cuando hay un salto de línea. Si no tenemos cuidado con esto, puede haber comportamientos no esperados en nuestra aplicación. Es por ello que se aconseja evitar, tanto partir líneas en algunos casos, como abrir las llaves en la línea siguiente. En el siguiente ejemplo podéis ver lo que ocurre:</p>
 <pre><code class="language-javascript">// Se añade &quot;;&quot; en el return, por lo que la línea `&quot;Hi &quot; + name` nunca se ejecuta.
 function returnDeCadenaConSaltoDeLinea(name) {
@@ -109,7 +109,7 @@ console.log(returnDeCadenaConSaltoDeLinea(&#39;John&#39;)); // undefined
 console.log(returnEnLaMismaLinea(&#39;John&#39;));          // Hola John
 </code></pre>
 <p>Como se puede ver en el ejemplo tenemos dos funciones que, en primera instancia, parece que debieran devolver una cadena anteponiendo el texto &quot;Hola &quot;. En realidad en la primera función obtendremos <code>undefined</code>. Esto es, porque JavaScript aplica una regla llamada Automatic Semicolon Insertion (ASI), que en ciertos contextos inserta un <code>;</code> implícitamente.</p>
-<h2>2. Usar siempre los bucles for tradicionales con arrays</h2>
+<h2 id="2-usar-siempre-los-bucles-for-tradicionales-con-arrays"><a class="ancla" href="#2-usar-siempre-los-bucles-for-tradicionales-con-arrays" aria-label="Enlace a esta sección"></a>2. Usar siempre los bucles for tradicionales con arrays</h2>
 <p>Siempre que puedas, comienza a utilizar los bucles <code>for...of</code> (con aquellos elementos que sean iterables) o el método <code>forEach</code> en los arrays, ya que ofrecen una mejora en la legibilidad.</p>
 <p>En el siguiente código puedes ver un ejemplo sencillo de los tres bucles.</p>
 <pre><code class="language-javascript">for (let index = 0; index &lt; arrayToIterate.length; ++index) {
@@ -129,7 +129,7 @@ arrayToIterate.forEach((element) =&gt; {
 <li>Con <code>for..of</code> obtenemos el elemento de cada posición sin usar un contador. Además podemos usar <code>break</code> y <code>continue</code> para controlar el flujo del recorrido. En el caso de necesitar un índice, si que tendremos que llevar un control manual.</li>
 <li>Con <code>forEach</code> el recorrido del bucle será completo. Por lo que si tienes que interrumpir el recorrido es mejor la otra opción. El segundo parámetro del callback es la posición, así que podremos usarla sin llevar un control manual como en <code>for..of</code>.</li>
 </ul>
-<h2>3. Usar == y !=, en lugar de === y !==</h2>
+<h2 id="3-usar-y-en-lugar-de-y"><a class="ancla" href="#3-usar-y-en-lugar-de-y" aria-label="Enlace a esta sección"></a>3. Usar == y !=, en lugar de === y !==</h2>
 <p>Seguramente, esta te sonará. Y es que, a no ser que partas de un lenguaje tipado como TypeScript, el operadores de igualdad/desigualdad y no de identidad puede dar algún quebradero de cabeza. El uso de los operadores <code>==</code> y <code>!=</code> compara el valor de cada variable y realiza un casting a otro tipo de dato si fuera necesario. Por el contrario, los operadores de identidad (<code>===</code> y <code>!==</code>) aparte del valor, verifican que el tipo de dato sea el mismo.</p>
 <pre><code class="language-javascript">const result = 123.456;
 const expected = &quot;123.456&quot;;
@@ -137,7 +137,7 @@ const expected = &quot;123.456&quot;;
 console.log(result === expected); // false
 console.log(result == expected);  // true
 </code></pre>
-<h2>4. Seguir usando funciones para definir las clases</h2>
+<h2 id="4-seguir-usando-funciones-para-definir-las-clases"><a class="ancla" href="#4-seguir-usando-funciones-para-definir-las-clases" aria-label="Enlace a esta sección"></a>4. Seguir usando funciones para definir las clases</h2>
 <p>A no ser que tengas que hacer desarrollos para un navegador como IE (por tu bienestar mental, espero que no sea así). Deberías comenzar a usar la definición nativa de clases en JavaScript.</p>
 <pre><code class="language-javascript">class Personaje {
   #vida;
@@ -159,7 +159,7 @@ console.log(result == expected);  // true
 </code></pre>
 <p>La nueva sintaxis de JavaScript para definición de clases te proporciona un estilo mucho más próximo a lo que puedes ver en otros lenguajes de programación, así que olvídate de manipular directamente <code>prototype</code>, salvo que tengas un motivo muy concreto. Las clases no cambian el modelo de herencia, solo lo hacen más legible.</p>
 <p>Puedes aprender más sobre esta sintaxis de JavaScript en la serie de artículos <a href="/articles/posts/20211128.html">Orientación a objetos con JavaScript</a>.</p>
-<h2>5. Usar var en lugar de let y const</h2>
+<h2 id="5-usar-var-en-lugar-de-let-y-const"><a class="ancla" href="#5-usar-var-en-lugar-de-let-y-const" aria-label="Enlace a esta sección"></a>5. Usar var en lugar de let y const</h2>
 <p>¿Aún defines tus variables con var aunque nunca vayan a cambiar su valor? Pues bien, puedes usar <code>let</code> y <code>const</code> para evitar los problemas de <a href="https://www.w3schools.com/js/js_hoisting.asp">hoisting</a>; que se modifique lo que pensabas que era una constante; o, que pienses que una variable se encontraba en un ámbito acotado y es global. Al usar <code>let</code> o <code>const</code>, evitarás que las variables y constantes puedan usarse antes de su declaración.</p>
 <pre><code class="language-javascript">function letYConst(parametro) {
   let variableGlobalALaFuncion;
@@ -177,7 +177,7 @@ console.log(result == expected);  // true
 }
 </code></pre>
 <p>Puedes ver más información sobre las diferencias entre let y var en <a href="/articles/posts/20211206.html">este artículo</a>.</p>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

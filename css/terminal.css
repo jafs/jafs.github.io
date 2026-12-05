@@ -179,6 +179,37 @@ h1, h2, h3 { margin: 0; font-weight: 600; color: var(--fosforo-vivo); letter-spa
 .articulo .fecha-articulo:lang(en)::before { content: "> published: "; }
 .articulo a { text-decoration: underline; text-decoration-color: var(--linea-viva); text-underline-offset: 3px; }
 .articulo a:hover { text-decoration-color: var(--fosforo-vivo); }
+
+/* Anclas de los títulos (scripts/build/toc.js): el «##» del título es el enlace a la sección. */
+.articulo :is(h2, h3)[id] { scroll-margin-top: 16px; }
+.articulo :is(h2, h3):has(> .ancla)::before { content: none; }
+.articulo h2 > .ancla::before { content: "## "; }
+.articulo h3 > .ancla::before { content: "### "; }
+.articulo .ancla { color: var(--fosforo-tenue); font-weight: inherit; text-decoration: none; white-space: pre; }
+.articulo .ancla:hover, .articulo .ancla:focus-visible { color: var(--fosforo-vivo); text-shadow: var(--brillo); }
+
+/* Índice del artículo: desplegable al principio y, en pantallas anchas, fijo junto al texto. */
+.indice { margin-bottom: 1.6em; font-size: 13px; line-height: 1.5; }
+.indice summary { cursor: pointer; color: var(--fosforo-tenue); list-style: none; }
+.indice summary::-webkit-details-marker { display: none; }
+.indice summary::before { content: "[+] "; color: var(--fosforo-vivo); }
+.indice details[open] summary::before { content: "[-] "; }
+.indice ol { list-style: none; margin: .6em 0 0; padding: 0 0 0 12px; border-left: 1px solid var(--linea); }
+.indice li { margin: .35em 0; padding: 0; }
+.indice li.h3 { padding-left: 12px; font-size: 12px; }
+.indice a { color: var(--fosforo); font-weight: 400; text-decoration: none; }
+.indice a:hover { color: var(--fosforo-vivo); }
+.indice a.activo { color: var(--fosforo-vivo); text-shadow: var(--brillo); }
+.indice a.activo::before { content: "> "; }
+.cuerpo > :first-child { margin-top: 0; }
+@media (min-width: 1000px) {
+  .articulo:has(> .con-indice) > * { max-width: none; }
+  .articulo > .con-indice { display: grid; grid-template-columns: minmax(0, 1fr) 190px; column-gap: 28px; align-items: start; }
+  .con-indice > .cuerpo { grid-column: 1; grid-row: 1; min-width: 0; }
+  .con-indice > .indice { grid-column: 2; grid-row: 1; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; margin: 0; }
+  .indice summary { pointer-events: none; }
+  .indice details[open] summary::before { content: "> "; color: var(--fosforo-tenue); }
+}
 .articulo :not(pre) > code { background: var(--relleno); border: 1px solid var(--linea); border-radius: 3px; padding: .1em .35em; font-weight: 500; }
 .articulo pre { border: 1px solid var(--linea); border-radius: 4px; }
 .articulo img { border: 1px solid var(--linea); border-radius: 3px; }

@@ -11,7 +11,45 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   visorDeImagenes();
+  indiceDelArticulo();
 });
+
+// Índice del artículo (scripts/build/toc.js): en pantallas anchas se queda abierto junto al texto
+// y marca la sección que se está leyendo; en las estrechas es un desplegable cerrado.
+function indiceDelArticulo() {
+  var indice = document.querySelector('.indice');
+  if (!indice) return;
+  var details = indice.querySelector('details');
+  var ancho = window.matchMedia('(min-width: 1000px)');
+  function ajustar() { details.open = ancho.matches; }
+  ajustar();
+  if (ancho.addEventListener) ancho.addEventListener('change', ajustar);
+
+  // En móvil, al elegir una sección se cierra el desplegable.
+  indice.addEventListener('click', function (ev) {
+    if (ev.target.closest('a') && !ancho.matches) details.open = false;
+  });
+
+  if (!('IntersectionObserver' in window)) return;
+  var enlaces = Array.prototype.slice.call(indice.querySelectorAll('a'));
+  var titulos = enlaces.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+
+  // La sección activa es el último título que ya ha pasado por la parte de arriba de la pantalla.
+  function marcar() {
+    var actual = null;
+    for (var i = 0; i < titulos.length; i++) {
+      if (titulos[i].getBoundingClientRect().top <= 120) actual = titulos[i]; else break;
+    }
+    enlaces.forEach(function (a) {
+      var activo = !!actual && a.getAttribute('href') === '#' + actual.id;
+      a.classList.toggle('activo', activo);
+      if (activo) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  var observador = new IntersectionObserver(marcar, { rootMargin: '-120px 0px 0px 0px', threshold: [0, 1] });
+  titulos.forEach(function (t) { observador.observe(t); });
+  marcar();
+}
 
 // Visor de imágenes de los artículos: clic en una imagen para verla en grande, con flechas para
 // pasar a las demás. Usa el mismo <dialog class="visor"> que las portadas de los libros.

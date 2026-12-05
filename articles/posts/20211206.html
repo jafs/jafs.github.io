@@ -93,9 +93,9 @@
   <main id="contenido">
     <article class="articulo prose caja">
       <h1>Diferencias entre var y let en JavaScript</h1><p class="fecha-articulo">06-12-2021 · 2 min de lectura</p><p>Hasta hace unos años lo normal era usar <code>var</code> para declarar las variables en JavaScript. Sin embargo desde ES6, se introdujo la palabra clave <code>let</code>. Esto introduce tres cambios principales con respecto al uso de <code>var</code>.</p>
-<h2>let</h2>
+<h2 id="let"><a class="ancla" href="#let" aria-label="Enlace a esta sección"></a>let</h2>
 <p>Hay tres puntos principales a destacar en el uso de let. Así que pasaremos a verlos con ejemplos de código muy sencillitos.</p>
-<h3>No se puede llamar a una variable antes de declararse</h3>
+<h3 id="no-se-puede-llamar-a-una-variable-antes-de-declararse"><a class="ancla" href="#no-se-puede-llamar-a-una-variable-antes-de-declararse" aria-label="Enlace a esta sección"></a>No se puede llamar a una variable antes de declararse</h3>
 <pre><code class="language-javascript">// En esta función usamos &quot;hello&quot; antes de tener su declaración con var.
 function testVar() {
   hello = 345;
@@ -117,7 +117,7 @@ function testLet() {
 // Uncaught ReferenceError: Cannot access &#39;hello&#39; before initialization
 testLet();
 </code></pre>
-<h3>No se puede volver a declarar una variable con el mismo nombre que otra</h3>
+<h3 id="no-se-puede-volver-a-declarar-una-variable-con-el-mismo-nombre-que-otra"><a class="ancla" href="#no-se-puede-volver-a-declarar-una-variable-con-el-mismo-nombre-que-otra" aria-label="Enlace a esta sección"></a>No se puede volver a declarar una variable con el mismo nombre que otra</h3>
 <pre><code class="language-javascript">// En esta función se define dos veces la variable &quot;hello&quot; mediante el uso de var.
 function testVar() {
   var hello = 123;
@@ -137,7 +137,7 @@ function testLet() {
   console.log(hello);
 }
 </code></pre>
-<h3>La variable acota su ámbito al bloque en que se haya definido</h3>
+<h3 id="la-variable-acota-su-ambito-al-bloque-en-que-se-haya-definido"><a class="ancla" href="#la-variable-acota-su-ambito-al-bloque-en-que-se-haya-definido" aria-label="Enlace a esta sección"></a>La variable acota su ámbito al bloque en que se haya definido</h3>
 <pre><code class="language-javascript">function scope() {
   var globalVar = &quot;Hola&quot;;
   let globalLet = &quot;Mundo&quot;;
@@ -179,7 +179,7 @@ function testLet() {
 <li><strong>inIfVar</strong>: ocurre lo mismo que con <strong>indexVar</strong>. Aunque esté dentro del bloque condicional, es como si se hubiera declarado al principio de la función.</li>
 <li><strong>inIfLet</strong>: sólo vive dentro del bloque condicional en el que se encuentra. Desde fuera ya no existe.</li>
 </ul>
-<h2>Resumen</h2>
+<h2 id="resumen"><a class="ancla" href="#resumen" aria-label="Enlace a esta sección"></a>Resumen</h2>
 <p>En este artículo hemos aprendido las diferencias entre <code>let</code> y <code>var</code>. Por lo que ya sabes, de ahora en adelante deberías usar <code>let</code>, ya que está ampliamente <a href="https://caniuse.com/let">soportado por los navegadores modernos</a>, y nos puede ayudar a evitar errores en el código, principalmente: evitando que tengamos una variable que se puede usar sin estar declarada, que una variable se pueda declarar dos veces (perdiendo un poco el contexto de su uso y los posibles problemas derivados), o que sea modificada en un ámbito que no toque. Junto con <code>const</code>, debería ser la forma principal de declarar variables y constantes en tu aplicación.</p>
 <div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
     </article>

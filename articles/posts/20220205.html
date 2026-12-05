@@ -92,8 +92,8 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Clases vs Clases abstractas vs Interfaces</h1><p class="fecha-articulo">05-02-2022 · 3 min de lectura</p><p>En el artículo de hoy vamos a intentar resolver una duda bastante habitual: ¿cuándo usar clases base, cuándo clases abstractas y cuándo interfaces? Repasaremos qué es cada una y en qué situaciones resulta más recomendable utilizarlas.</p>
-<h2>Clase</h2>
+      <h1>Clases vs Clases abstractas vs Interfaces</h1><p class="fecha-articulo">05-02-2022 · 3 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#clase">Clase</a></li><li class="h2"><a href="#clase-abstracta">Clase abstracta</a></li><li class="h2"><a href="#interfaz">Interfaz</a></li><li class="h2"><a href="#resumen">Resumen</a></li><li class="h2"><a href="#bibliografia">Bibliografía</a></li></ol></details></nav><div class="cuerpo"><p>En el artículo de hoy vamos a intentar resolver una duda bastante habitual: ¿cuándo usar clases base, cuándo clases abstractas y cuándo interfaces? Repasaremos qué es cada una y en qué situaciones resulta más recomendable utilizarlas.</p>
+<h2 id="clase"><a class="ancla" href="#clase" aria-label="Enlace a esta sección"></a>Clase</h2>
 <p>Heredaremos de una clase base, cuando tengamos otras clases que resulten en una especialización de la primera y no haya ninguna obligación de implementar métodos de la clase madre. Suele ser el caso más habitual de herencia.</p>
 <p>Por ejemplo, si tenemos una clase base con una serie de comportamientos ya predefinidos para todas las clases derivadas, cada clase hija puede sobrescribir únicamente las partes que necesite.</p>
 <pre><code class="language-typescript">class Personaje {
@@ -118,7 +118,7 @@ class Luigi extends Personaje {
 <p>En el ejemplo superior, tenemos una clase de la que heredan otras dos. 
 La primera no necesita sobrescribir ningún método, mientras que la segunda redefine el comportamiento de <code>saltar()</code>.</p>
 <p>Es decir, una clase base no obliga a implementar o, mejor dicho en este caso, sobrescribir ninguno de sus métodos.</p>
-<h2>Clase abstracta</h2>
+<h2 id="clase-abstracta"><a class="ancla" href="#clase-abstracta" aria-label="Enlace a esta sección"></a>Clase abstracta</h2>
 <p>Una clase abstracta es aquella en la que alguno de sus métodos es abstracto. A primera vista puede parecer una obviedad, pero conviene matizar el concepto. Un método abstracto dentro de una clase es aquel que no tiene &quot;contenido&quot; o cuerpo. Esto obliga a que todas las clases que hereden de una clase abstracta implementen esos métodos, salvo que también se declaren como abstractas.</p>
 <p>Veamos un ejemplo con nuestro amigo Super Mario de nuevo. Imaginad que tenemos esta clase abstracta:</p>
 <pre><code class="language-typescript">abstract class Enemigo {
@@ -137,7 +137,7 @@ La primera no necesita sobrescribir ningún método, mientras que la segunda red
 }
 </code></pre>
 <p>Por lo que podríamos decir que usaremos las clases abstractas cuando tengamos la necesidad de proporcionar una lógica común a las clases hijas, pero existan operaciones que queramos que cada clase hija deba implementar por su cuenta.</p>
-<h2>Interfaz</h2>
+<h2 id="interfaz"><a class="ancla" href="#interfaz" aria-label="Enlace a esta sección"></a>Interfaz</h2>
 <p>En el caso de las interfaces, podríamos pensar que son clases abstractas puras, es decir, clases con todos los métodos abstractos (y además con visibilidad pública). Es más, en el caso de lenguajes como C++, al no haber interfaces, éstas pasarían a definirse con clases abstractas puras.</p>
 <p>Las interfaces a nivel semántico no requieren tener obligatoriamente relación alguna con las clases, simplemente permiten definir comportamientos comunes sin imponer una jerarquía de herencia. Eso sí, las clases que implementan las interfaces están obligadas a implementar todos sus métodos.</p>
 <p>Veamos un ejemplo:</p>
@@ -158,7 +158,7 @@ class Rectángulo implements Polígono {
 }
 </code></pre>
 <p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTA EN LA CABAÑA</strong><p>En TypeScript, las interfaces pueden definir la <strong>forma de los datos</strong>, no solo comportamiento.</p></div></p>
-<h2>Resumen</h2>
+<h2 id="resumen"><a class="ancla" href="#resumen" aria-label="Enlace a esta sección"></a>Resumen</h2>
 <p>Una vez vistos los conceptos, la siguiente tabla resume las principales diferencias entre clases, clases abstractas e interfaces:</p>
 <table>
 <thead>
@@ -201,14 +201,14 @@ class Rectángulo implements Polígono {
 </tr>
 </tbody></table>
 <p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>PARA SABER MÁS</strong><p>También puedes ver un resumen en <a href="https://www.instagram.com/p/CZm2CNeLhbR/"><strong>Instagram</strong></a>.</p></div></p>
-<h2>Bibliografía</h2>
+<h2 id="bibliografia"><a class="ancla" href="#bibliografia" aria-label="Enlace a esta sección"></a>Bibliografía</h2>
 <p>Aquí tenéis algunos libros sobre programación orientada a objetos con los que aprender más:</p>
 <ul>
 <li><a href="https://amzn.to/3rw2YjX">Introducción a Programación Orientada a Objetos</a> - Yolanda Blanco Fernández</li>
 <li><a href="https://books.google.es/books/about/Object_Oriented_Programming_in_C++.html?id=Hr73zQEACAAJ&redir_esc=y">Object Oriented Programming in C++</a> - Richard Baker</li>
 <li><a href="https://amzn.to/3rw6ACy">Practical Object-Oriented Design</a> - Metz Sandi</li>
 </ul>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si te has quedado con ganas de más arquitectura, en <a href="/books/ddd-zombi.html" data-umami-event="book-callout" data-umami-event-book="ddd"><strong>Domain-Driven Design en un Apocalipsis Zombi</strong></a> lo cuento entero: entidades, agregados, contextos delimitados y un refugio que aguanta cuando el proyecto crece. En tapa blanda y Kindle, y gratis si tienes Kindle Unlimited.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si te has quedado con ganas de más arquitectura, en <a href="/books/ddd-zombi.html" data-umami-event="book-callout" data-umami-event-book="ddd"><strong>Domain-Driven Design en un Apocalipsis Zombi</strong></a> lo cuento entero: entidades, agregados, contextos delimitados y un refugio que aguanta cuando el proyecto crece. En tapa blanda y Kindle, y gratis si tienes Kindle Unlimited.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

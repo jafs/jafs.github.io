@@ -92,8 +92,8 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>VB.NET: crear un log sencillo</h1><p class="fecha-articulo">24-07-2012 · 2 min de lectura</p><p>La posibilidad de tener logs en las aplicaciones nos pueden ayudar bastante en el día a día, sobretodo cuando no podemos depurar nuestro código. Por ello, hoy os propongo un código sencillo para llevar un registro de los eventos de nuestra aplicación en VB.NET.</p>
-<h2>El código</h2>
+      <h1>VB.NET: crear un log sencillo</h1><p class="fecha-articulo">24-07-2012 · 2 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#el-codigo">El código</a></li><li class="h2"><a href="#explicacion">Explicación</a></li><li class="h2"><a href="#resultado">Resultado</a></li><li class="h2"><a href="#ejemplos-de-uso">Ejemplos de uso</a></li></ol></details></nav><div class="cuerpo"><p>La posibilidad de tener logs en las aplicaciones nos pueden ayudar bastante en el día a día, sobretodo cuando no podemos depurar nuestro código. Por ello, hoy os propongo un código sencillo para llevar un registro de los eventos de nuestra aplicación en VB.NET.</p>
+<h2 id="el-codigo"><a class="ancla" href="#el-codigo" aria-label="Enlace a esta sección"></a>El código</h2>
 <pre><code class="language-vb">Imports System.IO
 
 Public Class Logger
@@ -218,13 +218,13 @@ Public Class Logger
   End Function
 End Class
 </code></pre>
-<h2>Explicación</h2>
+<h2 id="explicacion"><a class="ancla" href="#explicacion" aria-label="Enlace a esta sección"></a>Explicación</h2>
 <p>Lo primero que vemos es el enumerado <strong>TipoMensaje</strong> que contiene los posibles tipos de registro que tendremos. A la hora de guardar nuestro registro se mostrará el nivel de cada evento.</p>
 <p>La función <code>getFileFecha()</code> obtiene el nombre del fichero que vamos a utilizar. Por ejemplo, en el día de escritura de este artículo el nombre obtenido sería: <strong>20120724.log</strong>.</p>
 <p>El método <code>verificar()</code> lo que hace es analizar el tamaño del fichero de registro. Si este excede el límite que viene dado por la constante <strong>TAM_FICHERO</strong> se realiza una copia de seguridad y se comienza un nuevo fichero. Esta parte la podéis obviar si no os importa el tamaño de los archivos.</p>
 <p>El método <code>add()</code> es el que contiene la parte principal del código. Recibe el tipo de registro, así como el mensaje a almacenar y de forma opcional la traza y se encarga de almacenarlos en el fichero de registro con la fecha y hora actuales.</p>
 <p>Los métodos <code>d()</code>, <code>i()</code>, <code>w()</code> y <code>e()</code> hacen de interfaz para simplificar la escritura en el registro y son los métodos que utilizará el usuario o usuaria. El método <code>e()</code> puede recibir un parámetro extra que será un objeto de tipo <strong>Exception</strong>, de esta forma podremos añadir a nuestro log el contenido de la excepción.</p>
-<h2>Resultado</h2>
+<h2 id="resultado"><a class="ancla" href="#resultado" aria-label="Enlace a esta sección"></a>Resultado</h2>
 <p>El resultado de utilizar nuestra clase Logger sería parecido al siguiente:</p>
 <pre><code class="language-text">24/07/2012 16:37:34 [LERROR] - Este no tiene traza
 24/07/2012 16:37:35 [DEBUG] FrmPrueba.vb::7 - Este si tiene traza
@@ -239,13 +239,13 @@ End Class
 <pre><code class="language-vb">Logger.Nivel = Logger.TipoMensaje.WARNING
 </code></pre>
 <p>En este caso sólo se mostrarán los mensajes de WARNING y de ERROR, siendo omitidos los demás.</p>
-<h2>Ejemplos de uso</h2>
+<h2 id="ejemplos-de-uso"><a class="ancla" href="#ejemplos-de-uso" aria-label="Enlace a esta sección"></a>Ejemplos de uso</h2>
 <pre><code class="language-vb">Logger.e(&quot;Error con excepción&quot;, ex)
 Logger.d(&quot;Debug con traza&quot;, New StackFrame(True))
 Logger.i(&quot;Info sin traza&quot;, New StackFrame(True))
 Logger.e(&quot;Error con excepción y traza&quot;, ex, New StackFrame(True))
 </code></pre>
-
+</div></div>
     </article>
   </main>
   <footer class="pie">

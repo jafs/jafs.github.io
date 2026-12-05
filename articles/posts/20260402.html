@@ -106,8 +106,8 @@
   </section>
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>DDD en un apocalipsis zombi. Preguntas frecuentes</h1><p class="fecha-articulo">02-04-2026 · 13 min de lectura · <a href="/articles/en/posts/20260402.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">[ read in English ]</a></p><p>En las entregas anteriores comenzamos construyendo el vocabulario del refugio usando el <a href="/articles/posts/20260221.html">lenguaje ubicuo</a> y terminamos con patrones más avanzados como <a href="/articles/posts/20260322.html">patrón Outbox</a>. Ha sido un viaje intenso, pero antes de cerrar la puerta del refugio, toca responder a esas dudas que siempre surgen cuando intentas aplicar esto en un proyecto real. Además, veremos una checklist y una pequeña guía que os ayudará a decidir cuándo tiene sentido aplicar DDD y cuándo no.</p>
-<h2>¿Cómo sé si algo es un Value Object o una Entidad?</h2>
+      <h1>DDD en un apocalipsis zombi. Preguntas frecuentes</h1><p class="fecha-articulo">02-04-2026 · 13 min de lectura · <a href="/articles/en/posts/20260402.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">[ read in English ]</a></p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#como-se-si-algo-es-un-value-object-o-una-entidad">¿Cómo sé si algo es un Value Object o una Entidad?</a></li><li class="h2"><a href="#cuando-pongo-logica-en-el-agregado-y-cuando-en-un-servicio-de-dominio">¿Cuándo pongo lógica en el agregado y cuándo en un Servicio de Dominio?</a></li><li class="h2"><a href="#necesito-implementar-siempre-todos-los-conceptos-de-ddd">¿Necesito implementar siempre todos los conceptos de DDD?</a></li><li class="h2"><a href="#como-se-si-mi-agregado-es-demasiado-grande">¿Cómo sé si mi agregado es demasiado grande?</a></li><li class="h2"><a href="#como-integro-modelos-de-diferentes-contextos-sin-acoplarlos">¿Cómo integro modelos de diferentes contextos sin acoplarlos?</a></li><li class="h2"><a href="#como-se-que-el-diseno-de-mi-dominio-es-correcto">¿Cómo sé que el diseño de mi dominio es correcto?</a></li><li class="h2"><a href="#puedo-usar-diferentes-bases-de-datos-en-un-mismo-contexto">¿Puedo usar diferentes bases de datos en un mismo contexto?</a></li><li class="h2"><a href="#como-se-que-el-sistema-esta-funcionando-antes-de-que-llegue-la-horda">¿Cómo sé que el sistema está funcionando antes de que llegue la horda?</a></li><li class="h2"><a href="#checklist-rapido-de-ddd">Checklist rápido de DDD</a></li><li class="h3"><a href="#lenguaje-y-comunicacion">Lenguaje y comunicación</a></li><li class="h3"><a href="#agregados-y-reglas-de-negocio">Agregados y reglas de negocio</a></li><li class="h3"><a href="#persistencia-y-separacion-de-capas">Persistencia y separación de capas</a></li><li class="h3"><a href="#eventos-y-consistencia">Eventos y consistencia</a></li><li class="h3"><a href="#bounded-contexts">Bounded Contexts</a></li><li class="h3"><a href="#tests">Tests</a></li><li class="h2"><a href="#cuando-usar-ddd-y-cuando-no">¿Cuándo usar DDD? (y cuándo NO)</a></li><li class="h3"><a href="#usa-ddd-cuando">Usa DDD cuando...</a></li><li class="h3"><a href="#no-uses-ddd-cuando">NO uses DDD cuando...</a></li><li class="h2"><a href="#el-refugio-cierra-sus-puertas-por-ahora">El refugio cierra sus puertas (por ahora)</a></li></ol></details></nav><div class="cuerpo"><p>En las entregas anteriores comenzamos construyendo el vocabulario del refugio usando el <a href="/articles/posts/20260221.html">lenguaje ubicuo</a> y terminamos con patrones más avanzados como <a href="/articles/posts/20260322.html">patrón Outbox</a>. Ha sido un viaje intenso, pero antes de cerrar la puerta del refugio, toca responder a esas dudas que siempre surgen cuando intentas aplicar esto en un proyecto real. Además, veremos una checklist y una pequeña guía que os ayudará a decidir cuándo tiene sentido aplicar DDD y cuándo no.</p>
+<h2 id="como-se-si-algo-es-un-value-object-o-una-entidad"><a class="ancla" href="#como-se-si-algo-es-un-value-object-o-una-entidad" aria-label="Enlace a esta sección"></a>¿Cómo sé si algo es un Value Object o una Entidad?</h2>
 <p>Si tienes dudas, usaremos el <strong>test de intercambio</strong>. Hazte esta pregunta: ¿Puedo cambiar este objeto por otro igual sin que pase nada?</p>
 <ul>
 <li><strong>Value Object</strong>: Solo importan sus atributos. Si tienes una lata de atún, te da igual qué lata sea mientras sea de atún y pese 100g. Si la cambias por otra idéntica, el sistema no nota la diferencia. Importa <strong>qué es</strong>.</li>
@@ -120,7 +120,7 @@
 <li>Una <strong>ración de comida</strong>: será un value object casi siempre. A nadie le importa qué te comas una lata de atún de 100g u otra igual, solo <em>cuántas</em> hay.</li>
 <li>Una <strong>misión de exploración</strong>: será una entidad. Tiene estado que evoluciona, responsables asignados, cosas que le ocurren a <em>esa misión</em> en particular.</li>
 </ul>
-<h2>¿Cuándo pongo lógica en el agregado y cuándo en un Servicio de Dominio?</h2>
+<h2 id="cuando-pongo-logica-en-el-agregado-y-cuando-en-un-servicio-de-dominio"><a class="ancla" href="#cuando-pongo-logica-en-el-agregado-y-cuando-en-un-servicio-de-dominio" aria-label="Enlace a esta sección"></a>¿Cuándo pongo lógica en el agregado y cuándo en un Servicio de Dominio?</h2>
 <p>Para salir de dudas puedes mirar la tablilla siguiente:</p>
 <table>
 <thead>
@@ -143,10 +143,10 @@
 </tr>
 </tbody></table>
 <p>No uses los servicios para &quot;vaciar&quot; tus agregados (mal símil 😛). Si el servicio hace todo el trabajo y el agregado solo tiene getters y setters, tienes un modelo anémico. El servicio debe orquestar, pero la lógica de verdad (las reglas de negocio) debe estar protegida dentro de tus clases de dominio.</p>
-<h2>¿Necesito implementar siempre todos los conceptos de DDD?</h2>
+<h2 id="necesito-implementar-siempre-todos-los-conceptos-de-ddd"><a class="ancla" href="#necesito-implementar-siempre-todos-los-conceptos-de-ddd" aria-label="Enlace a esta sección"></a>¿Necesito implementar siempre todos los conceptos de DDD?</h2>
 <p>No. DDD es una caja de herramientas de la que puedes extraer sólo lo que necesites. Puedes tener Entidades y Value Objects sin necesitar Sagas. Puedes aplicar el lenguaje ubicuo sin implementar Eventos de Dominio. Puedes tener Repositorios sin dividir en Bounded Contexts.</p>
 <p>Empieza por el lenguaje ubicuo y los agregados con invariantes. Añade el resto cuando el problema lo requiera. La complejidad extra solo vale la pena cuando resuelve un problema real que ya tienes, no uno que podrías tener algún día.</p>
-<h2>¿Cómo sé si mi agregado es demasiado grande?</h2>
+<h2 id="como-se-si-mi-agregado-es-demasiado-grande"><a class="ancla" href="#como-se-si-mi-agregado-es-demasiado-grande" aria-label="Enlace a esta sección"></a>¿Cómo sé si mi agregado es demasiado grande?</h2>
 <p>Un error típico es querer meter todo en el mismo sitio. Para saber si debes dividir un agregado, fíjate en las invariantes (recuerda, las reglas que no se pueden romper).</p>
 <p>Si para que una regla de negocio se cumpla necesitas que el dato A y el dato B se guarden sí o sí en la misma transacción, van en el mismo agregado.</p>
 <ul>
@@ -154,7 +154,7 @@
 <li>Contrajemplo: El historial médico de un superviviente y los suministros de comida. Si uno cambia, al otro le da igual. Sepáralos.</li>
 </ul>
 <p>Si tu agregado tiene colecciones que raramente se modifican juntas, o donde un cambio en una parte nunca afecta a las reglas de otra, es una señal de que puede dividirse.</p>
-<h2>¿Cómo integro modelos de diferentes contextos sin acoplarlos?</h2>
+<h2 id="como-integro-modelos-de-diferentes-contextos-sin-acoplarlos"><a class="ancla" href="#como-integro-modelos-de-diferentes-contextos-sin-acoplarlos" aria-label="Enlace a esta sección"></a>¿Cómo integro modelos de diferentes contextos sin acoplarlos?</h2>
 <p>Cuando Logística necesita saber algo que solo conoce Sanidad, la tentación es compartir la clase. No lo hagas, ya que eso destruirá el aislamiento que tanto te costó construir.</p>
 <p>Es por ello que debes utilizar las herramientas adecuadas para comunicarse sin acoplarse:</p>
 <ul>
@@ -163,10 +163,10 @@
 <li><strong>Anti-corruption layer (ACL)</strong>: un adaptador en el contexto <em>consumidor</em> que traduce lo que recibe al modelo local. Si Logística recibe eventos de Sanidad, el ACL los convierte a conceptos logísticos sin que el modelo logístico sepa nada de historiales médicos.</li>
 </ul>
 <p>Cuando el contexto consumidor tiene que entender la estructura interna del contexto productor es una clara señal para que pases a usar un ACL.</p>
-<h2>¿Cómo sé que el diseño de mi dominio es correcto?</h2>
+<h2 id="como-se-que-el-diseno-de-mi-dominio-es-correcto"><a class="ancla" href="#como-se-que-el-diseno-de-mi-dominio-es-correcto" aria-label="Enlace a esta sección"></a>¿Cómo sé que el diseño de mi dominio es correcto?</h2>
 <p>En este caso puedes plantearte lo siguiente: <strong>si para verificar una regla de negocio del dominio necesitas levantar una base de datos o configurar mocks de infraestructura, algo va mal</strong>. El dominio puro no debe necesitar nada externo para que sus reglas sean verificables.</p>
 <p>Si por ejemplo, el test de &quot;el refugio lleno rechaza nuevos supervivientes&quot; requiere un repositorio real eso es porque la lógica de negocio la has llevado fuera del dominio.</p>
-<h2>¿Puedo usar diferentes bases de datos en un mismo contexto?</h2>
+<h2 id="puedo-usar-diferentes-bases-de-datos-en-un-mismo-contexto"><a class="ancla" href="#puedo-usar-diferentes-bases-de-datos-en-un-mismo-contexto" aria-label="Enlace a esta sección"></a>¿Puedo usar diferentes bases de datos en un mismo contexto?</h2>
 <p>¡Claro!. El criterio para delimitar un Bounded Context es el <strong>dominio</strong>, no la tecnología de persistencia.</p>
 <p>El contexto (Bounded Context) se define por el lenguaje y el negocio, no por la tecnología. Si para gestionar supervivientes usas PostgreSQL para los datos y Elasticsearch para las búsquedas, ambos repositorios viven en el mismo contexto porque hablan de lo mismo.</p>
 <p>Es por ello que las interfaces de los repositorios se ubican en el dominio:</p>
@@ -188,7 +188,7 @@ class ElasticSurvivorSearchRepository implements SurvivorSearchRepository { ... 
 </code></pre>
 <p>Ambas interfaces viven en el mismo contexto porque sirven al mismo modelo de dominio. La capa de aplicación las usa de forma independiente según qué necesite cada caso de uso.</p>
 <p>La señal de que algo debe ir a otro contexto no es que use &quot;una tecnología diferente&quot;, sino el que &quot;hable de conceptos distintos o tenga un modelo que diverge del resto&quot;.</p>
-<h2>¿Cómo sé que el sistema está funcionando antes de que llegue la horda?</h2>
+<h2 id="como-se-que-el-sistema-esta-funcionando-antes-de-que-llegue-la-horda"><a class="ancla" href="#como-se-que-el-sistema-esta-funcionando-antes-de-que-llegue-la-horda" aria-label="Enlace a esta sección"></a>¿Cómo sé que el sistema está funcionando antes de que llegue la horda?</h2>
 <p>Un sistema con Sagas y procesos largos puede fallar de formas muy poco visibles: una transferencia que nunca termina, una compensación que no se ejecuta o un evento que se publica pero nadie procesa. Si no tenemos todo bajo control, estos fallos aparecen demasiado tarde, y normalmente cuando hay zombis atravesando el perímetro.</p>
 <p>La observabilidad es justo eso: saber qué está pasando dentro del sistema antes de que todo se descontrole.</p>
 <p>Por un lado tenemos las trazas distribuidas: para poder seguir todo el flujo en caso de error, utiliza lo que se llama <strong>correlationId</strong>, que es como el número de expediente de cada proceso. Si lo vas propagando por todos los comandos y eventos, luego puedes reconstruir el recorrido completo y ver dónde se paró.</p>
@@ -201,28 +201,28 @@ class ElasticSurvivorSearchRepository implements SurvivorSearchRepository { ... 
 </ul>
 <p>Además, puedes establecer alarmas en los casos de que una Saga se queda atascada, si la tasa de compensación sube o si la cola de outbox no deja de crecer. Esos casos indican que algo va mal y conviene mirarlo cuanto antes.</p>
 <p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>PARA SABER MÁS</strong><p>El tema de la observabilidad da para mucho. Si quieres profundizar en él, <a href="https://amzn.to/4brsIF9"><strong>Observability Engineering</strong></a> de Charity Majors, Liz Fong-Jones y George Miranda es la referencia más completa sobre el tema.</p></div></p>
-<h2>Checklist rápido de DDD</h2>
+<h2 id="checklist-rapido-de-ddd"><a class="ancla" href="#checklist-rapido-de-ddd" aria-label="Enlace a esta sección"></a>Checklist rápido de DDD</h2>
 <p>Antes de dar por buena tu implementación, deberías revisar estos puntos:</p>
-<h3>Lenguaje y comunicación</h3>
+<h3 id="lenguaje-y-comunicacion"><a class="ancla" href="#lenguaje-y-comunicacion" aria-label="Enlace a esta sección"></a>Lenguaje y comunicación</h3>
 <ul>
 <li><input disabled="" type="checkbox"> ¿Hay un glosario de términos del dominio compartido por todo el equipo?</li>
 <li><input disabled="" type="checkbox"> ¿Los nombres en el código coinciden exactamente con los que usan los expertos del negocio?</li>
 <li><input disabled="" type="checkbox"> ¿Puedes explicar el código a alguien del negocio sin traducir mentalmente?</li>
 </ul>
-<h3>Agregados y reglas de negocio</h3>
+<h3 id="agregados-y-reglas-de-negocio"><a class="ancla" href="#agregados-y-reglas-de-negocio" aria-label="Enlace a esta sección"></a>Agregados y reglas de negocio</h3>
 <ul>
 <li><input disabled="" type="checkbox"> ¿Los agregados tienen métodos con lógica de negocio, no solo getters/setters?</li>
 <li><input disabled="" type="checkbox"> ¿Las invariantes están protegidas en la raíz del agregado?</li>
 <li><input disabled="" type="checkbox"> ¿Es imposible romper las reglas del negocio desde fuera del agregado?</li>
 </ul>
-<h3>Persistencia y separación de capas</h3>
+<h3 id="persistencia-y-separacion-de-capas"><a class="ancla" href="#persistencia-y-separacion-de-capas" aria-label="Enlace a esta sección"></a>Persistencia y separación de capas</h3>
 <ul>
 <li><input disabled="" type="checkbox"> ¿Los repositorios son interfaces en el dominio, implementadas en infraestructura?</li>
 <li><input disabled="" type="checkbox"> ¿El dominio no sabe nada de SQL, MongoDB o cualquier tecnología de persistencia?</li>
 <li><input disabled="" type="checkbox"> ¿Los agregados exponen <code>toSnapshot()</code> y <code>reconstitute()</code> en lugar de getters individuales?</li>
 <li><input disabled="" type="checkbox"> ¿Puedes cambiar de base de datos sin tocar el dominio?</li>
 </ul>
-<h3>Eventos y consistencia</h3>
+<h3 id="eventos-y-consistencia"><a class="ancla" href="#eventos-y-consistencia" aria-label="Enlace a esta sección"></a>Eventos y consistencia</h3>
 <ul>
 <li><input disabled="" type="checkbox"> ¿Los eventos se guardan en el outbox dentro de la misma transacción que el estado del agregado?</li>
 <li><input disabled="" type="checkbox"> ¿Los consumidores de eventos son idempotentes?</li>
@@ -232,14 +232,14 @@ class ElasticSurvivorSearchRepository implements SurvivorSearchRepository { ... 
 <li><input disabled="" type="checkbox"> ¿Las Sagas en curso tienen su estado persistido para sobrevivir a reinicios del servidor?</li>
 <li><input disabled="" type="checkbox"> ¿Tienes trazas y métricas para detectar Sagas atascadas o con tasa de compensación anómala?</li>
 </ul>
-<h3>Bounded Contexts</h3>
+<h3 id="bounded-contexts"><a class="ancla" href="#bounded-contexts" aria-label="Enlace a esta sección"></a>Bounded Contexts</h3>
 <ul>
 <li><input disabled="" type="checkbox"> ¿Cada contexto tiene su propio modelo y lenguaje?</li>
 <li><input disabled="" type="checkbox"> ¿Hay contratos claros entre contextos (eventos, DTOs, APIs)?</li>
 <li><input disabled="" type="checkbox"> ¿Un cambio en un contexto no rompe automáticamente otros contextos?</li>
 <li><input disabled="" type="checkbox"> ¿Tienes tests de contrato para asegurar que los eventos y DTOs no rompen a los consumidores?</li>
 </ul>
-<h3>Tests</h3>
+<h3 id="tests"><a class="ancla" href="#tests" aria-label="Enlace a esta sección"></a>Tests</h3>
 <ul>
 <li><input disabled="" type="checkbox"> ¿Los tests verifican invariantes del dominio, no detalles de implementación?</li>
 <li><input disabled="" type="checkbox"> ¿Puedes testear el dominio sin levantar una base de datos?</li>
@@ -248,26 +248,26 @@ class ElasticSurvivorSearchRepository implements SurvivorSearchRepository { ... 
 <li><input disabled="" type="checkbox"> ¿Los tests de Sagas verifican que ante un fallo se emite la compensación adecuada?</li>
 </ul>
 <p>Si respondiste &quot;no&quot; a varios de estos puntos, puede ser porque no necesites todas las herramientas de DDD. Pero cuidado si has respondido <code>no</code> a prácticamente todos, porque seguro que ya habrá un zombi a tu espalda mientras piensas que estás haciendo DDD.</p>
-<h2>¿Cuándo usar DDD? (y cuándo NO)</h2>
+<h2 id="cuando-usar-ddd-y-cuando-no"><a class="ancla" href="#cuando-usar-ddd-y-cuando-no" aria-label="Enlace a esta sección"></a>¿Cuándo usar DDD? (y cuándo NO)</h2>
 <p>No todo sistema necesita el nivel de ingeniería de un refugio de alta seguridad. Un puesto de observación temporal, un almacén de paso, una guarida de una sola noche: cada escenario tiene sus propias necesidades y sus propios costes. Aplicar la misma arquitectura a un CRUD sencillo que a un sistema de evacuaciones coordinadas es tan contraproducente como instalar un sistema de exclusas de descontaminación en una cabaña en un árbol: te costará, perderás el tiempo y encima quizás se caiga en cuanto sople viento.</p>
 <p>DDD no es la panacea para todos los problemas. Es una herramienta poderosa, pero recuerda: &quot;todo gran poder conlleva una gran responsabilidad&quot;.</p>
 <p>De todas formas, no hace falta aplicar DDD al 100% desde el primer día. Puedes identificar las partes más complejas del dominio y aplicarlo ahí, dejando el resto. Con el paso del tiempo, podrás evolucionar gradualmente el sistema a medida que éste crece y los problemas aparecen.</p>
 <p>Recuerda que DDD es una filosofía, no una religión. Así que toma lo que te sirva y aplícalo donde tenga sentido.</p>
-<h3>Usa DDD cuando...</h3>
+<h3 id="usa-ddd-cuando"><a class="ancla" href="#usa-ddd-cuando" aria-label="Enlace a esta sección"></a>Usa DDD cuando...</h3>
 <ul>
 <li><strong>El dominio es complejo y cambiante</strong>: reglas de negocio interdependientes que evolucionan con frecuencia. Un sistema de gestión de seguros con cientos de casos especiales, una plataforma de trading financiero con reglas de riesgo complejas, o nuestro apocalipsis zombi con refugios, infecciones y evacuaciones coordinadas.</li>
 <li><strong>Hay reglas de negocio valiosas que proteger</strong>: si tu aplicación tiene lógica que no puede romperse bajo ninguna circunstancia, DDD te da los mecanismos para garantizarlo.</li>
 <li><strong>Trabajas cerca de gente experta del dominio</strong>: DDD funciona mejor cuando puedes tener conversaciones directas con quienes entienden el negocio y esas conversaciones alimentan directamente el código. Si no puedes hablar con las personas expertas, desarrollar un lenguaje ubicuo es prácticamente imposible.</li>
 <li><strong>El proyecto es a largo plazo</strong>: DDD tiene una curva de aprendizaje que hará que al principio vayas más despacio. Pero si el proyecto va a vivir muchos meses, o incluso años, la inversión vale la pena: el código es más mantenible, las nuevas funcionalidades encajan con más naturalidad y el conocimiento del dominio no desaparece cuando alguien se va del equipo.</li>
 </ul>
-<h3>NO uses DDD cuando...</h3>
+<h3 id="no-uses-ddd-cuando"><a class="ancla" href="#no-uses-ddd-cuando" aria-label="Enlace a esta sección"></a>NO uses DDD cuando...</h3>
 <ul>
 <li><strong>El dominio es trivial</strong>: si tu aplicación es un formulario conectado a una base de datos sin reglas complejas, DDD es overkill. Quizás un CRUD bien hecho con Active Record (aunque se considere un anti-patrón) sea la solución correcta, y no hay nada de malo en eso.</li>
 <li><strong>No tienes acceso a expertos del dominio</strong>: sin colaboración con quienes entienden el negocio, no puedes modelar correctamente ni desarrollar un lenguaje común. DDD sin esa colaboración puedes comenzar a añadir suposiciones al lenguage ubicuo e introducir reglas de negocio erróneas.</li>
 <li><strong>Desarrolles un prototipo o un MVP de vida corta</strong>: si necesitas validar una idea rápido y no sabes si el proyecto sobrevivirá, no inviertas en DDD. Haz el CRUD rápido, valida la hipótesis, y si el proyecto crece ya habrá tiempo de refactorizar hacia un modelo más rico. Más ahora con la ayuda de la IA, que podrás refactorizar en poco tiempo.</li>
 <li><strong>El equipo no está listo</strong>: DDD requiere entender bien OOP, encapsulación e inversión de dependencias. Intentar aplicarlo con un equipo que aún está aprendiendo esos fundamentos es una receta para el caos.</li>
 </ul>
-<h2>El refugio cierra sus puertas (por ahora)</h2>
+<h2 id="el-refugio-cierra-sus-puertas-por-ahora"><a class="ancla" href="#el-refugio-cierra-sus-puertas-por-ahora" aria-label="Enlace a esta sección"></a>El refugio cierra sus puertas (por ahora)</h2>
 <p>Con esta entrega cerramos la serie de DDD en un apocalipsis zombi. Cinco artículos después, hemos recorrido un largo camino. Si has llegado hasta aquí, lo primero de todo, muchas gracias. Ya tienes las herramientas para que tu código hable el idioma del dominio y sobreviva a la producción sin propagar el virus Z.</p>
 <p>Eso sí, hay temas que no he podido añadir a los artículos, ya sea por extensión o por complejidad. Esos temas que quedaron fuera merecen también su espacio propio.</p>
 <p>Por eso estoy escribiendo <strong>Guía de Domain-Driven Design en un Apocalipsis Zombi</strong>, un libro que surge como una historia alternativa a <a href="/books/"><strong>Guía de programación en un Apocalipsis Zombi</strong></a> y que ampliará todo lo que hemos visto aquí. Técnicamente cubrirá los temas vistos y todo lo que quedó fuera.</p>
@@ -280,7 +280,7 @@ class ElasticSurvivorSearchRepository implements SurvivorSearchRepository { ... 
 <li><a href="/articles/posts/20260306.html">Parte 3</a>: Sagas, antipatrones y pruebas.</li>
 <li><a href="/articles/posts/20260322.html">Parte 4</a>: Patrón Outbox, consistencia eventual entre agregados, el patrón Snapshot.</li>
 </ul>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si te has quedado con ganas de más arquitectura, en <a href="/books/ddd-zombi.html" data-umami-event="book-callout" data-umami-event-book="ddd"><strong>Domain-Driven Design en un Apocalipsis Zombi</strong></a> lo cuento entero: entidades, agregados, contextos delimitados y un refugio que aguanta cuando el proyecto crece. En tapa blanda y Kindle, y gratis si tienes Kindle Unlimited.</p><p>Si quieres seguir por donde lo deja este artículo, en el libro tienes:</p><ul><li>Capítulo 11, «Sagas»: el apartado «Sagas atascadas», con los timeouts, el límite de reintentos y qué contexto guardar.</li><li>Capítulo 14, «Event Storming»: el taller fase a fase, de la pared al código.</li><li>Apéndice A, «¿Cuándo usar DDD? (y cuándo no)».</li><li>Apéndice B, «DDD en otros dominios»: una tienda online, una plataforma de streaming y una farmacéutica.</li><li>Apéndice C, «Preguntas frecuentes»: más preguntas como las de este artículo.</li></ul></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si te has quedado con ganas de más arquitectura, en <a href="/books/ddd-zombi.html" data-umami-event="book-callout" data-umami-event-book="ddd"><strong>Domain-Driven Design en un Apocalipsis Zombi</strong></a> lo cuento entero: entidades, agregados, contextos delimitados y un refugio que aguanta cuando el proyecto crece. En tapa blanda y Kindle, y gratis si tienes Kindle Unlimited.</p><p>Si quieres seguir por donde lo deja este artículo, en el libro tienes:</p><ul><li>Capítulo 11, «Sagas»: el apartado «Sagas atascadas», con los timeouts, el límite de reintentos y qué contexto guardar.</li><li>Capítulo 14, «Event Storming»: el taller fase a fase, de la pared al código.</li><li>Apéndice A, «¿Cuándo usar DDD? (y cuándo no)».</li><li>Apéndice B, «DDD en otros dominios»: una tienda online, una plataforma de streaming y una farmacéutica.</li><li>Apéndice C, «Preguntas frecuentes»: más preguntas como las de este artículo.</li></ul></div></div></div>
     </article>
   </main>
   <footer class="pie">

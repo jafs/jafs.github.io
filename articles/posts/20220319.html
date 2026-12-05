@@ -92,17 +92,17 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Curiosidades del objeto global console</h1><p class="fecha-articulo">19-03-2022 · 2 min de lectura</p><p>Seguro que estás harto o harta de usar console.log, console.warn, etc, para ver mensajes por consola mientras desarrollas en JavaScript. Sin embargo, hay algunos métodos del objeto global <code>console</code> que quizás no conoces y pueden llegar a ser muy útiles. En este artículo vamos a ver algunos de los métodos más útiles.</p>
-<h2>console.assert</h2>
+      <h1>Curiosidades del objeto global console</h1><p class="fecha-articulo">19-03-2022 · 2 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#console-assert">console.assert</a></li><li class="h2"><a href="#console-clear">console.clear</a></li><li class="h2"><a href="#console-count">console.count</a></li><li class="h2"><a href="#console-dirxml">console.dirxml</a></li><li class="h2"><a href="#console-time">console.time</a></li><li class="h2"><a href="#console-group">console.group</a></li></ol></details></nav><div class="cuerpo"><p>Seguro que estás harto o harta de usar console.log, console.warn, etc, para ver mensajes por consola mientras desarrollas en JavaScript. Sin embargo, hay algunos métodos del objeto global <code>console</code> que quizás no conoces y pueden llegar a ser muy útiles. En este artículo vamos a ver algunos de los métodos más útiles.</p>
+<h2 id="console-assert"><a class="ancla" href="#console-assert" aria-label="Enlace a esta sección"></a>console.assert</h2>
 <pre><code class="language-javascript">// Muestra un mensaje de error si no se cumple la condición que recibe:
 console.assert(false, &quot;Mensaje&quot;); // &quot;Assertion failed: Mensaje&quot;
 </code></pre>
 <p>Uno de sus usos puede ser para controlados casos que sea muy raros que ocurran. Por ejemplo, tenemos una zona de código en la que pensemos que es imposible que llegue un array vacío. Y quizás el código falla en un punto difícil de depurar, pues si esperamos que siempre llegue un array con contenido, no nos cuesta dejar un assert en el código:</p>
 <pre><code class="language-javascript">console.assert(enemies.length, &quot;Nos hemos quedado sin enemigos&quot;);
 </code></pre>
-<h2>console.clear</h2>
+<h2 id="console-clear"><a class="ancla" href="#console-clear" aria-label="Enlace a esta sección"></a>console.clear</h2>
 <p>El nombre ya lo dice todo. Al igual que el comando <code>clear</code> en Linux, o cls en Windows, borra el contenido de la consola.</p>
-<h2>console.count</h2>
+<h2 id="console-count"><a class="ancla" href="#console-count" aria-label="Enlace a esta sección"></a>console.count</h2>
 <p>Cada vez que se ejecuta incrementa un contador que muestra en la consola. Se puede indicar un nombre para el contador.</p>
 <pre><code class="language-javascript">console.count(); // default: 1
 console.count(); // default: 2
@@ -115,7 +115,7 @@ console.countReset(&quot;label&quot;);
 console.count(&quot;label&quot;); // label: 1
 </code></pre>
 <p>Se puede reiniciar la cuenta con <code>console.countReset()</code>, indicando el nombre del contador en el caso de que se quiera resetear uno nombreado.</p>
-<h2>console.dirxml</h2>
+<h2 id="console-dirxml"><a class="ancla" href="#console-dirxml" aria-label="Enlace a esta sección"></a>console.dirxml</h2>
 <p>Seguro que ya has mostrado el contenido de objetos por consola, ya sea con <code>console.dir()</code> o usando el objeto como argumento en los métodos <code>log</code>, <code>info</code>, etc. Pero ¿recuerdas que ocurre cuando lo haces por ejemplo con un elemento HTML? Sí, normalmente veremos el objeto que representa el nodo XML en sí, en lugar de la estructura. Así que con este fin existe <code>dirxml</code>:</p>
 <pre><code class="language-javascript">console.dir(document.body)
 
@@ -136,7 +136,7 @@ console.dirxml(document.body);
 //   &lt;/div&gt;
 // ​​&lt;/body&gt;​
 </code></pre>
-<h2>console.time</h2>
+<h2 id="console-time"><a class="ancla" href="#console-time" aria-label="Enlace a esta sección"></a>console.time</h2>
 <p>Cuando quieras medir tiempos en tu aplicación, puedes jugar haciendo diferencias con objetos de tipo <code>Date</code>, pero hay una forma mucho más sencilla para hacerlo en JavaScript. Con <code>time</code> y <code>timeEnd</code> podremos ver el tiempo transcurrido entre las dos llamadas. Podemos llamarlo sin parámetros, o pasando un parámetro para darle un nombre el contador.</p>
 <pre><code class="language-javascript">console.time(&quot;benchmark&quot;);
 
@@ -144,7 +144,7 @@ console.dirxml(document.body);
 
 console.timeEnd(&quot;benchmark&quot;); // benchmark: 98.097ms
 </code></pre>
-<h2>console.group</h2>
+<h2 id="console-group"><a class="ancla" href="#console-group" aria-label="Enlace a esta sección"></a>console.group</h2>
 <p>Puede que alguna vez hayas querido indentar los mensajes que muestras por consola. Para ello, en el objeto console tienes los métodos <code>group</code> y <code>groupEnd</code>. Con el primero incrementas un nivel la indentación y con el segundo lo quitas.</p>
 <pre><code class="language-javascript">console.group(&quot;Inicio de la subida&quot;);
 console.log(&quot;Subiendo datos&quot;);
@@ -164,7 +164,7 @@ console.log(&quot;Fin de la subida&quot;);
 //   Fin del análisis
 // Fin de la subida
 </code></pre>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

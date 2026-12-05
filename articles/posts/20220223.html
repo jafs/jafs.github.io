@@ -92,11 +92,11 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>async y await: la magia del código asíncrono en JavaScript</h1><p class="fecha-articulo">23-02-2022 · 4 min de lectura</p><p>Para terminar de hablar de promesas en JavaScript (al menos por una temporada), veremos la forma de olvidarnos de los callbacks y comenzar a programar usando <code>async</code> y <code>await</code>.</p>
+      <h1>async y await: la magia del código asíncrono en JavaScript</h1><p class="fecha-articulo">23-02-2022 · 4 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#introduccion">Introducción</a></li><li class="h2"><a href="#primer-ejemplo">Primer ejemplo</a></li><li class="h2"><a href="#que-hacen-async-y-await">¿Qué hacen async y await?</a></li><li class="h2"><a href="#detalle-extra-sobre-las-funciones-asincronas">Detalle extra sobre las funciones asíncronas</a></li></ol></details></nav><div class="cuerpo"><p>Para terminar de hablar de promesas en JavaScript (al menos por una temporada), veremos la forma de olvidarnos de los callbacks y comenzar a programar usando <code>async</code> y <code>await</code>.</p>
 <blockquote>
 <p>Durante la escritura de este artículo ningún callback ha sufrido daño alguno.</p>
 </blockquote>
-<h2>Introducción</h2>
+<h2 id="introduccion"><a class="ancla" href="#introduccion" aria-label="Enlace a esta sección"></a>Introducción</h2>
 <p>Seguramente, habrás oído hablar del infierno de los callbacks. No, ahí no es donde van los callbacks que se portan mal, sino que con esa expresión hacemos referencia a las ejecuciones de código asíncronas en JavaScript, que se van enlazando mediante callbacks.</p>
 <p>Por desgracia es común encontrar aún código con este aspecto:</p>
 <pre><code class="language-javascript">function requestCompleteUserInformation(userId) {
@@ -121,7 +121,7 @@
 </code></pre>
 <p>En el fragmento anterior no he añadido mucho código; pero imaginad lo que se complicaría, si además de todos esos callbacks tuviéramos más código de por medio. Ese es uno de los motivos por los que podemos usar <code>async...await</code>.</p>
 <p>Otro motivo, por ejemplo, puede ser por claridad. En el caso de que no nos guste tener callbacks, ya sea definidos inline o como llamadas a funciones. Pero realmente, <code>async...await</code> es una herramienta que viene a ayudarnos en ciertos casos, y puede depender mucho de las preferencias de quién esté programando, el usarlos o no.</p>
-<h2>Primer ejemplo</h2>
+<h2 id="primer-ejemplo"><a class="ancla" href="#primer-ejemplo" aria-label="Enlace a esta sección"></a>Primer ejemplo</h2>
 <p>Para comenzar veamos el código anterior traducido a async...await:</p>
 <pre><code class="language-javascript">async function requestCompleteUserInformation(userId) {
   const userInformation = {
@@ -138,13 +138,13 @@
 }
 </code></pre>
 <p>Vale, &quot;nos has puesto dos ejemplos de código, y el segundo parece que queda más bonito, pero ¿qué hace?&quot;. Tranquilos y tranquilas que ya voy a la explicación &#x1f600;.</p>
-<h2>¿Qué hacen async y await?</h2>
+<h2 id="que-hacen-async-y-await"><a class="ancla" href="#que-hacen-async-y-await" aria-label="Enlace a esta sección"></a>¿Qué hacen async y await?</h2>
 <p>Cuando tenemos una promesa, en lugar de que tener que usar callbacks como hasta ahora, podemos utilizar la palabra clave <code>await</code> delante de la promesa. Esto hará que el código quede esperando a que termine la promesa, siempre se suele decir que permite tener código asíncrono, definido como código síncrono.</p>
 <p>Si la promesa se resuelve y además, lo hace con un valor, podremos asignarlo (como en las líneas 7, 8 y 9 del código anterior).</p>
 <p>Si la promesa es rechazada, se lanzará como excepción. De forma que tendremos que envolver la o las sentencias que usen <code>await</code>, con un bloque <code>try...catch</code> si queremos controlar las excepciones rechazadas. Puede que nos interese que estas excepciones se controlen en un bloque superior, por lo que no es obligatorio poner el <code>try...catch</code> junto al <code>await</code>. Pero eso sí, recuerda que si la promesa puede ser rechazada, en alguna parte del código deberías capturarla.</p>
 <p>Recapitulando, tenemos <code>await</code> que se espera a que termine una promesa, y los bloques <code>try...catch</code> para capturar las promesas rechazadas. Entonces, ¿para que sirve <code>async</code>? Pues bien, <code>await</code> sólo se puede utilizar en funciones que haya declarado como asíncronas (obsérverse la primera línea del código anterior). Es decir, no se puede utilizar <code>await</code> fuera de una función que no sea asíncrona.</p>
 <p>Con todo lo anterior, ahora puedes volver a subir al código que usa <code>async...await</code> y revisarlo. Si me he explicado bien en los párrafos anteriores, ahora entenderás un poquito más el funcionamiento de éstas palabras.</p>
-<h2>Detalle extra sobre las funciones asíncronas</h2>
+<h2 id="detalle-extra-sobre-las-funciones-asincronas"><a class="ancla" href="#detalle-extra-sobre-las-funciones-asincronas" aria-label="Enlace a esta sección"></a>Detalle extra sobre las funciones asíncronas</h2>
 <p>Así que prácticamente, eso sería todo, o al menos, eso es lo que suelen explicarse casi siempre. Pero aparte las funciones asíncronas tienen una peculiaridad más que mucha gente omite, y es que devuelven automáticamente una promesa.</p>
 <pre><code class="language-javascript">async function voidPromise() {
   await anotherAsyncFunction();
@@ -188,7 +188,7 @@ async function getUserAndConfig(userId) {
 <li><a href="https://amzn.to/34NFOg0">JavaScript with Promises: Managing Asynchronous Code – Daniel Parker</a></li>
 <li><a href="https://amzn.to/3HHnAuW">Mastering JavaScript Promises – Muzzamil Hussain</a></li>
 </ul>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

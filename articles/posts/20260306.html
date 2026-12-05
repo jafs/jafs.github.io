@@ -115,13 +115,13 @@
   </section>
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>DDD en un apocalipsis zombi. Parte 3</h1><p class="fecha-articulo">06-03-2026 · 13 min de lectura · <a href="/articles/en/posts/20260306.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">[ read in English ]</a></p><p>En la <a href="/articles/posts/20260221.html">primera parte</a> establecimos los cimientos: el <strong>lenguaje ubicuo</strong> que hace que la líder del grupo y el desarrollador hablen el mismo idioma, los <strong>Bounded Contexts</strong> para que Sanidad, Logística y Comando no se pisen entre sí, y los <strong>Agregados</strong> que actúan como guardián en la puerta del refugio. En la <a href="/articles/posts/20260228.html">segunda parte</a> conectamos ese núcleo con el exterior: <strong>Servicios de Dominio</strong> para lógica que involucra a varios actores, <strong>Repositorios</strong> que mantienen el dominio ajeno a la base de datos, la <strong>capa de Aplicación</strong> como directora de orquesta y los <strong>Eventos de Dominio</strong> que permiten que todo el sistema reaccione sin dependencias directas.</p>
+      <h1>DDD en un apocalipsis zombi. Parte 3</h1><p class="fecha-articulo">06-03-2026 · 13 min de lectura · <a href="/articles/en/posts/20260306.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">[ read in English ]</a></p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#1-consistencia-transacciones-y-sagas">1. Consistencia, transacciones y Sagas</a></li><li class="h3"><a href="#la-regla-de-oro-un-agregado-una-transaccion">La regla de oro: un agregado = una transacción</a></li><li class="h3"><a href="#solucion-1-transacciones-locales-simples">Solución 1: Transacciones locales simples</a></li><li class="h3"><a href="#solucion-2-sagas-process-managers">Solución 2: Sagas / Process Managers</a></li><li class="h3"><a href="#cuando-usar-cada-opcion">¿Cuándo usar cada opción?</a></li><li class="h2"><a href="#2-antipatrones-y-errores-comunes">2. Antipatrones y errores comunes</a></li><li class="h3"><a href="#a-modelo-anemico-el-zombi-del-codigo">A. Modelo anémico: el zombi del código</a></li><li class="h3"><a href="#b-agregados-gigantes-el-refugio-que-contiene-el-mundo-entero">B. Agregados gigantes: el refugio que contiene el mundo entero</a></li><li class="h3"><a href="#c-bounded-contexts-como-estructura-de-carpetas">C. Bounded Contexts como estructura de carpetas</a></li><li class="h3"><a href="#d-persistir-el-agregado-tal-cual">D. Persistir el agregado tal cual</a></li><li class="h3"><a href="#e-ddd-en-aplicaciones-crud-simples">E. DDD en aplicaciones CRUD simples</a></li><li class="h2"><a href="#3-pruebas-testear-comportamiento-no-implementacion">3. Pruebas: testear comportamiento, no implementación</a></li><li class="h3"><a href="#testea-invariantes-no-detalles-de-persistencia">Testea invariantes, no detalles de persistencia</a></li><li class="h3"><a href="#ventajas-de-testear-el-dominio-puro">Ventajas de testear el dominio puro</a></li><li class="h3"><a href="#tests-de-repositorios-integracion">Tests de repositorios (integración)</a></li><li class="h3"><a href="#que-mas-tiene-sentido-testear">Qué más tiene sentido testear</a></li><li class="h2"><a href="#continuara">Continuará</a></li></ol></details></nav><div class="cuerpo"><p>En la <a href="/articles/posts/20260221.html">primera parte</a> establecimos los cimientos: el <strong>lenguaje ubicuo</strong> que hace que la líder del grupo y el desarrollador hablen el mismo idioma, los <strong>Bounded Contexts</strong> para que Sanidad, Logística y Comando no se pisen entre sí, y los <strong>Agregados</strong> que actúan como guardián en la puerta del refugio. En la <a href="/articles/posts/20260228.html">segunda parte</a> conectamos ese núcleo con el exterior: <strong>Servicios de Dominio</strong> para lógica que involucra a varios actores, <strong>Repositorios</strong> que mantienen el dominio ajeno a la base de datos, la <strong>capa de Aplicación</strong> como directora de orquesta y los <strong>Eventos de Dominio</strong> que permiten que todo el sistema reaccione sin dependencias directas.</p>
 <p>Pero hay tres preguntas que todavía están en el aire: ¿qué pasa cuando una sola transacción no basta para coordinar una evacuación completa? ¿Cuáles son los errores más graves que puedes cometer implementando DDD, y cómo los evitas? ¿Y cómo pruebas que todas esas piezas funcionan de verdad antes de que llegue la horda?</p>
 <p>En esta tercera entrega veremos: <strong>consistencia y Sagas</strong>, los <strong>antipatrones</strong> que más daño hacen en producción, y <strong>testing</strong> del dominio.</p>
 <p><img src="/images/20260306/ddd-parte3-portada.webp" alt="Centro de mando coordinando la evacuación"></p>
-<h2>1. Consistencia, transacciones y Sagas</h2>
+<h2 id="1-consistencia-transacciones-y-sagas"><a class="ancla" href="#1-consistencia-transacciones-y-sagas" aria-label="Enlace a esta sección"></a>1. Consistencia, transacciones y Sagas</h2>
 <p>Hasta ahora hemos conocido operaciones que afectan a un solo agregado: <em>admitir un superviviente</em>, <em>añadir suministros</em>, <em>calcular riesgos de contagio</em>. Operaciones limpias y acotadas. Pero en medio del apocalipsis zombi rara vez tenemos el lujo de mantener las cosas simples. ¿Qué pasa cuando una horda rodea el Refugio A y hay que mover a todos sus supervivientes al Refugio B mientras los suministros se redistribuyen entre varios puntos? ¿Qué pasa cuando una sola transacción no basta para coordinar todo eso?</p>
-<h3>La regla de oro: un agregado = una transacción</h3>
+<h3 id="la-regla-de-oro-un-agregado-una-transaccion"><a class="ancla" href="#la-regla-de-oro-un-agregado-una-transaccion" aria-label="Enlace a esta sección"></a>La regla de oro: un agregado = una transacción</h3>
 <p>Los agregados definen <strong>límites transaccionales</strong>. Cuando modificas un agregado, todos los cambios dentro de él se hacen de forma atómica (todo o nada). Pero esta garantía <strong>solo aplica dentro de un agregado</strong>.</p>
 <p>Pensemos en el caso más sencillo: mover un superviviente del Refugio A al Refugio B. La operación involucra dos agregados:</p>
 <ol>
@@ -130,7 +130,7 @@
 </ol>
 <p>Aunque técnicamente podrías envolver ambos en una misma transacción de base de datos si comparten infraestructura (y de hecho veremos cuándo puede tener sentido hacerlo), llevarlo a cabo introduce un acoplamiento entre agregados que DDD recomienda evitar. Y si los refugios están en servicios distribuidos distintos, directamente no hay transacción que los cubra a los dos. De todas formas, recordad que hay veces que nos podemos saltar las normas siempre con cuidado, si no, provocaremos una serie de catastróficas desdichas que nos llevarán a ser rodeados por una horda.</p>
 <p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTA EN LA CABAÑA</strong><p><a href="/articles/posts/20260221.html">Recordemos</a> que cada agregado es dueño de su propio estado y no debería necesitar al otro para confirmar sus cambios. Si los metes en la misma transacción, los estás atando: si uno falla, arrastra al otro. Y eso es exactamente lo que queríamos evitar cuando les pusimos una frontera.</p></div></p>
-<h3>Solución 1: Transacciones locales simples</h3>
+<h3 id="solucion-1-transacciones-locales-simples"><a class="ancla" href="#solucion-1-transacciones-locales-simples" aria-label="Enlace a esta sección"></a>Solución 1: Transacciones locales simples</h3>
 <p>Cuando la operación es simple y los agregados comparten base de datos, puedes usar una transacción local con cuidado:</p>
 <pre><code class="language-typescript">async transferSurvivor(
   fromShelterId: string,
@@ -153,7 +153,7 @@
 }
 </code></pre>
 <p>Esto introduce un acoplamiento que quizás no deseamos. Pero, funciona bien cuando la operación es rápida y los dos refugios están en la misma base de datos. Si no, necesitas algo más robusto.</p>
-<h3>Solución 2: Sagas / Process Managers</h3>
+<h3 id="solucion-2-sagas-process-managers"><a class="ancla" href="#solucion-2-sagas-process-managers" aria-label="Enlace a esta sección"></a>Solución 2: Sagas / Process Managers</h3>
 <p>Las <strong>Sagas</strong> son el mecanismo para operaciones largas o distribuidas. La idea es sencilla: en lugar de una gran transacción que lo envuelva todo, usamos una <strong>secuencia de transacciones pequeñas coordinadas mediante eventos</strong>. Y si algo falla en el camino, las compensaciones intentan corregir el estado para que el sistema siga siendo coherente.</p>
 <p>En cuanto a dónde vive en el código: la Saga es una clase de la <strong>capa de aplicación</strong>, igual que los handlers de comandos que vimos en la <a href="/articles/posts/20260228.html">segunda parte</a>. La diferencia es que un handler gestiona una operación puntual, mientras que la Saga orquesta un proceso que puede durar minutos u horas y atravesar varios agregados. No contiene reglas de negocio —eso sigue siendo responsabilidad del dominio— sino que decide qué comando enviar a continuación en función de los eventos que recibe.</p>
 <p>Imagina la evacuación del Refugio A: los zombis han superado el perímetro exterior y hay que mover a todo el mundo al Refugio B antes de que sea demasiado tarde. El proceso tiene varios pasos:</p>
@@ -202,17 +202,17 @@ sequenceDiagram
 </pre>
 <p>Cada paso es una transacción local en un único agregado. La Saga suele mantener su propio estado —qué supervivientes se han transferido, en qué fase está la evacuación— para poder decidir el siguiente paso del proceso. Escucha los eventos y reacciona con el comando correspondiente. Cuando el Refugio B no puede reservar más plaza, la evacuación se cancela: los supervivientes ya transferidos se quedan en B y el resto permanece en A. No hay vuelta atrás para los que ya cruzaron el páramo, pero el sistema queda en un estado coherente y conocido.</p>
 <p><img src="/images/20260306/ddd-parte3-saga.webp" alt="Mapa táctico mostrando dos refugios conectados por una ruta de evacuación"></p>
-<h3>¿Cuándo usar cada opción?</h3>
+<h3 id="cuando-usar-cada-opcion"><a class="ancla" href="#cuando-usar-cada-opcion" aria-label="Enlace a esta sección"></a>¿Cuándo usar cada opción?</h3>
 <ul>
 <li><strong>Transacción local simple</strong>: dos agregados en la misma base de datos, operación rápida.</li>
 <li><strong>Sagas</strong>: operación larga, múltiples agregados, sistemas distribuidos o necesidad de compensaciones ante fallos parciales.</li>
 </ul>
 <p>Y una cosa importante: DDD no siempre garantiza consistencia inmediata global. A veces el sistema tarda un momento en llegar a un estado consistente, y eso está bien. Se llama <strong>consistencia eventual</strong>. Imagina que el sistema esperase confirmación de todos los refugios antes de iniciar la evacuación. Mientras tanto, los zombis están cruzando el perímetro. En sistemas reales —y en apocalipsis reales— la consistencia eventual es un precio razonable por mantener el sistema operativo.</p>
-<h2>2. Antipatrones y errores comunes</h2>
+<h2 id="2-antipatrones-y-errores-comunes"><a class="ancla" href="#2-antipatrones-y-errores-comunes" aria-label="Enlace a esta sección"></a>2. Antipatrones y errores comunes</h2>
 <p>Como todo en ingeniería de software, DDD se puede hacer mal. Muy mal. Y lo peor es que estos errores no explotan de forma inmediata: se van acumulando hasta que el sistema es tan difícil de cambiar que cualquier pequeña modificación provoca efectos inesperados en cadena. Exactamente lo que menos quieres cuando tienes una horda a las puertas.</p>
 <p><img src="/images/20260306/ddd-parte3-antipatterns.webp" alt="Refugio caótico"></p>
 <p><em>Los antipatrones serían el símil a que haya supervivientes accediendo directamente al almacén sin pasar por el guardia, con la puerta de acceso completamente ignorada y suministros esparcidos por el suelo.</em></p>
-<h3>A. Modelo anémico: el zombi del código</h3>
+<h3 id="a-modelo-anemico-el-zombi-del-codigo"><a class="ancla" href="#a-modelo-anemico-el-zombi-del-codigo" aria-label="Enlace a esta sección"></a>A. Modelo anémico: el zombi del código</h3>
 <p>El nombre lo dice todo. Un modelo anémico tiene aspecto de clase con lógica de negocio, pero por dentro está vacío: solo getters, setters y ninguna regla que proteger.</p>
 <pre><code class="language-typescript">// ❌ MAL: Modelo anémico
 class Shelter {
@@ -285,7 +285,7 @@ class SupplyTransferService {
 }
 </code></pre>
 <p>El test rápido para saber si tienes dominio anémico: ¿podrías reemplazar <code>receiveSupplies()</code> por <code>setSupplies(newList)</code> sin perder ninguna regla de negocio? Si la respuesta es sí, el agregado está vacío por dentro.</p>
-<h3>B. Agregados gigantes: el refugio que contiene el mundo entero</h3>
+<h3 id="b-agregados-gigantes-el-refugio-que-contiene-el-mundo-entero"><a class="ancla" href="#b-agregados-gigantes-el-refugio-que-contiene-el-mundo-entero" aria-label="Enlace a esta sección"></a>B. Agregados gigantes: el refugio que contiene el mundo entero</h3>
 <p>El exceso contrario: un único agregado que acumula todo el dominio. Cuanto más crece, más lento se vuelve cargarlo y más probable es que un cambio en un área rompa algo en otra completamente distinta.</p>
 <pre><code class="language-typescript">// ❌ MAL: Un solo agregado para gobernarlos a todos
 class Shelter {
@@ -302,7 +302,7 @@ class Shelter {
 </code></pre>
 <p>Cada vez que alguien modifica el <code>Shelter</code>, carga toda esa información de base de datos, aunque solo necesite cambiar el nivel de suministros. Los conflictos de concurrencia se multiplican porque cada operación bloquea más datos de los necesarios. Y cuando el médico quiere añadir un campo al historial médico, rompe los tests del módulo de logística porque comparten la misma clase.</p>
 <p><strong>Solución</strong>: divide en agregados con responsabilidades claras: <code>Refugio</code> (capacidad, ocupación), <code>HistorialMedico</code> (pacientes, tratamientos), <code>SistemaSeguridad</code> (alertas, logs). Cada uno con sus propias invariantes.</p>
-<h3>C. Bounded Contexts como estructura de carpetas</h3>
+<h3 id="c-bounded-contexts-como-estructura-de-carpetas"><a class="ancla" href="#c-bounded-contexts-como-estructura-de-carpetas" aria-label="Enlace a esta sección"></a>C. Bounded Contexts como estructura de carpetas</h3>
 <p>Un error sutil y muy común: crear carpetas con nombres de contexto pero compartir el mismo modelo de datos entre todas ellas.</p>
 <pre><code class="language-text">/contexts
   /logistics
@@ -314,7 +314,7 @@ class Shelter {
 </code></pre>
 <p>Si Logística, Sanidad y Comando comparten la clase <code>Survivor</code> con 50 propiedades, cualquier cambio que necesite uno afecta a los otros dos. No hay aislamiento real: es acoplamiento disfrazado de organización.</p>
 <p><strong>Solución</strong>: cada contexto tiene su propio modelo de <code>Survivor</code> con solo las propiedades que le interesan, y se comunican mediante contratos bien definidos (eventos, DTOs, APIs).</p>
-<h3>D. Persistir el agregado tal cual</h3>
+<h3 id="d-persistir-el-agregado-tal-cual"><a class="ancla" href="#d-persistir-el-agregado-tal-cual" aria-label="Enlace a esta sección"></a>D. Persistir el agregado tal cual</h3>
 <p>Mezclar decoradores de ORM directamente en las clases de dominio es la forma más rápida de que el dominio acabe dependiendo de la infraestructura, justo lo contrario de lo que queremos.</p>
 <pre><code class="language-typescript">// ❌ MAL: El dominio huele a base de datos
 class Shelter {
@@ -327,14 +327,14 @@ class Shelter {
 </code></pre>
 <p>Si mañana cambias de ORM, o decides guardar los supervivientes en una colección de MongoDB en lugar de una tabla SQL, tienes que tocar el dominio. Y testear el dominio requiere levantar la base de datos.</p>
 <p><strong>Solución</strong>: el agregado es puro. El repositorio (en infraestructura) sabe cómo mapear entre el estado del agregado y lo que necesita la base de datos. En la siguiente entrega veremos exactamente cómo hacer ese mapeo sin comprometer esa pureza, con el patrón Snapshot.</p>
-<h3>E. DDD en aplicaciones CRUD simples</h3>
+<h3 id="e-ddd-en-aplicaciones-crud-simples"><a class="ancla" href="#e-ddd-en-aplicaciones-crud-simples" aria-label="Enlace a esta sección"></a>E. DDD en aplicaciones CRUD simples</h3>
 <p>Aplicar todo el arsenal (agregados, bounded contexts, eventos, sagas) a una aplicación que básicamente crea, lee, actualiza y borra registros es un error que tiene consecuencias inmediatas y duraderas: el equipo tarda el doble en entregar cualquier cosa, el código es diez veces más complejo de lo necesario y la gente aprende a odiar DDD para siempre.</p>
 <p>Si tu sistema es un formulario conectado a una base de datos sin reglas de negocio complejas, un CRUD bien hecho es la solución correcta. DDD brilla cuando hay <strong>complejidad de dominio</strong>, no complejidad técnica.</p>
-<h2>3. Pruebas: testear comportamiento, no implementación</h2>
+<h2 id="3-pruebas-testear-comportamiento-no-implementacion"><a class="ancla" href="#3-pruebas-testear-comportamiento-no-implementacion" aria-label="Enlace a esta sección"></a>3. Pruebas: testear comportamiento, no implementación</h2>
 <p>Aquí está una de las recompensas silenciosas de haber hecho bien todo lo anterior: el dominio puro es <strong>extraordinariamente fácil de testear</strong>.</p>
 <p>Piénsalo como el ejercicio de revisión que hace el médico del refugio antes de que llegue la siguiente horda. No espera a que los zombis entren para comprobar si el sistema de cuarentena funciona. Lo prueba en condiciones controladas, sin presión, y si algo falla lo arregla antes de que sea demasiado tarde. Eso son los tests unitarios del dominio: condiciones controladas, sin base de datos, sin servicios externos, sin excusas.</p>
 <p><img src="/images/20260306/ddd-parte3-tests.webp" alt="Superviviente verificando metódicamente las cerraduras, alarmas y capacidad del refugio"></p>
-<h3>Testea invariantes, no detalles de persistencia</h3>
+<h3 id="testea-invariantes-no-detalles-de-persistencia"><a class="ancla" href="#testea-invariantes-no-detalles-de-persistencia" aria-label="Enlace a esta sección"></a>Testea invariantes, no detalles de persistencia</h3>
 <p>Las <strong>invariantes</strong> (las reglas que nunca pueden romperse) son el corazón de tus tests. No importa si usas SQL o un cuaderno lleno de barro, eso es responsabilidad de los tests de integración. En el dominio, testea que las reglas de negocio se cumplan.</p>
 <pre><code class="language-typescript">import { describe, test, expect } from &quot;vitest&quot;; // o jest, o lo que uses
 
@@ -395,14 +395,14 @@ describe(&quot;InfectionSpreadService - Cálculo de riesgo&quot;, () =&gt; {
   });
 });
 </code></pre>
-<h3>Ventajas de testear el dominio puro</h3>
+<h3 id="ventajas-de-testear-el-dominio-puro"><a class="ancla" href="#ventajas-de-testear-el-dominio-puro" aria-label="Enlace a esta sección"></a>Ventajas de testear el dominio puro</h3>
 <ol>
 <li><strong>Tests rápidos</strong>: sin base de datos, sin APIs externas. Tests unitarios puros que corren en milisegundos.</li>
 <li><strong>Tests claros</strong>: cada test verifica una regla de negocio concreta. Si falla, sabes exactamente qué invariante se rompió.</li>
 <li><strong>Refactoring seguro</strong>: puedes cambiar la implementación interna del agregado sin tocar los tests, mientras las invariantes se mantengan.</li>
 <li><strong>Documentación viva</strong>: leyendo los tests, cualquiera entiende qué se puede y qué no se puede hacer en el dominio.</li>
 </ol>
-<h3>Tests de repositorios (integración)</h3>
+<h3 id="tests-de-repositorios-integracion"><a class="ancla" href="#tests-de-repositorios-integracion" aria-label="Enlace a esta sección"></a>Tests de repositorios (integración)</h3>
 <p>Para los repositorios sí necesitas tests de integración, porque interactúan con infraestructura real:</p>
 <pre><code class="language-typescript">describe(&quot;PostgreSQLShelterRepository - Integración&quot;, () =&gt; {
   test(&quot;debería persistir y recuperar un refugio con sus supervivientes&quot;, async () =&gt; {
@@ -420,14 +420,14 @@ describe(&quot;InfectionSpreadService - Cálculo de riesgo&quot;, () =&gt; {
 </code></pre>
 <p>Estos tests son más lentos y requieren setup/teardown de base de datos, así que son menos frecuentes. La estrategia habitual es muchos tests de dominio puro (rápidos, sin dependencias) y pocos tests de integración (lentos, con infraestructura real).</p>
 <p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTA EN LA CABAÑA</strong><p>No siempre hace falta levantar la base de datos de producción para estos tests. Puedes usar una versión en memoria (SQLite in-memory, bases de datos embebidas como H2 en Java) o un repositorio stub que guarde los agregados en un simple <code>Map</code>. Sería como repasar el protocolo de evacuación en una maqueta del refugio, en lugar de hacerlo en el refugio real: más rápido, más seguro, y si hay errores no pierdes a nadie.</p></div></p>
-<h3>Qué más tiene sentido testear</h3>
+<h3 id="que-mas-tiene-sentido-testear"><a class="ancla" href="#que-mas-tiene-sentido-testear" aria-label="Enlace a esta sección"></a>Qué más tiene sentido testear</h3>
 <p>El dominio puro y los repositorios no son lo único que merece atención:</p>
 <p><strong>Handlers de la capa de aplicación</strong>: no verifican reglas de negocio (eso ya lo hacen los tests del dominio), sino que la orquestación es correcta: que el handler carga el agregado, llama al método adecuado y persiste el resultado. El repositorio se sustituye por un mock.</p>
 <p><strong>Servicios de Dominio</strong>: se testean igual que los agregados, sin dependencias externas. El <code>InfectionSpreadService</code> del ejemplo anterior es un caso típico: entradas conocidas, salida esperada, sin base de datos ni red de por medio.</p>
 <p><strong>Sagas</strong>: son las más difíciles de testear porque implican secuencias de eventos y compensaciones. Lo que interesa verificar es que ante cada evento la Saga reacciona con el comando correcto, y que ante un fallo emite la compensación adecuada. Se prueban enviando eventos directamente a la Saga y comprobando qué comandos produce.</p>
 <p><strong>Tests end-to-end</strong>: el flujo completo, por ejemplo en aplicaciones web, esto nos llevaría desde la petición HTTP hasta la base de datos. Son los más lentos y los menos numerosos, pero dan la confianza final de que todo el sistema encaja. El equivalente a un simulacro general con todos los refugios y todas las rutas activas.</p>
 <p>Podríamos poner ejemplos y extendernos en esta parte, pero daría prácticamente para otro artículo completo. Aún así, si os interesa comentad en LinkedIn y lo vemos.</p>
-<h2>Continuará</h2>
+<h2 id="continuara"><a class="ancla" href="#continuara" aria-label="Enlace a esta sección"></a>Continuará</h2>
 <p>En esta tercera parte hemos visto cómo mantener la coherencia cuando una sola transacción no basta, con las <strong>Sagas</strong> coordinando operaciones distribuidas mediante eventos y compensaciones. Hemos repasado los <strong>antipatrones</strong> más peligrosos: el modelo anémico que vacía el dominio de lógica, los agregados gigantes que lo concentran todo, los bounded contexts que son solo carpetas con nombre bonito. Y vimos cómo <strong>testear el dominio puro</strong> sin levantar ninguna base de datos.</p>
 <p>En la <a href="/articles/posts/20260322.html">siguiente entrega</a> aterrizaremos los tres problemas que aparecen cuando intentas llevar este diseño a producción: cómo garantizar que los eventos de dominio llegan aunque el sistema falle a mitad de camino, por qué modificar dos agregados en la misma transacción te va a dar problemas a escala y qué pasa cuando los datos del dominio son privados de verdad y el repositorio necesita guardarlos sin saltarse esa privacidad. Y después de eso, veremos todo el sistema funcionando de principio a fin con un checklist para saber si realmente estás haciendo DDD o solo organizando carpetas.</p>
 <p><strong>Otros artículos de la serie</strong></p>
@@ -437,7 +437,7 @@ describe(&quot;InfectionSpreadService - Cálculo de riesgo&quot;, () =&gt; {
 <li><a href="/articles/posts/20260322.html">Parte 4</a>: Patrón Outbox, consistencia eventual entre agregados, el patrón Snapshot.</li>
 <li><a href="/articles/posts/20260402.html">F.A.Q.</a>: Preguntas frecuentes.</li>
 </ul>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si te has quedado con ganas de más arquitectura, en <a href="/books/ddd-zombi.html" data-umami-event="book-callout" data-umami-event-book="ddd"><strong>Domain-Driven Design en un Apocalipsis Zombi</strong></a> lo cuento entero: entidades, agregados, contextos delimitados y un refugio que aguanta cuando el proyecto crece. En tapa blanda y Kindle, y gratis si tienes Kindle Unlimited.</p><p>Si quieres seguir por donde lo deja este artículo, en el libro tienes:</p><ul><li>Capítulo 11, «Sagas»: la Saga que sobrevive a los reinicios, las Sagas atascadas y la coreografía.</li><li>Capítulo 12, «Antipatrones y errores comunes»: entre ellos, aplicar DDD de golpe: el error del día cero.</li><li>Capítulo 13, «Pruebas»: ejemplos de código para cada tipo de test, incluidos los de contrato entre contextos.</li></ul></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si te has quedado con ganas de más arquitectura, en <a href="/books/ddd-zombi.html" data-umami-event="book-callout" data-umami-event-book="ddd"><strong>Domain-Driven Design en un Apocalipsis Zombi</strong></a> lo cuento entero: entidades, agregados, contextos delimitados y un refugio que aguanta cuando el proyecto crece. En tapa blanda y Kindle, y gratis si tienes Kindle Unlimited.</p><p>Si quieres seguir por donde lo deja este artículo, en el libro tienes:</p><ul><li>Capítulo 11, «Sagas»: la Saga que sobrevive a los reinicios, las Sagas atascadas y la coreografía.</li><li>Capítulo 12, «Antipatrones y errores comunes»: entre ellos, aplicar DDD de golpe: el error del día cero.</li><li>Capítulo 13, «Pruebas»: ejemplos de código para cada tipo de test, incluidos los de contrato entre contextos.</li></ul></div></div></div>
     </article>
   </main>
   <footer class="pie">

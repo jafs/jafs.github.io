@@ -92,7 +92,7 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Testing y TDD. Algunos consejos</h1><p class="fecha-articulo">25-02-2023 · 4 min de lectura</p><p>Tras la introducción a <a href="/articles/posts/20221211.html">TDD</a> que tuvimos hace un tiempo, he creído conveniente ampliar un poco la información del anterior artículo, para exponer algunas anotaciones sobre esta técnica.</p>
+      <h1>Testing y TDD. Algunos consejos</h1><p class="fecha-articulo">25-02-2023 · 4 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#anotacion-1-conjunto-de-datos-de-testing-incompleto">Anotación 1. Conjunto de datos de testing incompleto</a></li><li class="h2"><a href="#anotacion-2-refactorizar-dividiendo-el-codigo">Anotación 2. Refactorizar dividiendo el código</a></li><li class="h2"><a href="#anotacion-3-actuacion-ante-errores">Anotación 3. Actuación ante errores</a></li><li class="h2"><a href="#anotacion-4-tests-de-codigo-externo-previo-a-una-actualizacion">Anotación 4. Tests de código externo previo a una actualización</a></li><li class="h2"><a href="#conclusiones">Conclusiones</a></li></ol></details></nav><div class="cuerpo"><p>Tras la introducción a <a href="/articles/posts/20221211.html">TDD</a> que tuvimos hace un tiempo, he creído conveniente ampliar un poco la información del anterior artículo, para exponer algunas anotaciones sobre esta técnica.</p>
 <p>Si hacemos un repaso rápido, podemos recordar que con TDD tendremos los pasos siguientes (de forma resumida):</p>
 <ul>
 <li><strong>Análiza</strong>: antes de escribir el primer test, nos conviene estudiar que comportamiento deseamos probar, sus posibles entradas y salidas, restricciones, etc.</li>
@@ -102,7 +102,7 @@
 <li><strong>Escribir el siguiente test que falle</strong>.</li>
 </ul>
 <p>Una vez visto este mini-repaso, pasemos a realizar algunas anotaciones sobre TDD.</p>
-<h2>Anotación 1. Conjunto de datos de testing incompleto</h2>
+<h2 id="anotacion-1-conjunto-de-datos-de-testing-incompleto"><a class="ancla" href="#anotacion-1-conjunto-de-datos-de-testing-incompleto" aria-label="Enlace a esta sección"></a>Anotación 1. Conjunto de datos de testing incompleto</h2>
 <p>Uno de los puntos más importantes a tener en cuenta a la hora de trabajar con TDD, es tener un conjunto de datos de entrada y salida que nos dé la seguridad de tener todas las posibilidades probadas (al menos dentro de lo razonablemente posible). Y es que tener pocos datos, puede provocar que haya casos específicos que no sean correctos.</p>
 <p>Como norma general deberíamos tener casos de prueba para lo siguientes tipos de datos:</p>
 <ul>
@@ -111,22 +111,22 @@
 <li><strong>Datos que difieran para cubrir lo máximo posible</strong>: por ejemplo, en el caso de que la entrada sea un usuario, podrían ser combinaciones dejando campos vacíos.</li>
 <li><strong>Datos que provoquen distintas lógicas</strong>: en el caso de una cesta de la compra, deberíamos tener pruebas con los distintos métodos de pago.</li>
 </ul>
-<h2>Anotación 2. Refactorizar dividiendo el código</h2>
+<h2 id="anotacion-2-refactorizar-dividiendo-el-codigo"><a class="ancla" href="#anotacion-2-refactorizar-dividiendo-el-codigo" aria-label="Enlace a esta sección"></a>Anotación 2. Refactorizar dividiendo el código</h2>
 <p>Puede que durante un refáctor de una clase o función con TDD, veas necesario separar la lógica, ya que el código ha crecido mucho y puede que esté comenzando a incumplir alguno de los principios <a href="/articles/posts/20220107.html">SOLID</a>.</p>
 <p>Aquí tenemos dos posibilidades la lógica y un poco más costosa y la ilógica pero más rápida:</p>
 <ul>
 <li><strong>La opción lógica</strong>, sería comenzar a hacer TDD con esa nueva clase o función. Lo bueno es que puedes aprovechar seguramente parte de los casos que tienes y que afectaban al código que ibas a extraer. Así se mantiene todo el flujo de TDD, teniendo tests independientes para esta nueva parte.</li>
 <li><strong>La opción ilógica</strong>, implica seguir manteniendo los tests en el componente inicial para que prueben la otra parte. Es más rápido porque no requiere cambiar los tests, pero a cambio, tienes tests de una parte de tu código en otro elemento. Si este nuevo componente comienza a crecer, el mantenimiento comenzará a flaquear por todos lados, además de que no estarán bien organizados. Y recordemos que el código de tests, debe ser tan &quot;limpio&quot; como el código del proyecto.</li>
 </ul>
-<h2>Anotación 3. Actuación ante errores</h2>
+<h2 id="anotacion-3-actuacion-ante-errores"><a class="ancla" href="#anotacion-3-actuacion-ante-errores" aria-label="Enlace a esta sección"></a>Anotación 3. Actuación ante errores</h2>
 <p>Pese a seguir la técnica de TDD, pueden surgir bugs, por ejemplo por casuísticas que no se habían tenido en cuenta. En este caso, no resuelvas el problema directamente. Añade un test con la lógica para provocar el fallo. Una vez hecho esto, comienza a corregir el código.</p>
-<h2>Anotación 4. Tests de código externo previo a una actualización</h2>
+<h2 id="anotacion-4-tests-de-codigo-externo-previo-a-una-actualizacion"><a class="ancla" href="#anotacion-4-tests-de-codigo-externo-previo-a-una-actualizacion" aria-label="Enlace a esta sección"></a>Anotación 4. Tests de código externo previo a una actualización</h2>
 <p>En este caso, la técnica es parecida a la de la anotación anterior. Si vamos a actualizar un código externo (por ejemplo, una librería) y queremos usar una funcionalidad nueva. Nos podemos asegurar de que sabemos llamar a esa funcionalidad y que devuelve lo que esperamos, escribiendo primero un test que la intente usar. Posteriormente, actualizaremos la librería y probaremos de nuevo para ver si hemos entendido como funciona.</p>
 <p>Crear tests para código externo también nos permite asegurarnos de que al actualizar la versión de éste, no rompe ninguno de los flujos y comportamientos que esperábamos. Como ejemplo: se cambia una entrada de la API pública y ahora pasa a ser obligatorio un parámetro que antes era opcional. Al actualizar la librería y lanzar los tests, todos aquellos que no pasen ese parámetro obligatorio se romperán. Gracias a ello, estaremos en preaviso de que no somos aún compatibles con esa versión.</p>
 <p>En este caso, hablar de código externo daría casi para otro artículo.</p>
-<h2>Conclusiones</h2>
+<h2 id="conclusiones"><a class="ancla" href="#conclusiones" aria-label="Enlace a esta sección"></a>Conclusiones</h2>
 <p>TDD es una herramienta muy potente y permite cierta libertad a la hora de tomar algunas decisiones. Pero ello, no implica que usemos el martillo cogiendo la cabeza en lugar del mango. Es importante tener en cuenta los datos y la utilidad de los tests que estamos creando.</p>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

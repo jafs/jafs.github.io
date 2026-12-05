@@ -106,9 +106,9 @@
   </section>
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>El Listo, El Bueno, El Feo y El Malo: cuando SRP se une a GBU</h1><p class="fecha-articulo">09-08-2026 · 21 min de lectura · <a href="/articles/en/posts/20260809.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">[ read in English ]</a></p><p>En el <a href="/articles/posts/20260802.html">artículo anterior</a> había una pequeña limitación que no aprecié hasta empezar a usar el patrón más a menudo y en proyectos más complejos.</p>
+      <h1>El Listo, El Bueno, El Feo y El Malo: cuando SRP se une a GBU</h1><p class="fecha-articulo">09-08-2026 · 21 min de lectura · <a href="/articles/en/posts/20260809.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">[ read in English ]</a></p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#el-listo-entra-en-escena">El Listo entra en escena</a></li><li class="h3"><a href="#el-listo-el-pensador-y-estratega">🥸 El Listo (El pensador y estratega)</a></li><li class="h3"><a href="#el-bueno-el-desarrollador-optimista">🤠 El Bueno (El desarrollador optimista)</a></li><li class="h2"><a href="#la-ley-del-pueblo-el-patron-limpio">La ley del pueblo: el patrón, limpio</a></li><li class="h2"><a href="#los-papeles-no-piden-actor">Los papeles no piden actor</a></li><li class="h2"><a href="#bienvenidos-a-code-city-como-implementar-el-patron-gbu-en-claude-code">Bienvenidos a Code City: cómo implementar el patrón GBU en Claude Code</a></li><li class="h2"><a href="#el-flujo-fase-a-fase">El flujo, fase a fase</a></li><li class="h2"><a href="#los-flujos-del-dia-a-dia">Los flujos del día a día</a></li><li class="h3"><a href="#ejecuciones-siguientes">Ejecuciones siguientes</a></li><li class="h3"><a href="#variante-prudente-para-tareas-grandes">Variante prudente para tareas grandes</a></li><li class="h3"><a href="#las-piezas-sueltas">Las piezas sueltas</a></li><li class="h2"><a href="#particularidades-de-esta-implementacion">Particularidades de esta implementación</a></li><li class="h2"><a href="#los-atajos-de-el-sheriff">Los atajos de El Sheriff</a></li><li class="h2"><a href="#cuando-las-cosas-se-tuercen">Cuando las cosas se tuercen</a></li><li class="h2"><a href="#en-conclusion">En conclusión</a></li></ol></details></nav><div class="cuerpo"><p>En el <a href="/articles/posts/20260802.html">artículo anterior</a> había una pequeña limitación que no aprecié hasta empezar a usar el patrón más a menudo y en proyectos más complejos.</p>
 <p>En este artículo vamos a resolver ese problema añadiendo un nuevo personaje al principio del patrón y veremos cómo aplicarlo en un caso práctico con Claude Code. Así que aquí comienza una nueva aventura en el Viejo Softweste.</p>
-<h2>El Listo entra en escena</h2>
+<h2 id="el-listo-entra-en-escena"><a class="ancla" href="#el-listo-entra-en-escena" aria-label="Enlace a esta sección"></a>El Listo entra en escena</h2>
 <p><img src="/resources/20260809/gbu-2-full.webp" alt="Explicación gráfica"></p>
 <p>Si tienes cierta edad quizá recuerdes el mítico &quot;¡Ya está el... listo que todo lo sabe!&quot; (No decían listo exactamente, pero ya me entiendes) y si no la tienes pues hablo de <a href="https://www.youtube.com/watch?v=anTf_CCCEDo">esto</a>.</p>
 <p>Precisamente eso era lo que le faltaba al patrón, y no hablo de el g... ( que te veo venir), hablo de El Listo. Varias personas me hicisteis la misma observación tras el primer artículo: ¿por qué El Bueno tenía que hacer dos trabajos distintos, planificar y programar?</p>
@@ -119,7 +119,7 @@
 </ul>
 <p>La ventaja de esta evolución es que ahora cada agente tiene una única responsabilidad: El Listo piensa, El Bueno implementa, El Feo revisa y El Malo intenta romper el resultado.</p>
 <p>Si seguimos la plantilla del artículo anterior tendremos dos cambios:</p>
-<h3>🥸 El Listo (El pensador y estratega)</h3>
+<h3 id="el-listo-el-pensador-y-estratega"><a class="ancla" href="#el-listo-el-pensador-y-estratega" aria-label="Enlace a esta sección"></a>🥸 El Listo (El pensador y estratega)</h3>
 <p>Es ese tipo callado que nunca saca el revólver de primeras. Cuando llega un caso nuevo, se encierra en el despacho del sheriff con todos los informes, estudia la situación y sale con un plan claro para que El Bueno no improvise ni se meta en un callejón sin salida. Nunca escribe una línea de código: su trabajo termina cuando deja el camino perfectamente marcado.</p>
 <ul>
 <li><strong>Entradas</strong>: La especificación funcional, la especificación técnica y el estado actual del proyecto.</li>
@@ -129,7 +129,7 @@
 <blockquote>
 <p>&quot;Eres El Listo. Eres un Arquitecto de Software Senior especializado en transformar una especificación en un plan de implementación incremental. Lee la especificación funcional y técnica, analiza el estado actual del proyecto y genera un plan dividido en pequeños pasos. No escribas código. Tu única salida debe ser el plan.&quot;</p>
 </blockquote>
-<h3>🤠 El Bueno (El desarrollador optimista)</h3>
+<h3 id="el-bueno-el-desarrollador-optimista"><a class="ancla" href="#el-bueno-el-desarrollador-optimista" aria-label="Enlace a esta sección"></a>🤠 El Bueno (El desarrollador optimista)</h3>
 <p>Ya viste que es el agente encargado de la implementación. Así que toma el siguiente paso del plan preparado por El Listo y lo implementa respetando la especificación funcional y técnica del proyecto. Ya no tiene que planificar qué hacer sólo seguir el camino marcado.</p>
 <ul>
 <li><strong>Entradas</strong>: El plan, la especificación funcional y la especificación técnica.</li>
@@ -141,7 +141,7 @@
 </blockquote>
 <hr>
 <p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTA EN LA CABAÑA</strong><p>Estos son prompts breves de ejemplo para que te hagas una idea. En la parte práctica del artículo verás prompts mucho más completos y adaptados a un flujo de trabajo real.</p></div></p>
-<h2>La ley del pueblo: el patrón, limpio</h2>
+<h2 id="la-ley-del-pueblo-el-patron-limpio"><a class="ancla" href="#la-ley-del-pueblo-el-patron-limpio" aria-label="Enlace a esta sección"></a>La ley del pueblo: el patrón, limpio</h2>
 <p>Antes de bajar al barro con ejemplos más complejos conviene revisar el flujo completo:</p>
 <pre><code class="language-text">🥸 El Listo (una sola vez)
    analiza la tarea y el proyecto y escribe el plan:
@@ -168,7 +168,7 @@ Por cada paso pendiente del plan:
 <li><strong>Veredictos con token exacto y bucles con tope.</strong> Los verificadores no narran su proceso ni enumeran lo que está bien: responden con el token exacto de aprobación o con el informe de lo que falla. Nada más. Exigir literalmente <code>SOBREVIVIO_AL_MALO</code> y <code>APROBADO_POR_EL_FEO</code> evita el clásico &quot;apruebo, aunque sugeriría...&quot;, eso provocaría más gasto de inferencia al Sheriff y en muchos casos pararía la ejecución para preguntarte. Es por ello que además, cada verificador tiene un máximo de rondas por paso, puesto que si dejamos una condición de parada un tanto difusa, un LLM puede entrar en bucle (0,0 sin alcohol, perdón por el chiste).</li>
 </ol>
 <p>Como has podido ver, tampoco hay cientos de reglas que aprender, sólo cinco sencillitas. Además, fíjate en que no se habla de con qué herramienta se ejecuta, cómo se lanza, qué modelo usa cada agente, quién hace commit ni cuándo, ni qué pasa exactamente cuando un verificador agota sus rondas. Todo eso dependerá de quién lo implemente y las necesidades que tenga.</p>
-<h2>Los papeles no piden actor</h2>
+<h2 id="los-papeles-no-piden-actor"><a class="ancla" href="#los-papeles-no-piden-actor" aria-label="Enlace a esta sección"></a>Los papeles no piden actor</h2>
 <p>Otro elemento a tener en cuenta, es que en ningún sitio hemos indicado que todos los personajes tenga que interpretarlos la misma herramienta. Ni siquiera que todos sean una IA. Es decir, con el patrón se define la trama que seguirá cada papel en este western, pero será decisión tuya hacer el casting de los actores.</p>
 <ul>
 <li>🥸 <strong>El Listo puede ser un humano.</strong> Un arquitecto o un tech lead que escribe el plan a mano, o que corrige el borrador que le propone la IA. Para tareas muy grandes puede ser un buen punto a tener en cuenta, ya que el plan es el momento más barato de toda la película para meter criterio humano. Y aunque el papel lo mantenga una IA, hay herramientas nacidas para ayudarle: los spec kits que están floreciendo alrededor del SDD existen justo para refinar especificaciones antes de que nadie escriba una línea de código.</li>
@@ -181,7 +181,7 @@ Por cada paso pendiente del plan:
 <p>Una de las ventajas de usar algunas herramientas para los papeles es que esos actores que no usan la IA son <strong>deterministas</strong>. Así que para una misma entrada, siempre darán un mismo veredicto, con lo que nos ahorramos alucinaciones y gasto de tokens. Además, un papel tampoco tiene por qué ser representado por un único actor: nada te impide un reparto donde El Malo esté compuesto por la Banda del Patio: un agente LLM, un fuzzer y una batería property-based todos trabajando en conjunto; o donde El Feo sea Sonar más un agente que interpreta aquello que esté por debajo de un warning. En esos casos, el veredicto del papel es el del conjunto, por lo que la salida seguirá siendo <code>SOBREVIVIO_AL_MALO</code> si nadie consigue romper nada.</p>
 <p>Al final el patrón solo exige tres cosas de cada papel: <strong>que exista</strong>, que <strong>esté aislado de quien implementa</strong> y que <strong>entregue un veredicto claro</strong>.</p>
 <p>Tras toda esta amplicación, pasaremos a ver <strong>mi</strong> reparto personal para trabajar con Claude Code. Todos los papeles son interpretados por agentes LLM, con un Sheriff orquestando. Por ello, es una implementación de referencia, montada para un flujo de trabajo en cuestión. Eres libre de copiarla si te encaja, pero tienes libertad absoluta para ajustar cada paso. Además, dejé los prompts escritos en español, así evito dejar cualquier parte compleja a una posible interpretación por un error a la hora de traducir al inglés. Como todo, escribe los tuyos en el idioma que prefieras.</p>
-<h2>Bienvenidos a Code City: cómo implementar el patrón GBU en Claude Code</h2>
+<h2 id="bienvenidos-a-code-city-como-implementar-el-patron-gbu-en-claude-code"><a class="ancla" href="#bienvenidos-a-code-city-como-implementar-el-patron-gbu-en-claude-code" aria-label="Enlace a esta sección"></a>Bienvenidos a Code City: cómo implementar el patrón GBU en Claude Code</h2>
 <p>Ahora sí, toca bajarse del caballo. El patrón vive en un puñado de ficheros markdown que puedes copiar a cualquier proyecto. Los tienes completos en el <a href="https://github.com/jafs/gbu">repositorio gbu</a>.</p>
 <pre><code class="language-text">tu-proyecto/
 └── .claude/
@@ -232,7 +232,7 @@ Por cada paso pendiente del plan:
 <p>El Listo y El Bueno son roles que el propio Sheriff interpreta con todo el contexto de la sesión: quien implementa necesita saberlo todo. Pero El Malo y El Feo son subagentes que arrancan sin ese contexto: no han visto la implementación ni la conversación que la produjo. Solo tienen el plan y el código en disco.</p>
 <p>El artefacto central es <code>PLAN.md</code>, con cuatro secciones: <strong>Tarea</strong> (el comportamiento esperado), <strong>Contexto</strong> (las convenciones del proyecto que condicionan la implementación), <strong>Modo de ejecución</strong> (ahora vamos con ella) y <strong>Pasos</strong> (checkboxes). Cuando se marca un checkbox se entiende que ese paso ha sido terminado.</p>
 <p>Añadí una sección <strong>Modo de ejecución</strong> que es algo de lo que no se habla en el patrón, porque dependiendo del caso, hay veces que puedo confiar en un commit automático (proyectos de prueba, mini POCs, etc), y otras en las que prefiero echar un vistazo, aunque sea rápido a todo lo generado antes de subirlo. Así que la primera vez que <code>/gbu</code> arranca un plan, el Sheriff te pregunta qué hacer al cerrar cada paso.</p>
-<h2>El flujo, fase a fase</h2>
+<h2 id="el-flujo-fase-a-fase"><a class="ancla" href="#el-flujo-fase-a-fase" aria-label="Enlace a esta sección"></a>El flujo, fase a fase</h2>
 <pre><code class="language-text">FASE 0 (una sola vez)
   🥸 El Listo analiza el proyecto y los acuerdos del equipo
      y escribe PLAN.md: Tarea + Contexto + Pasos con checkboxes
@@ -265,7 +265,7 @@ Por cada paso pendiente del plan:
 Cuando no quedan pasos: COMPLETADO CON ÉXITO
 </code></pre>
 <p>Cada ejecución de <code>/gbu</code> avanza el plan paso a paso, y cada paso solo se cierra cuando El Malo ha dicho exactamente <code>SOBREVIVIO_AL_MALO</code> (o su resistencia ha quedado anotada como deuda, que de eso hablamos luego) y después El Feo ha dicho exactamente <code>APROBADO_POR_EL_FEO</code>. Si El Feo rechaza el trabajo tres veces seguidas, el Sheriff no insiste a ciegas: se detiene y te pide ayuda.</p>
-<h2>Los flujos del día a día</h2>
+<h2 id="los-flujos-del-dia-a-dia"><a class="ancla" href="#los-flujos-del-dia-a-dia" aria-label="Enlace a esta sección"></a>Los flujos del día a día</h2>
 <p>Con las piezas en la mesa, veamos las partidas que se pueden jugar.</p>
 <p><strong>Primera ejecución.</strong> No existe plan, así que le pasas la tarea al comando:</p>
 <pre><code class="language-text">claude
@@ -279,13 +279,13 @@ Cuando no quedan pasos: COMPLETADO CON ÉXITO
 <li><strong>Una issue</strong>: <code>/gbu Comienza con la historia de https://github.com/org/repo/issues/123</code> — El Listo la leerá con las herramientas que tenga disponibles.</li>
 </ul>
 <p>Y cuando el plan ya existe, los argumentos también sirven para dirigir al Sheriff: una ruta a otro fichero de plan, un paso concreto por el que empezar, o «solo un paso» para que ejecute uno y pare. Nada de esto es parte del patrón, básicamente es un ajuste para darle ergonomía al comando.</p>
-<h3>Ejecuciones siguientes</h3>
+<h3 id="ejecuciones-siguientes"><a class="ancla" href="#ejecuciones-siguientes" aria-label="Enlace a esta sección"></a>Ejecuciones siguientes</h3>
 <p>En este caso ya existe plan, así que basta un <code>/gbu</code> a secas: se comprobará el paso en el que se detuvo la ejecución, omitiendo la planificación y se atacará el primer checkbox sin marcar. Puedes parar y relanzar cuando quieras ya que al tener el plan en disco evitamos que el estado sea la propia conversación.</p>
-<h3>Variante prudente para tareas grandes</h3>
+<h3 id="variante-prudente-para-tareas-grandes"><a class="ancla" href="#variante-prudente-para-tareas-grandes" aria-label="Enlace a esta sección"></a>Variante prudente para tareas grandes</h3>
 <p>Te aconsejo ejecutar primero <code>/listo &lt;tarea&gt;</code> a solas, una vez que lo tenga <strong>revisa el plan como humano</strong> ya que es el momento más barato de toda la película para corregir el rumbo. Una vez que esté todo revisado puedes lanzar <code>/gbu</code> que verá que hay un plan y comenzará con el primer punto.</p>
-<h3>Las piezas sueltas</h3>
+<h3 id="las-piezas-sueltas"><a class="ancla" href="#las-piezas-sueltas" aria-label="Enlace a esta sección"></a>Las piezas sueltas</h3>
 <p>Tal y como se ha dejado el código, puedes lanzar cada personaje por separado: <code>/bueno</code> implementa el siguiente paso sin verificación, <code>/malo</code> lanza solo el ataque sobre los cambios actuales y <code>/feo</code> solo hace la auditoría. Es útil para reincorporar el patrón cuando están en mitad de una tarea que empezaste a mano.</p>
-<h2>Particularidades de esta implementación</h2>
+<h2 id="particularidades-de-esta-implementacion"><a class="ancla" href="#particularidades-de-esta-implementacion" aria-label="Enlace a esta sección"></a>Particularidades de esta implementación</h2>
 <p>La implementación arrastra unas cuantas decisiones propias que fueron cayendo al usarla a diario, cada una nacida de un problema concreto, no de un ataque de arquitectitis. Te las cuento por si te sirven y para que sepas exactamente qué tocar si no te encajan.</p>
 <ol>
 <li><strong>El staging de git marca la frontera entre pasos</strong>: Lo aprobado se stagea por lo que el resto de cambios es el paso en curso. Así los verificadores nunca re-auditan trabajo ya validado: miran solo el diff sin stagear.</li>
@@ -297,7 +297,7 @@ Cuando no quedan pasos: COMPLETADO CON ÉXITO
 <li><strong>El test de regresión se verifica por mutación</strong>: Cada corrección de El Bueno debe quedar cubierta por un test que él mismo verifica rompiendo a mano la línea recién arreglada: si el test no cae, el test no vale. Restaura y a otra cosa. Con eso se dedican unos segundillos que ayudan a evitar el tener un test en verde que no vigile nada.</li>
 <li><strong>El Listo tiene un modo revisión</strong>: El patrón dice que El Listo entra una vez y desaparece. Pero en la implementación se ha añadido una excepción en el caso de que <code>PLAN.md</code> exista pero no cumpla el contrato (le falta la tarea, el contexto o los pasos). Esto es para estar prevenidos antes planes escritos a mano que omitieran alguna información.</li>
 </ol>
-<h2>Los atajos de El Sheriff</h2>
+<h2 id="los-atajos-de-el-sheriff"><a class="ancla" href="#los-atajos-de-el-sheriff" aria-label="Enlace a esta sección"></a>Los atajos de El Sheriff</h2>
 <p>Ya vimos que El Sheriff tenía ganas de jubilarse, así que hay veces que quiere evitar tanto papeleo, por ejemplo: si el paso solo cambia comentarios, ¿qué va a hacer El Malo? Por muy mal escrito que esté un comentario, no devuelve un error 500. Así que el Sheriff, antes de llamar a los verificadores, echa un vistazo a los cambios y decide si hay atajo:</p>
 <ol>
 <li><strong>Si sólo hay comentarios o documentación</strong>: El Malo queda fuera ya que no hay comportamiento que romper. Y El Feo quedará fuera también, siempre y cuando los comentarios no documenten contratos públicos.</li>
@@ -306,7 +306,7 @@ Cuando no quedan pasos: COMPLETADO CON ÉXITO
 <li><strong>Recursos puramente estéticos</strong>: como pueden ser los CSS, imágenes, etc: aquí el El Malo queda también fuera, no está para criticar paletas de colores. El Feo si entra porque si por ejemplo la especificación habla de modo oscuro, los CSS deben ser coherentes.</li>
 </ol>
 <p>Lo principal es que según el diff si el atajo a seguir es evidente lo tomamos. Si la niebla no deja ver el fondo del camino se sigue el flujo completo.</p>
-<h2>Cuando las cosas se tuercen</h2>
+<h2 id="cuando-las-cosas-se-tuercen"><a class="ancla" href="#cuando-las-cosas-se-tuercen" aria-label="Enlace a esta sección"></a>Cuando las cosas se tuercen</h2>
 <p>Creo que no hay ningún western en el que se queden tiroteos. Por lo que aquí te dejo una lista con algunos de los desenlaces menos felices, indicando como podrías actuar en cada uno:</p>
 <ul>
 <li><strong>El Malo no deja de encontrar fallos</strong>: tras el tercer lanzamiento, recuerda que lo pendiente se deja anotado en <code>TECHNICAL_DEBT.md</code> y el flujo sigue. Al cerrar el paso, deberías revisar esa deuda:<ul>
@@ -319,12 +319,12 @@ Cuando no quedan pasos: COMPLETADO CON ÉXITO
 <li><strong>El plan resulta estar mal a mitad de camino</strong>: en última instancia tu eres el jefe o la jefa del Sheriff. Edita el plan a mano pídele a <code>/listo</code> que replanifique lo que queda. Recuerda que en el flujo ideal El Listo &quot;solo entra una vez&quot;, pero en este caso el plan estaba mal.</li>
 <li><strong>Los pasos salen demasiado grandes</strong>: pídelo explícitamente en la tarea (&quot;pasos que toquen menos de X ficheros&quot;) o edita el plan para especificar la atomicidad de cada paso. Un paso debe dejar el proyecto funcional, ya sea una funcionalidad completa o nuevas entidades en dominio que se puedan commitear de forma aislada.</li>
 </ul>
-<h2>En conclusión</h2>
+<h2 id="en-conclusion"><a class="ancla" href="#en-conclusion" aria-label="Enlace a esta sección"></a>En conclusión</h2>
 <p>Empezamos con tres agentes que se odiaban cordialmente y al final tenemos la oficina del Sheriff hasta los topes, por lo que pasas de hacer todo el trabajo, a ser un mero analista revisando el plan y decidiendo cuánto quieres delegar en cada cierre de paso.</p>
 <p>El código con mi implementación específica para Claude Code lo tenéis en el <a href="https://github.com/jafs/gbu">repositorio GBU</a>. Y si lo adaptas a tu herramienta favorita o descubres que algún personaje necesita mano dura, cuéntamelo en LinkedIn o Instagram: en el Viejo Softweste siempre hay sitio para un forastero más.</p>
 <p>También recuerda que esto se puede aplicar no sólo a programación, cualquier tarea que delegues en un LLM puede derivarse a este patrón para que no tengas que dar un salto de fe cada vez que se complete un paso.</p>
 <p>Espero que GBU te haya podido ayudar a mejorar la automatización en tus proyectos y dar un paso adelante en la confianza al derivar las tareas a los LLMs.</p>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SE ESTÁ ESCRIBIENDO</strong><p>Todo esto está tomando forma de libro: <a href="/books/ia-zombi.html" data-umami-event="book-callout" data-umami-event-book="ia"><strong>Desarrollo con IA en un Apocalipsis Zombi</strong></a>, el tercero de la saga. Aún está en preparación; en su ficha tienes el índice y lo que ya se puede contar. Si quieres que te avisen cuando salga, <a href="https://www.amazon.es/stores/author/B0HHVXPHC5" data-umami-event="follow-author" data-umami-event-from="callout"><strong>sigue al autor en Amazon</strong></a>: el refugio no manda correos, pero Amazon sí.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SE ESTÁ ESCRIBIENDO</strong><p>Todo esto está tomando forma de libro: <a href="/books/ia-zombi.html" data-umami-event="book-callout" data-umami-event-book="ia"><strong>Desarrollo con IA en un Apocalipsis Zombi</strong></a>, el tercero de la saga. Aún está en preparación; en su ficha tienes el índice y lo que ya se puede contar. Si quieres que te avisen cuando salga, <a href="https://www.amazon.es/stores/author/B0HHVXPHC5" data-umami-event="follow-author" data-umami-event-from="callout"><strong>sigue al autor en Amazon</strong></a>: el refugio no manda correos, pero Amazon sí.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

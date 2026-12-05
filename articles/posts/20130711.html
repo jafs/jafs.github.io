@@ -93,7 +93,7 @@
   <main id="contenido">
     <article class="articulo prose caja">
       <h1>Enlaces simbólicos en Java</h1><p class="fecha-articulo">11-07-2013 · 2 min de lectura</p><p>En ocasiones al trabajar con ficheros en una aplicación, es necesario saber si son <a href="https://es.wikipedia.org/wiki/Enlace_simb%C3%B3lico">enlaces simbólicos</a> o ficheros &quot;estándar&quot; Por ello, hoy vamos a ver un conjunto de métodos que nos facilitarán la vida a la hora de trabajar con enlaces simbólicos en Java.</p>
-<h2>Saber si un fichero es enlace simbólico</h2>
+<h2 id="saber-si-un-fichero-es-enlace-simbolico"><a class="ancla" href="#saber-si-un-fichero-es-enlace-simbolico" aria-label="Enlace a esta sección"></a>Saber si un fichero es enlace simbólico</h2>
 <p>Comenzamos con el código de un método encargado de conocer si un fichero es un enlace simbólico.</p>
 <pre><code class="language-java">/**
  * Obtiene un valor booleano que indica si el fichero recibido es un enlace
@@ -119,7 +119,7 @@ public static boolean isSymLink(final File file)
 }
 </code></pre>
 <p>En el código anterior lo único que hacemos es comprobar si el fichero &quot;real&quot; que estamos manejando es el mismo fichero al que apuntamos. Nada más sencillo.</p>
-<h2>Conocer el destino del enlace</h2>
+<h2 id="conocer-el-destino-del-enlace"><a class="ancla" href="#conocer-el-destino-del-enlace" aria-label="Enlace a esta sección"></a>Conocer el destino del enlace</h2>
 <p>Ahora pasemos a ver el segundo método que nos dará el fichero o directorio al que apunta un enlace simbólico:</p>
 <pre><code class="language-java">/**
  * Obtiene una cadena que indica el destino de un enlace simbólico.

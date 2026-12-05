@@ -107,9 +107,9 @@ console.log(numberFormat.format(myNumber));
 <li><code>local</code>: parámetro obligatorio que será una cadena o array de cadenas con el idioma en formato <a href="https://tools.ietf.org/html/bcp47">BCP 47</a>.</li>
 <li><code>options</code>: parámetro opcional en el que se especifica una serie de opciones para aplicar el formato de número que veremos en el apartado siguiente.</li>
 </ul>
-<h2>El atributo options</h2>
+<h2 id="el-atributo-options"><a class="ancla" href="#el-atributo-options" aria-label="Enlace a esta sección"></a>El atributo options</h2>
 <p>Al igual que con sus clases &quot;hermanas&quot;, <code>NumberFormat</code> tiene un atributo <code>options</code>, mediante el cuál se puede especificar el formato de la cadena de salida. Pasemos a ver las más comunes.</p>
-<h3>style</h3>
+<h3 id="style"><a class="ancla" href="#style" aria-label="Enlace a esta sección"></a>style</h3>
 <p>Indica la representación que se utilizará para mostrar el valor numérico. Sus valores son <code>decimal</code>, <code>currency</code> y <code>percente</code>. El primer caso es el valor por defecto; mientras que con el valor <code>currency</code> permite definir el formato moneda, el cuál requiere de otro parámetros llamado <code>currency</code> que indica el tipo de moneda a representar (los valores que puede tomar los encontrarás en <a href="http://www.currency-iso.org/dam/downloads/lists/list_one.xml">este XML</a>); finalmente, el valor <code>percent</code> muestra el símbolo de porcentaje al final del valor, además de multiplicar el valor indicado por 100, como se puede ver en el último ejemplo.</p>
 <pre><code class="language-javascript">var myNumber = 1234567.89;
 var options = { style: &#39;decimal&#39;};
@@ -131,7 +131,7 @@ myNumber = 0.23;
 console.log(numberFormat.format(myNumber));
 // Salida: 23
 </code></pre>
-<h3>currencyDisplay</h3>
+<h3 id="currencydisplay"><a class="ancla" href="#currencydisplay" aria-label="Enlace a esta sección"></a>currencyDisplay</h3>
 <p>Gracias a esta opción, junto con el estilo <code>currency</code>, podremos personalizar el formato que se mostrará para la moneda. Puede tomar los valores <code>symbol</code> (valor por defecto, que muestra el símbolo de la moneda), <code>code</code> (la moneda se muestra con su código ISO) y <code>name</code> (que muestra el nombre completo de la moneda). Al final del ejemplo podéis comprobar que el formato <code>name</code> tiene la ventaja de distinguir entre singular y plural.</p>
 <pre><code class="language-javascript">var myNumber = 1234567.89;
 var options = { style: &#39;currency&#39;, currency: &#39;EUR&#39;, currencyDisplay: &#39;symbol&#39;};
@@ -153,7 +153,7 @@ myNumber = 1;
 console.log(numberFormat.format(myNumber));
 // Salida: 1,00 euro
 </code></pre>
-<h3>useGrouping</h3>
+<h3 id="usegrouping"><a class="ancla" href="#usegrouping" aria-label="Enlace a esta sección"></a>useGrouping</h3>
 <p>Especifica si se usan los separadores en los grupos de número o no. Sus posibles valores son <code>true</code> (valor por defecto) y <code>false</code>.</p>
 <pre><code class="language-javascript">var myNumber = 1234567.89;
 var options = { useGrouping: true };
@@ -166,7 +166,7 @@ numberFormat = new Intl.NumberFormat(local, options);
 console.log(numberFormat.format(myNumber));
 // Salida: 1234567,89
 </code></pre>
-<h3>minimumIntegerDigits</h3>
+<h3 id="minimumintegerdigits"><a class="ancla" href="#minimumintegerdigits" aria-label="Enlace a esta sección"></a>minimumIntegerDigits</h3>
 <p>Indica el número mínimo de valores enteros a mostrar al formatear el número. Si el valor a convertir tiene menos dígitos enteros se añadirán ceros al principio. Puede tomar valores entre <code>1</code> y <code>21</code>.</p>
 <pre><code class="language-javascript">var myNumber = 1234567.89;
 var options = { minimumIntegerDigits: 12 };
@@ -184,7 +184,7 @@ numberFormat = new Intl.NumberFormat(local, options);
 console.log(numberFormat.format(myNumber));
 // Salida 000.000.000.000.001.234.567,89
 </code></pre>
-<h3>minimumFractionDigits</h3>
+<h3 id="minimumfractiondigits"><a class="ancla" href="#minimumfractiondigits" aria-label="Enlace a esta sección"></a>minimumFractionDigits</h3>
 <p>De forma parecida al atributo anterior, <code>minimumFractionDigits</code> indica el número mínimo de valores decimales a mostrar al formatear el número. Si el valor a convertir tiene menos dígitos decimales se añadirán ceros al final. Puede tomar valores entre <code>0</code> y <code>20</code>. Si este parámetro no se especifica, se usa el valor por defecto para el idioma indicado.</p>
 <pre><code class="language-javascript">var myNumber = 1234567.89;
 var options = { minimumFractionDigits: 12 };
@@ -202,7 +202,7 @@ numberFormat = new Intl.NumberFormat(local, options);
 console.log(numberFormat.format(myNumber));
 // Salida: 1.234.567,89000000000000000000
 </code></pre>
-<h3>maximumFractionDigits</h3>
+<h3 id="maximumfractiondigits"><a class="ancla" href="#maximumfractiondigits" aria-label="Enlace a esta sección"></a>maximumFractionDigits</h3>
 <p>En esta ocasión, con este parámetro limitaremos el número de decimales a mostrar. En el caso de que el número de decimales sea mayor que el establecido con este parámetro, se realizará un rendondeo. Su valores están comprendidos entre <code>0</code> y <code>20</code>.</p>
 <pre><code class="language-javascript">var myNumber = 1234567.89;
 var options = { maximumFractionDigits: 0 };
@@ -220,7 +220,7 @@ numberFormat = new Intl.NumberFormat(local, options);
 console.log(numberFormat.format(myNumber));
 // Salida: 1.234.567,9
 </code></pre>
-<h3>minimumSignificantDigits</h3>
+<h3 id="minimumsignificantdigits"><a class="ancla" href="#minimumsignificantdigits" aria-label="Enlace a esta sección"></a>minimumSignificantDigits</h3>
 <p>Define el número mínimo de dígitos totales con que contará el valor formateado. Puede tomar valores del rango <code>1</code> a <code>21</code>. El incremento de cifras se realiza por la parte decimal como se puede ver en los ejemplos siguientes:</p>
 <pre><code class="language-javascript">var myNumber = 1234567.89;
 var options = { minimumSignificantDigits: 1 };
@@ -244,7 +244,7 @@ numberFormat = new Intl.NumberFormat(local, options);
 console.log(numberFormat.format(myNumber));
 // Salida: 1.234.567,000
 </code></pre>
-<h3>maximumSignificantDigits</h3>
+<h3 id="maximumsignificantdigits"><a class="ancla" href="#maximumsignificantdigits" aria-label="Enlace a esta sección"></a>maximumSignificantDigits</h3>
 <p>Finalmente, este parámetro define el número máximo de cifras a mostrar para el número. Con números enteros realiza un redondeo a la unidad superior. Puede tomar valores del rango <code>1</code> a <code>21</code>.</p>
 <pre><code class="language-javascript">var myNumber = 1234567.89;
 var options = { maximumSignificantDigits: 1 };
@@ -262,7 +262,7 @@ numberFormat = new Intl.NumberFormat(local, options);
 console.log(numberFormat.format(myNumber));
 // Salida: 1.234.567,9
 </code></pre>
-<h3>Compatibilidad</h3>
+<h3 id="compatibilidad"><a class="ancla" href="#compatibilidad" aria-label="Enlace a esta sección"></a>Compatibilidad</h3>
 <table>
 <thead>
 <tr>
@@ -297,7 +297,7 @@ console.log(numberFormat.format(myNumber));
 <td>No</td>
 </tr>
 </tbody></table>
-<h2>Enlaces</h2>
+<h2 id="enlaces"><a class="ancla" href="#enlaces" aria-label="Enlace a esta sección"></a>Enlaces</h2>
 <ul>
 <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/NumberFormat">Descripción de la clase en MDN</a></li>
 <li><a href="/articles/posts/20160623.html">Internacionalización en ES6 1: La clase Collator</a></li>

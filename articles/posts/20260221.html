@@ -106,12 +106,12 @@
   </section>
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>DDD en un apocalipsis zombi. Parte 1</h1><p class="fecha-articulo">22-02-2026 · 14 min de lectura · <a href="/articles/en/posts/20260221.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">[ read in English ]</a></p><p>Imaginemos que estamos en pleno apocalipsis zombi. Tu grupo de supervivientes ha encontrado refugio en una vieja central eléctrica abandonada, pero la situación es crítica: hay que gestionar refugios, coordinar reabastecimientos, controlar infecciones y tomar decisiones que pueden significar vida o muerte. Decides crear un sistema para ayudar a gestionar todo esto.</p>
+      <h1>DDD en un apocalipsis zombi. Parte 1</h1><p class="fecha-articulo">22-02-2026 · 14 min de lectura · <a href="/articles/en/posts/20260221.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">[ read in English ]</a></p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#por-que-ddd-en-un-apocalipsis-zombi">¿Por qué DDD en un apocalipsis zombi?</a></li><li class="h2"><a href="#1-lenguaje-ubicuo-ubiquitous-language">1. Lenguaje ubicuo (Ubiquitous Language)</a></li><li class="h3"><a href="#que-pasa-si-no-usamos-lenguaje-ubicuo">¿Qué pasa si no usamos lenguaje ubicuo?</a></li><li class="h3"><a href="#en-la-practica">En la práctica</a></li><li class="h2"><a href="#2-bounded-contexts-contextos-delimitados">2. Bounded Contexts (Contextos delimitados)</a></li><li class="h3"><a href="#dividir-para-reinar">Dividir para reinar</a></li><li class="h3"><a href="#comunicacion-entre-contextos">Comunicación entre contextos</a></li><li class="h2"><a href="#3-entidades-y-objetos-de-valor">3. Entidades y Objetos de Valor</a></li><li class="h3"><a href="#entidad-entity-lo-que-importa-es-quien-es">Entidad (Entity): lo que importa es quién ES</a></li><li class="h3"><a href="#objeto-de-valor-value-object-lo-que-importa-es-que-es">Objeto de Valor (Value Object): lo que importa es QUÉ es</a></li><li class="h3"><a href="#por-que-importa-esta-distincion">¿Por qué importa esta distinción?</a></li><li class="h2"><a href="#4-agregados-el-guardian-de-las-reglas">4. Agregados: el guardián de las reglas</a></li><li class="h3"><a href="#que-es-un-agregado">¿Qué es un Agregado?</a></li><li class="h3"><a href="#por-que-necesitamos-esto">¿Por qué necesitamos esto?</a></li><li class="h3"><a href="#el-refugio-como-agregado">El Refugio como Agregado</a></li><li class="h3"><a href="#puntos-clave-del-agregado">Puntos clave del agregado</a></li><li class="h2"><a href="#continuara">Continuará</a></li></ol></details></nav><div class="cuerpo"><p>Imaginemos que estamos en pleno apocalipsis zombi. Tu grupo de supervivientes ha encontrado refugio en una vieja central eléctrica abandonada, pero la situación es crítica: hay que gestionar refugios, coordinar reabastecimientos, controlar infecciones y tomar decisiones que pueden significar vida o muerte. Decides crear un sistema para ayudar a gestionar todo esto.</p>
 <p>Meses después, el sistema funciona, pero hay un problema: cada vez que el líder del grupo (nuestro &quot;experto de negocio&quot;) pide un cambio, tú y tu equipo os perdéis en traducciones. Él habla de &quot;supervivientes en cuarentena&quot;, tú piensas en <code>user.status = 3</code>. Él menciona &quot;refugio en capacidad crítica&quot;, tú ves <code>shelter.count &gt;= shelter.max</code>. El código funciona, pero nadie entiende realmente qué hace sin abrir cada archivo y desentrañar la lógica. Y en un apocalipsis zombi, perder tiempo tratando de entender el código puede costarte la vida.</p>
 <p>Este es exactamente el tipo de problema que <strong>Domain-Driven Design</strong> vino a resolver. Y no, <strong>DDD no es una arquitectura</strong> ni un framework mágico que instalas con npm. Es una filosofía de desarrollo que propone algo radical y a la vez obvio: el código debe ser un espejo fiel de cómo funcionan las cosas en el mundo real del negocio (o en nuestro caso, del apocalipsis).</p>
 <p>La idea la plasmó <strong>Eric Evans</strong> en 2003 en su libro <a href="https://amzn.to/4kT4iaG">Domain-Driven Design: Tackling Complexity in the Heart of Software</a>, y aunque ya han pasado más de dos décadas, la premisa sigue siendo igual de potente: si el líder de supervivientes y el desarrollador miran el modelo del sistema, ambos deberían ver lo mismo. Mismos conceptos, mismas palabras, mismas reglas.</p>
 <p>¿Suena simple? Lo es. ¿Es fácil de implementar? Para nada. Pero cuando funciona, la diferencia es brutal: el código deja de ser una caja negra incomprensible y se convierte en una representación viva del dominio.</p>
-<h2>¿Por qué DDD en un apocalipsis zombi?</h2>
+<h2 id="por-que-ddd-en-un-apocalipsis-zombi"><a class="ancla" href="#por-que-ddd-en-un-apocalipsis-zombi" aria-label="Enlace a esta sección"></a>¿Por qué DDD en un apocalipsis zombi?</h2>
 <p>Nuestro dominio de supervivencia tiene todo lo que necesita un buen modelo de DDD:</p>
 <ul>
 <li><strong>Actores claros</strong>: Supervivientes, Refugios, Suministros, Infectados</li>
@@ -122,7 +122,7 @@
 <p>Si el código habla ese mismo idioma del apocalipsis, las decisiones serán más rápidas y menos peligrosas. Si en cambio tenemos un <code>User.status = 2</code> en lugar de un <code>Superviviente.infectar()</code>, alguien va a acabar mordido porque no entendió qué hacía ese &quot;2&quot;.</p>
 <p>Ahora que entendemos el problema, veamos cómo DDD nos da las herramientas para solucionarlo.</p>
 <p><img src="/images/ddd-ciudad.webp" alt="Ciudad post-apocalíptica"></p>
-<h2>1. Lenguaje ubicuo (Ubiquitous Language)</h2>
+<h2 id="1-lenguaje-ubicuo-ubiquitous-language"><a class="ancla" href="#1-lenguaje-ubicuo-ubiquitous-language" aria-label="Enlace a esta sección"></a>1. Lenguaje ubicuo (Ubiquitous Language)</h2>
 <p>El primer pilar de DDD es establecer un <strong>lenguaje común</strong> entre todos los que participan en el proyecto. Y cuando digo común, me refiero a que las mismas palabras que usa el líder de supervivientes cuando describe cómo funciona la gestión del refugio, deben ser exactamente las mismas que aparecen en el código, en los tests, en la documentación y en las reuniones de equipo.</p>
 <p>¿Por qué es esto tan importante? Pensemos en un ejemplo concreto del apocalipsis:</p>
 <p>Imagina que el líder del grupo dice: &quot;Cuando un superviviente muestra síntomas de infección, debe entrar inmediatamente en cuarentena hasta que un médico lo evalúe&quot;. Si tú como desarrollador traduces esto internamente a <code>user.status = 2</code> y <code>user.quarantine = true</code>, ¿qué pasa cuando dentro de tres meses otro desarrollador tenga que modificar esa lógica? Va a tener que hacer arqueología de código para descifrar qué significa <code>status = 2</code>.</p>
@@ -132,10 +132,10 @@
 <li>No tenemos un método <code>setSalud(valor)</code>, tenemos <code>sufrirHerida()</code>, <code>curar()</code> o <code>aplicarVendaje()</code>. Son acciones que cualquiera entiende sin necesidad de abrir la documentación.</li>
 <li>No hay un <code>status = 5</code>, hay un método <code>ponerEnCuarentena()</code> que hace exactamente lo que dice.</li>
 </ul>
-<h3>¿Qué pasa si no usamos lenguaje ubicuo?</h3>
+<h3 id="que-pasa-si-no-usamos-lenguaje-ubicuo"><a class="ancla" href="#que-pasa-si-no-usamos-lenguaje-ubicuo" aria-label="Enlace a esta sección"></a>¿Qué pasa si no usamos lenguaje ubicuo?</h3>
 <p>La consecuencia directa es la <strong>pérdida de conocimiento del dominio</strong>. El código se vuelve críptico, lleno de abreviaciones y abstracciones que solo el desarrollador original entiende. Cuando esa persona se va (o peor, se convierta en zombi), su conocimiento desaparecerá con ella.</p>
 <p>Además, cada conversación con el equipo de negocio se convierte en un ejercicio de traducción simultánea: ellos hablan de &quot;reabastecimiento de urgencia&quot;, tú piensas en <code>supply.priority = 1</code>. Ellos dicen &quot;ruta segura&quot;, tú ves <code>route.safe = true</code>. Es agotador y, lo peor de todo, propenso a errores de comunicación.</p>
-<h3>En la práctica</h3>
+<h3 id="en-la-practica"><a class="ancla" href="#en-la-practica" aria-label="Enlace a esta sección"></a>En la práctica</h3>
 <p>Si en una especificación la líder del grupo menciona &quot;cuarentena&quot;, en el código tendremos una clase o concepto llamado <code>Cuarentena</code>, no <code>IsolationZone</code> ni <code>StatusType2</code>. Si hablan de &quot;suministros críticos&quot;, el código tendrá <code>SuministrosCriticos</code>, no <code>ImportantSupplies</code>.</p>
 <p>Este lenguaje compartido se convierte en el diccionario viviente del proyecto. Y debe estar documentado: un simple glosario donde se definan los términos clave del dominio puede salvar a tu equipo de horas de confusión.</p>
 <p><img src="/images/ddd-lenguaje-ubicuo.webp" alt="La líder y el desarrollador hablan el mismo idioma"></p>
@@ -149,7 +149,7 @@ user.quarantine = true;
 superviviente.ponerEnCuarentena();
 </code></pre>
 <p>En el primer caso, ¿qué significa <code>status = 2</code>? ¿Hay un <code>status = 1</code>? ¿Y un <code>status = 3</code>? ¿Quién sabe qué implica cada número? En el segundo caso, la intención es cristalina. Y si en el futuro la cuarentena implica también bloquear el acceso al comedor o notificar al médico, ¿dónde pones esa lógica? En el método <code>ponerEnCuarentena()</code>, claro. El código se organiza solo cuando el lenguaje es el correcto.</p>
-<h2>2. Bounded Contexts (Contextos delimitados)</h2>
+<h2 id="2-bounded-contexts-contextos-delimitados"><a class="ancla" href="#2-bounded-contexts-contextos-delimitados" aria-label="Enlace a esta sección"></a>2. Bounded Contexts (Contextos delimitados)</h2>
 <p>Aquí viene uno de los conceptos más potentes de DDD y, a la vez, uno de los más malinterpretados. Un <strong>Bounded Context</strong> (Contexto Delimitado) es básicamente una frontera donde un modelo específico tiene sentido y es coherente.</p>
 <p>¿Por qué necesitamos esto? Porque en sistemas grandes, la misma palabra puede significar cosas completamente diferentes dependiendo de quién la use. Y esto no es un error, es natural.</p>
 <p>Pongamos un ejemplo del apocalipsis: la palabra <strong>&quot;Superviviente&quot;</strong>.</p>
@@ -159,7 +159,7 @@ superviviente.ponerEnCuarentena();
 <li>Para el equipo de <strong>Comando</strong>, es una unidad con habilidades específicas que puede asignarse a refugios o misiones. Les interesa su experiencia en combate o sus conocimientos técnicos.</li>
 </ul>
 <p>¿Ves el problema? Si intentamos meter todo esto en una única clase <code>Superviviente</code>, acabaremos con un monstruo de 50 propiedades donde la mitad no tienen sentido en cada contexto. Y peor aún, cuando Logística quiera cambiar cómo se calcula la capacidad de carga, podría romper accidentalmente algo en Sanidad.</p>
-<h3>Dividir para reinar</h3>
+<h3 id="dividir-para-reinar"><a class="ancla" href="#dividir-para-reinar" aria-label="Enlace a esta sección"></a>Dividir para reinar</h3>
 <p>La solución es dividir nuestro sistema en <strong>contextos delimitados</strong>, cada uno con su propio modelo:</p>
 <h4>Contexto de Logística</h4>
 <ul>
@@ -185,7 +185,7 @@ superviviente.ponerEnCuarentena();
 <p>Dentro de cada contexto, el modelo y el lenguaje son coherentes y enfocados. No hay propiedades &quot;de más&quot; ni responsabilidades que no correspondan.</p>
 <p><img src="/images/ddd-bounded-contexts.webp" alt="Los tres contextos delimitados de nuestro apocalipsis"></p>
 <p><em>En la imagen superior podemos ver los tres contextos delimitados de nuestro apocalipsis: logística, sanidad y comando.</em></p>
-<h3>Comunicación entre contextos</h3>
+<h3 id="comunicacion-entre-contextos"><a class="ancla" href="#comunicacion-entre-contextos" aria-label="Enlace a esta sección"></a>Comunicación entre contextos</h3>
 <p>Pero claro, estos contextos no viven aislados. Cuando Sanidad detecta un brote de infección, Comando necesita saberlo para activar una evacuación. Cuando Logística actualiza el stock de un refugio, Comando debe conocer si hay escasez crítica.</p>
 <p>La comunicación entre contextos se hace mediante <strong>contratos bien definidos</strong>:</p>
 <ul>
@@ -196,9 +196,9 @@ superviviente.ponerEnCuarentena();
 <p>Por ejemplo, cuando Sanidad emite el evento <code>BroteDetectado</code>, Comando no necesita conocer los detalles médicos internos. Solo recibe la información que le importa: qué refugio está afectado y cuántas personas están en riesgo.</p>
 <p><img src="/images/ddd-context-communications.webp" alt="Diagrama de comunicación entre Sanidad, Logística y Comando"></p>
 <p><em>Diagrama de comunicación entre Sanidad, Logística y Comando</em></p>
-<h2>3. Entidades y Objetos de Valor</h2>
+<h2 id="3-entidades-y-objetos-de-valor"><a class="ancla" href="#3-entidades-y-objetos-de-valor" aria-label="Enlace a esta sección"></a>3. Entidades y Objetos de Valor</h2>
 <p>Una de las distinciones más importantes en DDD es entender la diferencia entre algo que &quot;es&quot; y algo que &quot;tiene&quot;. Suena filosófico, pero tiene implicaciones muy prácticas en cómo diseñamos nuestro código.</p>
-<h3>Entidad (Entity): lo que importa es quién ES</h3>
+<h3 id="entidad-entity-lo-que-importa-es-quien-es"><a class="ancla" href="#entidad-entity-lo-que-importa-es-quien-es" aria-label="Enlace a esta sección"></a>Entidad (Entity): lo que importa es quién ES</h3>
 <p>Una <strong>Entidad</strong> es algo que tiene una <strong>identidad única y continuada en el tiempo</strong>, independientemente de cómo cambien sus atributos.</p>
 <p>Pensemos en una superviviente llamada Gema. Cuando Gema entra al refugio, tiene 100 puntos de salud y no está infectada. A lo largo de los días, Gema sufre una herida (ahora tiene 80 de salud), luego le curan (recupera a 95), después contrae una leve infección... su estado cambia constantemente. Pero en todo momento seguimos hablando de <strong>Gema</strong>, la misma superviviente. Su identidad no cambia aunque sus atributos sí lo hagan.</p>
 <p>Eso es una Entidad. Lo que importa es <strong>quién es</strong>, no <strong>cómo está</strong>.</p>
@@ -243,7 +243,7 @@ const otraPersona = new Survivor(&quot;survivor-2&quot;, &quot;Gema&quot;, 95);
 // Aunque tengan el mismo nombre y la misma salud, NO son la misma persona
 console.log(gema.equals(otraPersona)); // false → diferente ID
 </code></pre>
-<h3>Objeto de Valor (Value Object): lo que importa es QUÉ es</h3>
+<h3 id="objeto-de-valor-value-object-lo-que-importa-es-que-es"><a class="ancla" href="#objeto-de-valor-value-object-lo-que-importa-es-que-es" aria-label="Enlace a esta sección"></a>Objeto de Valor (Value Object): lo que importa es QUÉ es</h3>
 <p>Un <strong>Objeto de Valor</strong> es algo que se define completamente por sus atributos. No tiene identidad propia, simplemente <strong>representa un valor</strong>.</p>
 <p>Pensemos en las coordenadas de un punto de suministro: <code>{ lat: 40.4168, lon: -3.7038 }</code>. Estas coordenadas no &quot;son&quot; nadie ni nada. Son simplemente un valor que describe una ubicación. Si mañana tienes otra posición con exactamente la misma latitud y longitud, es <strong>la misma coordenada</strong>, no importa quién la use o cuándo se creó.</p>
 <p>Características de los Objetos de Valor:</p>
@@ -283,7 +283,7 @@ const punto2 = new Coordinates(41.3851, 2.1734); // Nuevo objeto
 console.log(punto1.equals(punto2)); // false
 console.log(punto1.equals(new Coordinates(40.4168, -3.7038))); // true
 </code></pre>
-<h3>¿Por qué importa esta distinción?</h3>
+<h3 id="por-que-importa-esta-distincion"><a class="ancla" href="#por-que-importa-esta-distincion" aria-label="Enlace a esta sección"></a>¿Por qué importa esta distinción?</h3>
 <p>Si confundes Entidades con Objetos de Valor, puedes cometer errores críticos:</p>
 <ul>
 <li><strong>Tratar una Entidad como Value Object</strong>: Si comparas dos supervivientes solo por su salud actual, podrías pensar que son la misma persona. Catastrófico.</li>
@@ -291,12 +291,12 @@ console.log(punto1.equals(new Coordinates(40.4168, -3.7038))); // true
 </ul>
 <p>La regla simple: si la pregunta &quot;¿es el mismo?&quot; se responde con un ID, es una Entidad. Si se responde comparando valores, es un Value Object.</p>
 <p><img src="/images/ddd-entidades.webp" alt="Entidad vs Value Object"></p>
-<h2>4. Agregados: el guardián de las reglas</h2>
+<h2 id="4-agregados-el-guardian-de-las-reglas"><a class="ancla" href="#4-agregados-el-guardian-de-las-reglas" aria-label="Enlace a esta sección"></a>4. Agregados: el guardián de las reglas</h2>
 <p>Ahora entramos en uno de los conceptos más poderosos de DDD: los <strong>Agregados</strong>. Si has llegado hasta aquí pensando &quot;vale, ya tengo Entidades y Value Objects, ¿qué más necesito?&quot;, prepárate porque los Agregados son lo que realmente mantiene la integridad de tu dominio.</p>
-<h3>¿Qué es un Agregado?</h3>
+<h3 id="que-es-un-agregado"><a class="ancla" href="#que-es-un-agregado" aria-label="Enlace a esta sección"></a>¿Qué es un Agregado?</h3>
 <p>Un <strong>Agregado</strong> es un grupo de Entidades y Objetos de Valor que se tratan como una unidad a la hora de aplicar cambios. Dentro de este grupo hay una <strong>raíz del agregado</strong> (Aggregate Root), que es la única puerta de entrada permitida para modificar cualquier cosa dentro del agregado.</p>
 <p>Piénsalo como un refugio con una sola puerta de acceso vigilada. Nadie puede entrar ni salir sin pasar por esa puerta. Nadie puede modificar nada dentro sin que el guardián lo autorice. Ese guardián es la raíz del agregado.</p>
-<h3>¿Por qué necesitamos esto?</h3>
+<h3 id="por-que-necesitamos-esto"><a class="ancla" href="#por-que-necesitamos-esto" aria-label="Enlace a esta sección"></a>¿Por qué necesitamos esto?</h3>
 <p>En nuestro apocalipsis zombi, imagina que tenemos un refugio con estas reglas críticas:</p>
 <ol>
 <li><strong>Capacidad máxima</strong>: Un refugio solo puede albergar un número limitado de supervivientes (si no, se agota el oxígeno, la comida, o simplemente no caben).</li>
@@ -304,7 +304,7 @@ console.log(punto1.equals(new Coordinates(40.4168, -3.7038))); // true
 <li><strong>Gestión de suministros</strong>: Los suministros del refugio deben ser controlados y contabilizados.</li>
 </ol>
 <p>Si permitimos que cualquier parte del código pueda modificar directamente la lista de supervivientes o los suministros, ¿quién garantiza que se cumplan estas reglas? La respuesta: nadie. Y en cuanto alguien añade un superviviente sin verificar la capacidad, o asigna suministros sin control, el caos es inevitable.</p>
-<h3>El Refugio como Agregado</h3>
+<h3 id="el-refugio-como-agregado"><a class="ancla" href="#el-refugio-como-agregado" aria-label="Enlace a esta sección"></a>El Refugio como Agregado</h3>
 <p>Vamos a modelar <code>Shelter</code> (Refugio) como la <strong>raíz del agregado</strong>. Todo lo que ocurre con los supervivientes y suministros de ese refugio debe pasar por él:</p>
 <ul>
 <li>✅ La raíz (<code>Shelter</code>) expone métodos que verifican las invariantes antes de realizar cambios</li>
@@ -420,7 +420,7 @@ console.log(electricShelter.getSupplies());
 // [Supply: { &quot;name&quot;: &quot;vendas&quot;, &quot;amount&quot;: 17 }]
 // Observa que no hay dos entradas de &quot;vendas&quot;, se han consolidado
 </code></pre>
-<h3>Puntos clave del agregado</h3>
+<h3 id="puntos-clave-del-agregado"><a class="ancla" href="#puntos-clave-del-agregado" aria-label="Enlace a esta sección"></a>Puntos clave del agregado</h3>
 <p>Fijémonos en lo que hace que este código sea un buen agregado:</p>
 <ol>
 <li><p><strong>Estado privado</strong>: Los arrays <code>survivors</code> y <code>supplies</code> son privados. Imposible modificarlos desde fuera sin pasar por los métodos de la raíz.</p>
@@ -440,7 +440,7 @@ console.log(electricShelter.getSupplies());
 <p>Y si lo llevamos al mundo físico del apocalipsis, la analogía es perfecta:</p>
 <p><img src="/images/ddd-agregado.webp" alt="El Refugio como Agregado: el guardián controla quién entra"></p>
 <p>El combatiente en la puerta es la raíz del agregado. No importa quién intente entrar ni cómo de urgente sea la situación, si el refugio está lleno, nadie entra. Las invariantes se respetan siempre. Y si el camión llega con suministros, también pasa por él antes de que las cajas entren al refugio.</p>
-<h2>Continuará</h2>
+<h2 id="continuara"><a class="ancla" href="#continuara" aria-label="Enlace a esta sección"></a>Continuará</h2>
 <p>En esta primera parte hemos sentado las bases de DDD: el <strong>lenguaje ubicuo</strong> que elimina traducciones mentales, los <strong>Bounded Contexts</strong> que dividen el sistema de forma coherente, las <strong>Entidades y Value Objects</strong> que modelan la identidad y el valor, y los <strong>Agregados</strong> que protegen las invariantes del dominio.</p>
 <p>En la <a href="/articles/posts/20260228.html">segunda parte</a> veremos cómo conectar todo esto con el exterior: <strong>Servicios de Dominio</strong>, <strong>Eventos</strong>, <strong>Repositorios</strong> y la <strong>capa de Aplicación</strong>. Además, veremos los antipatterns más comunes y cuándo tiene sentido (y cuándo no) aplicar DDD.</p>
 <p><strong>Otros artículos de la serie</strong></p>
@@ -450,7 +450,7 @@ console.log(electricShelter.getSupplies());
 <li><a href="/articles/posts/20260322.html">Parte 4</a>: Patrón Outbox, consistencia eventual entre agregados, el patrón Snapshot.</li>
 <li><a href="/articles/posts/20260402.html">F.A.Q.</a>: Preguntas frecuentes.</li>
 </ul>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si te has quedado con ganas de más arquitectura, en <a href="/books/ddd-zombi.html" data-umami-event="book-callout" data-umami-event-book="ddd"><strong>Domain-Driven Design en un Apocalipsis Zombi</strong></a> lo cuento entero: entidades, agregados, contextos delimitados y un refugio que aguanta cuando el proyecto crece. En tapa blanda y Kindle, y gratis si tienes Kindle Unlimited.</p><p>Si quieres seguir por donde lo deja este artículo, en el libro tienes:</p><ul><li>Capítulo 3, «Mapa de contextos»: quién va aguas arriba y quién aguas abajo, las formas de relacionarse y el mapa completo del refugio.</li><li>Capítulo 5, «Agregados»: factorías para las construcciones complejas, dónde vive la lógica y cuándo basta una entidad con una lista.</li></ul></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si te has quedado con ganas de más arquitectura, en <a href="/books/ddd-zombi.html" data-umami-event="book-callout" data-umami-event-book="ddd"><strong>Domain-Driven Design en un Apocalipsis Zombi</strong></a> lo cuento entero: entidades, agregados, contextos delimitados y un refugio que aguanta cuando el proyecto crece. En tapa blanda y Kindle, y gratis si tienes Kindle Unlimited.</p><p>Si quieres seguir por donde lo deja este artículo, en el libro tienes:</p><ul><li>Capítulo 3, «Mapa de contextos»: quién va aguas arriba y quién aguas abajo, las formas de relacionarse y el mapa completo del refugio.</li><li>Capítulo 5, «Agregados»: factorías para las construcciones complejas, dónde vive la lógica y cuándo basta una entidad con una lista.</li></ul></div></div></div>
     </article>
   </main>
   <footer class="pie">

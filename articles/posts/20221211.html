@@ -92,10 +92,10 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Testing y TDD</h1><p class="fecha-articulo">11-12-2022 · 9 min de lectura</p><h2>Tests</h2>
+      <h1>Testing y TDD</h1><p class="fecha-articulo">11-12-2022 · 9 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#tests">Tests</a></li><li class="h3"><a href="#como-deberian-ser-los-tests">¿Cómo deberían ser los tests?</a></li><li class="h3"><a href="#nomenclatura-de-los-tests">Nomenclatura de los tests</a></li><li class="h3"><a href="#flujo-de-test-en-cuatro-fases">Flujo de test en cuatro fases</a></li><li class="h2"><a href="#tdd">TDD</a></li><li class="h3"><a href="#beneficios-de-tdd">Beneficios de TDD</a></li><li class="h2"><a href="#flujo-de-desarrollo-en-tdd">Flujo de desarrollo en TDD</a></li><li class="h2"><a href="#legacy-code-y-tdd">Legacy code y TDD</a></li><li class="h2"><a href="#conclusiones">Conclusiones</a></li></ol></details></nav><div class="cuerpo"><h2 id="tests"><a class="ancla" href="#tests" aria-label="Enlace a esta sección"></a>Tests</h2>
 <p>A día de hoy, muchas veces el software falla porque lo programan personas, por lo que es factible que tenga errores. Así que como desarrolladores y desarrolladoras, debemos siempre intentar minimizar esos fallos. Para ello disponemos de varias herramientas, y una de las más útiles son los tests. Estos pueden ser automáticos o manuales.</p>
 <p>Si hablamos de la vertiente automática, se puede definir un test como un bloque de código que permite aseverar el cumplimiento de determinadas afirmaciones. A su vez, cada afirmación viene dada por una sentencia, en la que un método o una función comprueban si un valor cumple con las expectativas.</p>
-<h3>¿Cómo deberían ser los tests?</h3>
+<h3 id="como-deberian-ser-los-tests"><a class="ancla" href="#como-deberian-ser-los-tests" aria-label="Enlace a esta sección"></a>¿Cómo deberían ser los tests?</h3>
 <p>A la hora de testear podemos seguir algunas directrices:</p>
 <ul>
 <li><strong>Confianza en el código</strong>: Es importante que pruebes todo lo que sea necesario para tener confianza en el código desarrollado. No significa que se deba probar hasta el más mínimo resquicio, sino que pruebes todos los <em>comportamientos</em> que se esperan.</li>
@@ -107,12 +107,12 @@
 <li><strong>Automatiza la ejecución de tests</strong>: A día de hoy resulta casi impensable que haya un sistema de CI/CD (Integración continua, despliegue contínuo), que durante el proceso no ejecute los tests, ya sean unitarios, de integración, etc.</li>
 <li><strong>Tests en las revisiones</strong>: Es buena idea comenzar a ver los casos de tests que has creado en las revisiones de código. Por un lado, junto con la definición de la historia, puede ayudar a quienes van a revisar el código a entender si se cumple el <em>comportamiento</em> de la funcionalidad desarrollada. Por otro, seguro que te obliga a revisar mejor los tests antes de enseñarlos a otras personas. Y si no haces revisiones de código, deberías comenzar cuanto antes &#x1f609;.</li>
 </ul>
-<h3>Nomenclatura de los tests</h3>
+<h3 id="nomenclatura-de-los-tests"><a class="ancla" href="#nomenclatura-de-los-tests" aria-label="Enlace a esta sección"></a>Nomenclatura de los tests</h3>
 <p>Una de las primeras recomendaciones al escribir el nombre de los tests, es comenzar a utilizar la palabra &quot;should&quot; (&quot;debería&quot; en castellano). Puede parecer una tontería, pero su semántica nos puede ayudar a entender el por qué: cuando indicamos, por ejemplo, un nombre del estilo &quot;debería hacer X cuando Y&quot;, éste ya nos está ayudando a pensar si realmente esa funcionalidad es del componente a testear. Incluso si a futuro la funcionalidad ha cambiado, tendrá todo el sentido del mundo ver que el nombre del test nos &quot;pregunte&quot; si debería seguir ocurriendo lo que hacía.</p>
 <p>Si vemos que no se puede escribir un test bajo esa premisa, quizás sea porque éste debería pertenecer a otro elemento en el código: una clase nueva, otra función, etc.</p>
 <p>Y es que a la hora de redactar pruebas, se comprueba como un test con un buen nombre brilla en los momentos en los que éste falla. Si el nombre no te aporta nada cuando el test falla, debes darle una vuelta para mejorarlo.</p>
 <p>Pensemos por ejemplo en la típica funcionalidad que nos envía un correo de confirmación al cambiar nuestra contraseña. Si tengo una clase que gestiona la autenticación de usuario, no tiene sentido tener un test: &quot;debería autenticarme con el usuario X, acceder a su configuración, cambiar la contraseña y recibir un email de confirmación&quot;. Con esto, vemos por ejemplo, como el nombre del test nos da la pista de que esa clase está haciendo demasiadas cosas, lo que incumple la <a href="/articles/posts/20220107.html">S de los principios SOLID</a>, llevándonos a liberarla de responsabilidades.</p>
-<h3>Flujo de test en cuatro fases</h3>
+<h3 id="flujo-de-test-en-cuatro-fases"><a class="ancla" href="#flujo-de-test-en-cuatro-fases" aria-label="Enlace a esta sección"></a>Flujo de test en cuatro fases</h3>
 <p>A la hora de escribir tus pruebas viene bien seguir el patrón de <a href="http://xunitpatterns.com/Four%20Phase%20Test.html">test en cuatro fases</a>, que nos define qué flujo de ejecución debería seguir cada test:</p>
 <ul>
 <li><strong>Setup</strong>: fase en la que se construye todo lo necesario para que el test tenga listo el entorno de su ejecución.</li>
@@ -120,14 +120,14 @@
 <li><strong>Verify</strong>: comprobación del resultado esperado tras ejecutar los pasos de Exercise.</li></li>
 <li><strong>Teardown</strong>: fase opcional en la que se restaura todo lo modificado por el test. Normalmente, esto aplicará más a estructuras compartidas globalmente, mocks estáticos, etc.</li>
 </ul>
-<h2>TDD</h2>
+<h2 id="tdd"><a class="ancla" href="#tdd" aria-label="Enlace a esta sección"></a>TDD</h2>
 <p>A finales de los 90 del siglo pasado <a href="https://www.kentbeck.com/">Kent Beck</a>, como parte de Extreme Programming, desarrolló y especificó la técnica TDD (Test-Driven Development o Desarrollo Guiado por Test). Básicamente, se basa en construir el software a través de la escritura de tests, definiendo tres sencillos pasos a seguir basados en los colores de los semáforos:</p>
 <pre><code class="language-text">🔴 Fase roja: escribir un test para la próxima funcionalidad a añadir (inicialmente fallará).
 🟢 Fase verde: desarrollar la funcionalidad con el código más simple que haga que el test pase.
 🟠 Fase ámbar: refactorizar el código hasta que esté bien estructurado.
 </code></pre>
 <p><img src="/images/TDD.webp" alt="Diagrama TDD"></p>
-<h3>Beneficios de TDD</h3>
+<h3 id="beneficios-de-tdd"><a class="ancla" href="#beneficios-de-tdd" aria-label="Enlace a esta sección"></a>Beneficios de TDD</h3>
 <p>TDD pone el foco en el <strong>comportamiento</strong> (recordad esta palabra) del código y no en su implementación, puesto que al desarrollar con TDD se escribe cada test antes de su correspondiente código de producción.</p>
 <p>Seguir esta orientación en el desarrollo te proporciona varios beneficios:</p>
 <ul>
@@ -135,7 +135,7 @@
 <li>El segundo es que este planteamiento te hará pensar primero en la interfaz del código, antes de que en su implementación. Lo que te ayudará a tener mejor estructurado el código y sólo hacer público lo que sea necesario.</li>
 <li>Finalmente, como resultado a los dos beneficios anteriores, tenemos un código con menos errores. Y es que en el estudio &quot;Does Test-Driven Development Really Improve Software Design Quality?&quot; de David S. Janzen y Hossein Saiedian, ya se indica como con TDD se reduce sustancialmente el número de errores que aparecen en el software al aplicar la técnica.</li>
 </ul>
-<h2>Flujo de desarrollo en TDD</h2>
+<h2 id="flujo-de-desarrollo-en-tdd"><a class="ancla" href="#flujo-de-desarrollo-en-tdd" aria-label="Enlace a esta sección"></a>Flujo de desarrollo en TDD</h2>
 <ul>
 <li><strong>Momento de pensar</strong>: por desgracia es la fase más olvidada en los flujos de desarrollo, y es que antes de escribir una sóla línea de código, habría que detenerse a pensar cuál es el objetivo del código que vamos a desarrollar, que posibles restricciones o casos especiales hay, etc. Todo esto nos ayudará a tener un esquema del comportamiento esperado para la funcionalidad a crear, y evitará los cambios de última hora porque no tuvimos en cuenta el alcance de lo que se quería desarrollar.</li>
 <li><strong>Escribe el primer test</strong>: una vez que tenemos claro el objetivo a conseguir. Escribiremos el primer test... Sí, aún no hay nada de código, pero el test usará la interfaz que nos gustaría crear, esto te ayudará a pensar no en la implementación del código, sino en la interfaz que como &quot;agente externo&quot; te gustaría usar. Este primer test, como es lógico, va a fallar.</li>
@@ -144,7 +144,7 @@
 <li><strong>Volver a la casilla de salida</strong>: cuando tengas una nueva funcionalidad, tan sólo tendrás que repetir los pasos.</li>
 </ul>
 <p>La clave principal de este flujo de desarrollo, es realizar pequeños cambios de forma incremental. Por lo que en todo momento, se espera que el código escrito esté bien testeado.</p>
-<h2>Legacy code y TDD</h2>
+<h2 id="legacy-code-y-tdd"><a class="ancla" href="#legacy-code-y-tdd" aria-label="Enlace a esta sección"></a>Legacy code y TDD</h2>
 <p>TDD no sólo sirve para desarrollos nuevos. En el caso de tener que modificar legacy code (código antiguo u obsoleto y que normalmente no tendrá tests), TDD nos permitirá seguir un flujo que ayude a comprobar este código.</p>
 <ul>
 <li>Primero escribiremos los tests para verificar que se comprueba lo que hace el código antiguo.</li>
@@ -152,7 +152,7 @@
 <li>Si es una nueva funcionalidad seguiremos el flujo habitual.</li>
 <li>En caso de que se vaya a corregir un comportamiento erróneo, se partirá por retocar el test que se hizo pasar con el comportamiento erróneo, para adaptarlo a la corrección. A partir de ahí, el test fallará y ya podremos comenzar con nuestro ciclo TDD habitual.</li>
 </ul>
-<h2>Conclusiones</h2>
+<h2 id="conclusiones"><a class="ancla" href="#conclusiones" aria-label="Enlace a esta sección"></a>Conclusiones</h2>
 <p>TDD plantea muchas ventajas a la hora de desarrollar:</p>
 <ul>
 <li>Permite pensar primero antes de escribir una sola línea de código.</li>
@@ -162,7 +162,7 @@
 </ul>
 <p>Por contra, su mayor inconveniente es el coste de acostumbrarse a aplicarlo. Por lo que inicialmente desarrollarás más lento. Pero a la larga, aparte de mejorar en velocidad, podrás comprobar como el tiempo de desarrollo global se reduce, puesto que estarás introduciendo menos errores en el código, de forma que no se perderá tanto tiempo en mantenerlo.</p>
 <p>Una vez que conocemos los conceptos de TDD, el siguiente paso será ir a por BDD...</p>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div></div></div>
     </article>
   </main>
   <footer class="pie">

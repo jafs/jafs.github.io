@@ -108,13 +108,13 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>DDD in a Zombie Apocalypse. Part 3</h1><p class="fecha-articulo">2026-03-06 · 12 min read · <a href="/articles/posts/20260306.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><p>In <a href="/articles/en/posts/20260221.html">part one</a> we laid the foundations: the <strong>ubiquitous language</strong> that gets the group leader and the developer speaking the same language, <strong>bounded contexts</strong> so Medical, Logistics and Command don&#39;t step on each other&#39;s toes, and <strong>aggregates</strong> standing guard at the shelter door. In <a href="/articles/en/posts/20260228.html">part two</a> we connected that core to the outside world: <strong>domain services</strong> for logic that involves several players, <strong>repositories</strong> that keep the domain unaware of the database, the <strong>application layer</strong> as the conductor, and <strong>domain events</strong> that let the whole system react without direct dependencies.</p>
+      <h1>DDD in a Zombie Apocalypse. Part 3</h1><p class="fecha-articulo">2026-03-06 · 12 min read · <a href="/articles/posts/20260306.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><div class="con-indice"><nav class="indice" aria-label="Table of contents"><details><summary>contents</summary><ol><li class="h2"><a href="#1-consistency-transactions-and-sagas">1. Consistency, transactions and Sagas</a></li><li class="h3"><a href="#the-golden-rule-one-aggregate-one-transaction">The golden rule: one aggregate = one transaction</a></li><li class="h3"><a href="#solution-1-simple-local-transactions">Solution 1: Simple local transactions</a></li><li class="h3"><a href="#solution-2-sagas-process-managers">Solution 2: Sagas / Process Managers</a></li><li class="h3"><a href="#when-to-use-which">When to use which?</a></li><li class="h2"><a href="#2-antipatterns-and-common-mistakes">2. Antipatterns and common mistakes</a></li><li class="h3"><a href="#a-anemic-model-the-zombie-of-code">A. Anemic model: the zombie of code</a></li><li class="h3"><a href="#b-giant-aggregates-the-shelter-that-holds-the-whole-world">B. Giant aggregates: the shelter that holds the whole world</a></li><li class="h3"><a href="#c-bounded-contexts-as-a-folder-structure">C. Bounded contexts as a folder structure</a></li><li class="h3"><a href="#d-persisting-the-aggregate-as-is">D. Persisting the aggregate as is</a></li><li class="h3"><a href="#e-ddd-in-simple-crud-apps">E. DDD in simple CRUD apps</a></li><li class="h2"><a href="#3-tests-test-behavior-not-implementation">3. Tests: test behavior, not implementation</a></li><li class="h3"><a href="#test-invariants-not-persistence-details">Test invariants, not persistence details</a></li><li class="h3"><a href="#why-test-the-pure-domain">Why test the pure domain</a></li><li class="h3"><a href="#repository-tests-integration">Repository tests (integration)</a></li><li class="h3"><a href="#what-else-is-worth-testing">What else is worth testing</a></li><li class="h2"><a href="#to-be-continued">To be continued</a></li></ol></details></nav><div class="cuerpo"><p>In <a href="/articles/en/posts/20260221.html">part one</a> we laid the foundations: the <strong>ubiquitous language</strong> that gets the group leader and the developer speaking the same language, <strong>bounded contexts</strong> so Medical, Logistics and Command don&#39;t step on each other&#39;s toes, and <strong>aggregates</strong> standing guard at the shelter door. In <a href="/articles/en/posts/20260228.html">part two</a> we connected that core to the outside world: <strong>domain services</strong> for logic that involves several players, <strong>repositories</strong> that keep the domain unaware of the database, the <strong>application layer</strong> as the conductor, and <strong>domain events</strong> that let the whole system react without direct dependencies.</p>
 <p>But three questions are still up in the air. What happens when a single transaction isn&#39;t enough to coordinate a full evacuation? What are the worst mistakes you can make implementing DDD, and how do you avoid them? And how do you prove all those pieces actually work before the horde shows up?</p>
 <p>In this third installment we&#39;ll cover <strong>consistency and Sagas</strong>, the <strong>antipatterns</strong> that do the most damage in production, and <strong>testing</strong> the domain.</p>
 <p><img src="/images/20260306/ddd-parte3-portada.webp" alt="Command center coordinating the evacuation"></p>
-<h2>1. Consistency, transactions and Sagas</h2>
+<h2 id="1-consistency-transactions-and-sagas"><a class="ancla" href="#1-consistency-transactions-and-sagas" aria-label="Link to this section"></a>1. Consistency, transactions and Sagas</h2>
 <p>So far we&#39;ve seen operations that touch a single aggregate: <em>admit a survivor</em>, <em>add supplies</em>, <em>calculate infection risk</em>. Clean, well-scoped operations. But in the middle of a zombie apocalypse we rarely get the luxury of keeping things simple. What happens when a horde surrounds Shelter A and everyone has to move to Shelter B while supplies get redistributed across several sites? What happens when one transaction can&#39;t cover all of that?</p>
-<h3>The golden rule: one aggregate = one transaction</h3>
+<h3 id="the-golden-rule-one-aggregate-one-transaction"><a class="ancla" href="#the-golden-rule-one-aggregate-one-transaction" aria-label="Link to this section"></a>The golden rule: one aggregate = one transaction</h3>
 <p>Aggregates define <strong>transactional boundaries</strong>. When you modify an aggregate, every change inside it happens atomically (all or nothing). But that guarantee <strong>only applies within one aggregate</strong>.</p>
 <p>Take the simplest case: moving a survivor from Shelter A to Shelter B. The operation involves two aggregates:</p>
 <ol>
@@ -123,7 +123,7 @@
 </ol>
 <p>Technically you could wrap both in the same database transaction if they share infrastructure (and we&#39;ll see when that can make sense). But doing it couples aggregates together, which DDD tells you to avoid. And if the shelters live in separate distributed services, there&#39;s simply no transaction that covers both. That said, remember that sometimes you can bend the rules, as long as you&#39;re careful. Otherwise you&#39;ll set off a series of unfortunate events that ends with a horde all around you.</p>
 <p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTE FROM THE CABIN</strong><p><a href="/articles/en/posts/20260221.html">Remember</a> that each aggregate owns its own state and shouldn&#39;t need the other one to confirm its changes. Put them in the same transaction and you&#39;re tying them together: if one fails, it drags the other down with it. That&#39;s exactly what we wanted to avoid when we drew a boundary between them.</p></div></p>
-<h3>Solution 1: Simple local transactions</h3>
+<h3 id="solution-1-simple-local-transactions"><a class="ancla" href="#solution-1-simple-local-transactions" aria-label="Link to this section"></a>Solution 1: Simple local transactions</h3>
 <p>When the operation is simple and the aggregates share a database, you can use a local transaction, carefully:</p>
 <pre><code class="language-typescript">async transferSurvivor(
   fromShelterId: string,
@@ -146,7 +146,7 @@
 }
 </code></pre>
 <p>This brings in coupling we may not want. Still, it works fine when the operation is quick and both shelters sit in the same database. If not, you need something sturdier.</p>
-<h3>Solution 2: Sagas / Process Managers</h3>
+<h3 id="solution-2-sagas-process-managers"><a class="ancla" href="#solution-2-sagas-process-managers" aria-label="Link to this section"></a>Solution 2: Sagas / Process Managers</h3>
 <p><strong>Sagas</strong> are the tool for long-running or distributed operations. The idea is simple: instead of one big transaction wrapping everything, we use a <strong>sequence of small transactions coordinated through events</strong>. And if something fails along the way, compensating actions try to fix the state so the system stays consistent.</p>
 <p>As for where it lives in the code: the Saga is a class in the <strong>application layer</strong>, just like the command handlers we saw in <a href="/articles/en/posts/20260228.html">part two</a>. The difference is that a handler deals with a one-off operation, while the Saga orchestrates a process that can take minutes or hours and span several aggregates. It holds no business rules (those are still the domain&#39;s job). It decides which command to send next based on the events it receives.</p>
 <p>Picture the evacuation of Shelter A: the zombies have broken through the outer perimeter and everyone has to get to Shelter B before it&#39;s too late. The process has several steps:</p>
@@ -195,17 +195,17 @@ sequenceDiagram
 </pre>
 <p>Each step is a local transaction on a single aggregate. The Saga usually keeps its own state (which survivors have been moved, what phase the evacuation is in) so it can decide the next step. It listens for events and reacts with the matching command. When Shelter B can&#39;t reserve any more slots, the evacuation is canceled: the survivors already moved stay in B and the rest stay in A. There&#39;s no going back for the ones who already crossed the wasteland, but the system ends up in a consistent, known state.</p>
 <p><img src="/images/20260306/ddd-parte3-saga.webp" alt="Tactical map showing two shelters connected by an evacuation route (labels in Spanish)"></p>
-<h3>When to use which?</h3>
+<h3 id="when-to-use-which"><a class="ancla" href="#when-to-use-which" aria-label="Link to this section"></a>When to use which?</h3>
 <ul>
 <li><strong>Simple local transaction</strong>: two aggregates in the same database, quick operation.</li>
 <li><strong>Sagas</strong>: long-running operation, multiple aggregates, distributed systems, or you need compensations for partial failures.</li>
 </ul>
 <p>One more important thing: DDD doesn&#39;t always guarantee immediate global consistency. Sometimes the system takes a moment to reach a consistent state, and that&#39;s fine. It&#39;s called <strong>eventual consistency</strong>. Imagine the system waited for every shelter to confirm before starting the evacuation. Meanwhile, the zombies are crossing the perimeter. In real systems (and real apocalypses), eventual consistency is a fair price for keeping the system running.</p>
-<h2>2. Antipatterns and common mistakes</h2>
+<h2 id="2-antipatterns-and-common-mistakes"><a class="ancla" href="#2-antipatterns-and-common-mistakes" aria-label="Link to this section"></a>2. Antipatterns and common mistakes</h2>
 <p>Like everything in software engineering, DDD can be done badly. Very badly. And the worst part is that these mistakes don&#39;t blow up right away. They pile up until the system is so hard to change that any small tweak sets off a chain of surprises. Exactly what you don&#39;t want with a horde at the gates.</p>
 <p><img src="/images/20260306/ddd-parte3-antipatterns.webp" alt="Chaotic shelter"></p>
 <p><em>Antipatterns are the equivalent of survivors walking straight into the storeroom without going past the guard, the access door ignored and supplies scattered all over the floor.</em></p>
-<h3>A. Anemic model: the zombie of code</h3>
+<h3 id="a-anemic-model-the-zombie-of-code"><a class="ancla" href="#a-anemic-model-the-zombie-of-code" aria-label="Link to this section"></a>A. Anemic model: the zombie of code</h3>
 <p>The name says it all. An anemic model looks like a class with business logic, but it&#39;s empty inside: just getters, setters and no rules to protect.</p>
 <pre><code class="language-typescript">// ❌ BAD: Anemic model
 class Shelter {
@@ -278,7 +278,7 @@ class SupplyTransferService {
 }
 </code></pre>
 <p>A quick test to tell whether your domain is anemic: could you replace <code>receiveSupplies()</code> with <code>setSupplies(newList)</code> without losing a single business rule? If the answer is yes, the aggregate is empty inside.</p>
-<h3>B. Giant aggregates: the shelter that holds the whole world</h3>
+<h3 id="b-giant-aggregates-the-shelter-that-holds-the-whole-world"><a class="ancla" href="#b-giant-aggregates-the-shelter-that-holds-the-whole-world" aria-label="Link to this section"></a>B. Giant aggregates: the shelter that holds the whole world</h3>
 <p>The opposite extreme: a single aggregate that hoards the entire domain. The bigger it grows, the slower it is to load and the more likely a change in one area breaks something in a completely different one.</p>
 <pre><code class="language-typescript">// ❌ BAD: One aggregate to rule them all
 class Shelter {
@@ -295,7 +295,7 @@ class Shelter {
 </code></pre>
 <p>Every time someone modifies the <code>Shelter</code>, all that data gets loaded from the database, even if they only need to change the supply level. Concurrency conflicts multiply because every operation locks more data than it needs. And when the doctor wants to add a field to the medical history, the logistics module&#39;s tests break, because they share the same class.</p>
 <p><strong>Solution</strong>: split it into aggregates with clear responsibilities: <code>Shelter</code> (capacity, occupancy), <code>MedicalHistory</code> (patients, treatments), <code>SecuritySystem</code> (alerts, logs). Each one with its own invariants.</p>
-<h3>C. Bounded contexts as a folder structure</h3>
+<h3 id="c-bounded-contexts-as-a-folder-structure"><a class="ancla" href="#c-bounded-contexts-as-a-folder-structure" aria-label="Link to this section"></a>C. Bounded contexts as a folder structure</h3>
 <p>A subtle and very common mistake: creating folders named after contexts but sharing the same data model across all of them.</p>
 <pre><code class="language-text">/contexts
   /logistics
@@ -307,7 +307,7 @@ class Shelter {
 </code></pre>
 <p>If Logistics, Medical and Command share a <code>Survivor</code> class with 50 properties, any change one of them needs affects the other two. There&#39;s no real isolation. It&#39;s coupling dressed up as organization.</p>
 <p><strong>Solution</strong>: each context has its own <code>Survivor</code> model with only the properties it cares about, and they talk to each other through well-defined contracts (events, DTOs, APIs).</p>
-<h3>D. Persisting the aggregate as is</h3>
+<h3 id="d-persisting-the-aggregate-as-is"><a class="ancla" href="#d-persisting-the-aggregate-as-is" aria-label="Link to this section"></a>D. Persisting the aggregate as is</h3>
 <p>Sprinkling ORM decorators straight onto domain classes is the fastest way to make the domain depend on infrastructure, which is the exact opposite of what we want.</p>
 <pre><code class="language-typescript">// ❌ BAD: The domain smells like a database
 class Shelter {
@@ -320,14 +320,14 @@ class Shelter {
 </code></pre>
 <p>If tomorrow you switch ORMs, or decide to store survivors in a MongoDB collection instead of a SQL table, you have to touch the domain. And testing the domain means spinning up the database.</p>
 <p><strong>Solution</strong>: the aggregate stays pure. The repository (in infrastructure) knows how to map between the aggregate&#39;s state and what the database needs. In the next installment we&#39;ll see exactly how to do that mapping without giving up that purity, with the Snapshot pattern.</p>
-<h3>E. DDD in simple CRUD apps</h3>
+<h3 id="e-ddd-in-simple-crud-apps"><a class="ancla" href="#e-ddd-in-simple-crud-apps" aria-label="Link to this section"></a>E. DDD in simple CRUD apps</h3>
 <p>Throwing the whole arsenal (aggregates, bounded contexts, events, sagas) at an app that basically creates, reads, updates and deletes records is a mistake with immediate and lasting consequences. The team takes twice as long to ship anything, the code is ten times more complex than it needs to be, and people learn to hate DDD forever.</p>
 <p>If your system is a form hooked up to a database with no complex business rules, a well-built CRUD is the right answer. DDD shines when there&#39;s <strong>domain complexity</strong>, not technical complexity.</p>
-<h2>3. Tests: test behavior, not implementation</h2>
+<h2 id="3-tests-test-behavior-not-implementation"><a class="ancla" href="#3-tests-test-behavior-not-implementation" aria-label="Link to this section"></a>3. Tests: test behavior, not implementation</h2>
 <p>Here&#39;s one of the quiet payoffs of getting everything above right: a pure domain is <strong>remarkably easy to test</strong>.</p>
 <p>Think of it as the drill the shelter doctor runs before the next horde arrives. He doesn&#39;t wait for the zombies to get in to find out whether the quarantine system works. He tests it under controlled conditions, with no pressure, and if something fails he fixes it before it&#39;s too late. That&#39;s what domain unit tests are: controlled conditions, no database, no external services, no excuses.</p>
 <p><img src="/images/20260306/ddd-parte3-tests.webp" alt="Survivor methodically checking the shelter's locks, alarms and capacity (labels in Spanish)"></p>
-<h3>Test invariants, not persistence details</h3>
+<h3 id="test-invariants-not-persistence-details"><a class="ancla" href="#test-invariants-not-persistence-details" aria-label="Link to this section"></a>Test invariants, not persistence details</h3>
 <p><strong>Invariants</strong> (the rules that can never be broken) are the heart of your tests. It doesn&#39;t matter whether you use SQL or a mud-caked notebook. That&#39;s for the integration tests to worry about. In the domain, test that the business rules hold.</p>
 <pre><code class="language-typescript">import { describe, test, expect } from &quot;vitest&quot;; // or jest, or whatever you use
 
@@ -388,14 +388,14 @@ describe(&quot;InfectionSpreadService - Risk calculation&quot;, () =&gt; {
   });
 });
 </code></pre>
-<h3>Why test the pure domain</h3>
+<h3 id="why-test-the-pure-domain"><a class="ancla" href="#why-test-the-pure-domain" aria-label="Link to this section"></a>Why test the pure domain</h3>
 <ol>
 <li><strong>Fast tests</strong>: no database, no external APIs. Pure unit tests that run in milliseconds.</li>
 <li><strong>Clear tests</strong>: each test checks one specific business rule. If it fails, you know exactly which invariant broke.</li>
 <li><strong>Safe refactoring</strong>: you can change the aggregate&#39;s internals without touching the tests, as long as the invariants hold.</li>
 <li><strong>Living documentation</strong>: anyone reading the tests can see what the domain allows and what it doesn&#39;t.</li>
 </ol>
-<h3>Repository tests (integration)</h3>
+<h3 id="repository-tests-integration"><a class="ancla" href="#repository-tests-integration" aria-label="Link to this section"></a>Repository tests (integration)</h3>
 <p>For repositories you do need integration tests, because they talk to real infrastructure:</p>
 <pre><code class="language-typescript">describe(&quot;PostgreSQLShelterRepository - Integration&quot;, () =&gt; {
   test(&quot;should persist and retrieve a shelter with its survivors&quot;, async () =&gt; {
@@ -413,14 +413,14 @@ describe(&quot;InfectionSpreadService - Risk calculation&quot;, () =&gt; {
 </code></pre>
 <p>These tests are slower and need database setup and teardown, so you write fewer of them. The usual strategy is lots of pure domain tests (fast, no dependencies) and a handful of integration tests (slow, real infrastructure).</p>
 <p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTE FROM THE CABIN</strong><p>You don&#39;t always need to spin up the production database for these tests. You can use an in-memory version (SQLite in-memory, embedded databases like H2 in Java) or a stub repository that keeps aggregates in a plain <code>Map</code>. It&#39;s like rehearsing the evacuation plan on a scale model of the shelter instead of the real thing: faster, safer, and if something goes wrong nobody gets left behind.</p></div></p>
-<h3>What else is worth testing</h3>
+<h3 id="what-else-is-worth-testing"><a class="ancla" href="#what-else-is-worth-testing" aria-label="Link to this section"></a>What else is worth testing</h3>
 <p>The pure domain and the repositories aren&#39;t the only things that deserve attention:</p>
 <p><strong>Application layer handlers</strong>: they don&#39;t check business rules (the domain tests already do that). They check that the orchestration is right: the handler loads the aggregate, calls the right method and persists the result. The repository gets replaced with a mock.</p>
 <p><strong>Domain services</strong>: you test them just like aggregates, with no external dependencies. The <code>InfectionSpreadService</code> from the example above is a typical case: known inputs, expected output, no database or network involved.</p>
 <p><strong>Sagas</strong>: these are the hardest to test because they involve sequences of events and compensations. What you want to check is that the Saga reacts to each event with the right command, and that it emits the right compensation when something fails. You test them by sending events straight to the Saga and checking which commands come out.</p>
 <p><strong>End-to-end tests</strong>: the full flow. In a web app, for example, that goes from the HTTP request all the way to the database. They&#39;re the slowest and the fewest, but they give you the final confidence that the whole system fits together. The equivalent of a full-scale drill with every shelter and every route active.</p>
 <p>We could add examples and go deeper here, but it would practically take a whole article. If you&#39;re interested, though, leave a comment on LinkedIn and we&#39;ll get to it.</p>
-<h2>To be continued</h2>
+<h2 id="to-be-continued"><a class="ancla" href="#to-be-continued" aria-label="Link to this section"></a>To be continued</h2>
 <p>In this third part we saw how to keep things consistent when one transaction isn&#39;t enough, with <strong>Sagas</strong> coordinating distributed operations through events and compensations. We went over the most dangerous <strong>antipatterns</strong>: the anemic model that drains the logic out of the domain, giant aggregates that cram everything in, and bounded contexts that are just folders with fancy names. And we saw how to <strong>test the pure domain</strong> without spinning up any database.</p>
 <p>In the <a href="/articles/en/posts/20260322.html">next installment</a> we&#39;ll tackle the three problems that show up when you try to take this design to production: how to make sure domain events get delivered even if the system fails halfway through, why modifying two aggregates in the same transaction will cause you trouble at scale, and what happens when the domain data is truly private and the repository needs to store it without breaking that privacy. After that, we&#39;ll see the whole system running end to end, with a checklist to tell whether you&#39;re really doing DDD or just organizing folders.</p>
 <p><strong>Other articles in the series</strong></p>
@@ -430,7 +430,7 @@ describe(&quot;InfectionSpreadService - Risk calculation&quot;, () =&gt; {
 <li><a href="/articles/en/posts/20260322.html">Part 4</a>: The Outbox pattern, eventual consistency between aggregates, the Snapshot pattern.</li>
 <li><a href="/articles/en/posts/20260402.html">FAQ</a>: Frequently asked questions.</li>
 </ul>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS CONTINUES IN THE SHELTER</strong><p>If this left you wanting more architecture, <a href="/books/en/ddd-zombie.html" data-umami-event="book-callout" data-umami-event-book="ddd" data-umami-event-lang="en"><strong>Domain-Driven Design in a Zombie Apocalypse</strong></a> tells the whole story: entities, aggregates, bounded contexts, and a shelter that holds up as the project grows. In paperback and on Kindle, with a free sample if you want to look inside first.</p><p>To pick up where this article leaves off, the book has:</p><ul><li>Chapter 11, “Sagas”: the Saga that survives restarts, stuck Sagas and choreography.</li><li>Chapter 12, “Antipatterns and common mistakes”: including going all-in on DDD at once: the day-zero mistake.</li><li>Chapter 13, “Tests”: code samples for every kind of test, contract tests between contexts included.</li></ul></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS CONTINUES IN THE SHELTER</strong><p>If this left you wanting more architecture, <a href="/books/en/ddd-zombie.html" data-umami-event="book-callout" data-umami-event-book="ddd" data-umami-event-lang="en"><strong>Domain-Driven Design in a Zombie Apocalypse</strong></a> tells the whole story: entities, aggregates, bounded contexts, and a shelter that holds up as the project grows. In paperback and on Kindle, with a free sample if you want to look inside first.</p><p>To pick up where this article leaves off, the book has:</p><ul><li>Chapter 11, “Sagas”: the Saga that survives restarts, stuck Sagas and choreography.</li><li>Chapter 12, “Antipatterns and common mistakes”: including going all-in on DDD at once: the day-zero mistake.</li><li>Chapter 13, “Tests”: code samples for every kind of test, contract tests between contexts included.</li></ul></div></div></div>
     </article>
   </main>
   <footer class="pie">

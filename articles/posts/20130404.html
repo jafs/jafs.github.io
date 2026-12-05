@@ -92,10 +92,10 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Java: toString() genérico para todas las clases</h1><p class="fecha-articulo">04-04-2013 · 3 min de lectura</p><p>Gracias a la reflexión en Java podemos acceder a los datos internos de nuestras clases. De esta forma podemos conocer los métodos y atributos declarados, entre otras cosas. Pues bien, hoy vamos a tener un método toString() que nos servirá para cualquier clase y que nos mostrará una cadena del tipo:</p>
+      <h1>Java: toString() genérico para todas las clases</h1><p class="fecha-articulo">04-04-2013 · 3 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#el-codigo">El código</a></li><li class="h2"><a href="#explicacion">Explicación</a></li><li class="h2"><a href="#resultado">Resultado</a></li><li class="h2"><a href="#conclusion">Conclusión</a></li></ol></details></nav><div class="cuerpo"><p>Gracias a la reflexión en Java podemos acceder a los datos internos de nuestras clases. De esta forma podemos conocer los métodos y atributos declarados, entre otras cosas. Pues bien, hoy vamos a tener un método toString() que nos servirá para cualquier clase y que nos mostrará una cadena del tipo:</p>
 <pre><code class="language-text">NombreClase {atributo1-&gt;valor1; atributo2-&gt;valor2; ... atributoN-&gt;valorN}
 </code></pre>
-<h2>El código</h2>
+<h2 id="el-codigo"><a class="ancla" href="#el-codigo" aria-label="Enlace a esta sección"></a>El código</h2>
 <p>Para lo anterior, tan sólo tenemos que tener un método toString() con la forma siguiente en nuestras clases:</p>
 <pre><code class="language-java">import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -156,7 +156,7 @@ public String toString() {
   return objBuilder.toString();
 }
 </code></pre>
-<h2>Explicación</h2>
+<h2 id="explicacion"><a class="ancla" href="#explicacion" aria-label="Enlace a esta sección"></a>Explicación</h2>
 <p>Lo primero de todo es saber de forma muy breve que es la reflexión en Java. De forma totalmente ajena a nosotros, cuando creamos una clase en Java, se crea una instancia de Class para dicha clase. Dicho objeto contiene toda la información de nuestra clase, métodos, atributos, anotaciones, constructores, etc.</p>
 <p>En nuestro caso, lo que queremos saber es el contenido de las variables del objeto actual. Pues bien, veamos el código deteniéndonos en los pasos que más puedan interesar.</p>
 <pre><code class="language-java">  objBuilder.append(getClass().getSimpleName());
@@ -186,7 +186,7 @@ if (null != arCampos) {
 <p>Aquí tenemos la parte principal del método. Lo primero que hacemos con <code>getDeclaredFields()</code> es obtener todos los atributos de la clase.
 Posteriormente recorremos los atributos recibidos hay primero verificamos que no sean una constante y para ello utilizamos <code>Modifier.isFinal()</code>, en el caso de que sean una constante, omitiremos tanto los valores primitivos, como las cadenas. Pero el resto serán mostrados ya que el contenido de dichos objetos constantes puede variar.
 Cuando el atributo pase nuestro filtro, lo que haremos es obtener su nombre y obtener su valor de toString() por defecto. Para obtener el valor de un campo lo que hacemos es llamar a los métodos <code>get()</code>, <code>getString()</code>, <code>getInt()</code>, etc, pasando la instancia del objeto actual.</p>
-<h2>Resultado</h2>
+<h2 id="resultado"><a class="ancla" href="#resultado" aria-label="Enlace a esta sección"></a>Resultado</h2>
 <p>Tenemos dos clases, padre e hija cuyo código os mostramos a continuación. Ambas heredan de una clase ToString que contiene el método anterior.</p>
 <pre><code class="language-java">public class Padre extends ToString {
   private int id;
@@ -209,10 +209,10 @@ public class Hija extends ToString {
   Resultado:
   Padre {id-&gt;123; nombre-&gt;MiClase; objHija-&gt;Hija {flotante-&gt;12.34}}
 </code></pre>
-<h2>Conclusión</h2>
+<h2 id="conclusion"><a class="ancla" href="#conclusion" aria-label="Enlace a esta sección"></a>Conclusión</h2>
 <p>Gracias a la reflexión hemos conseguido que cuando hagamos un toString() obtengamos cadenas con un formato parecido al que nos ofrece PHP. Si no queremos repetir código, lo cual no es deseable, lo mejor será crear una clase de la que hereden aquellas clases que queramos que implementen esta funcionalidad. El único problema es la herencia simple de Java, por lo que las clases que ya hereden de otra no podrán heredar de la que hayamos creado.</p>
 <p>Todas las posibles actualizaciones de código las podréis seguir en <a href="https://gist.github.com/jafs/5298970">GitHub</a>.</p>
-
+</div></div>
     </article>
   </main>
   <footer class="pie">

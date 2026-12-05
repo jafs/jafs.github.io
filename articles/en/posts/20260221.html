@@ -99,12 +99,12 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>DDD in a Zombie Apocalypse. Part 1</h1><p class="fecha-articulo">2026-02-22 · 13 min read · <a href="/articles/posts/20260221.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><p>Picture this: we&#39;re in the middle of a zombie apocalypse. Your group of survivors has holed up in an old abandoned power plant, and things are bad. Someone has to manage shelters, coordinate supply runs, keep infections in check and make calls that can mean life or death. So you decide to build a system to help with all of it.</p>
+      <h1>DDD in a Zombie Apocalypse. Part 1</h1><p class="fecha-articulo">2026-02-22 · 13 min read · <a href="/articles/posts/20260221.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><div class="con-indice"><nav class="indice" aria-label="Table of contents"><details><summary>contents</summary><ol><li class="h2"><a href="#why-ddd-in-a-zombie-apocalypse">Why DDD in a zombie apocalypse?</a></li><li class="h2"><a href="#1-ubiquitous-language">1. Ubiquitous language</a></li><li class="h3"><a href="#what-happens-if-we-skip-the-ubiquitous-language">What happens if we skip the ubiquitous language?</a></li><li class="h3"><a href="#in-practice">In practice</a></li><li class="h2"><a href="#2-bounded-contexts">2. Bounded contexts</a></li><li class="h3"><a href="#divide-and-conquer">Divide and conquer</a></li><li class="h3"><a href="#communication-between-contexts">Communication between contexts</a></li><li class="h2"><a href="#3-entities-and-value-objects">3. Entities and value objects</a></li><li class="h3"><a href="#entity-what-matters-is-who-it-is">Entity: what matters is WHO it is</a></li><li class="h3"><a href="#value-object-what-matters-is-what-it-is">Value object: what matters is WHAT it is</a></li><li class="h3"><a href="#why-does-the-distinction-matter">Why does the distinction matter?</a></li><li class="h2"><a href="#4-aggregates-the-keeper-of-the-rules">4. Aggregates: the keeper of the rules</a></li><li class="h3"><a href="#what-s-an-aggregate">What&#39;s an aggregate?</a></li><li class="h3"><a href="#why-do-we-need-this">Why do we need this?</a></li><li class="h3"><a href="#the-shelter-as-an-aggregate">The shelter as an aggregate</a></li><li class="h3"><a href="#key-points-of-the-aggregate">Key points of the aggregate</a></li><li class="h2"><a href="#to-be-continued">To be continued</a></li></ol></details></nav><div class="cuerpo"><p>Picture this: we&#39;re in the middle of a zombie apocalypse. Your group of survivors has holed up in an old abandoned power plant, and things are bad. Someone has to manage shelters, coordinate supply runs, keep infections in check and make calls that can mean life or death. So you decide to build a system to help with all of it.</p>
 <p>Months later the system works, but there&#39;s a problem. Every time the group leader (our &quot;domain expert&quot;) asks for a change, you and your team get lost in translation. The leader talks about &quot;quarantined survivors&quot; and you think <code>user.status = 3</code>. The leader says &quot;shelter at critical capacity&quot; and you see <code>shelter.count &gt;= shelter.max</code>. The code works, but nobody really understands what it does without opening every file and untangling the logic. And in a zombie apocalypse, wasting time trying to figure out the code can get you killed.</p>
 <p>This is exactly the kind of problem <strong>Domain-Driven Design</strong> set out to solve. And no, <strong>DDD isn&#39;t an architecture</strong>, or a magic framework you install with npm. It&#39;s a way of building software that proposes something radical and obvious at the same time: the code should be a faithful mirror of how things work in the real world of the business (or, in our case, of the apocalypse).</p>
 <p><strong>Eric Evans</strong> laid out the idea in 2003 in his book <a href="https://amzn.to/4kT4iaG">Domain-Driven Design: Tackling Complexity in the Heart of Software</a>. More than two decades later, the premise is as strong as ever: if the survivor leader and the developer both look at the system&#39;s model, they should see the same thing. Same concepts, same words, same rules.</p>
 <p>Sounds simple? It is. Easy to pull off? Not at all. But when it works, the difference is huge: the code stops being an incomprehensible black box and becomes a living picture of the domain.</p>
-<h2>Why DDD in a zombie apocalypse?</h2>
+<h2 id="why-ddd-in-a-zombie-apocalypse"><a class="ancla" href="#why-ddd-in-a-zombie-apocalypse" aria-label="Link to this section"></a>Why DDD in a zombie apocalypse?</h2>
 <p>Our survival domain has everything a good DDD model needs:</p>
 <ul>
 <li><strong>Clear actors</strong>: Survivors, Shelters, Supplies, the Infected</li>
@@ -115,7 +115,7 @@
 <p>If the code speaks the same language as the apocalypse, decisions get faster and less dangerous. If instead we have <code>User.status = 2</code> where there should be <code>Survivor.infect()</code>, somebody&#39;s going to get bitten because they didn&#39;t know what that &quot;2&quot; did.</p>
 <p>Now that we understand the problem, let&#39;s see what tools DDD gives us to fix it.</p>
 <p><img src="/images/ddd-ciudad.webp" alt="Post-apocalyptic city"></p>
-<h2>1. Ubiquitous language</h2>
+<h2 id="1-ubiquitous-language"><a class="ancla" href="#1-ubiquitous-language" aria-label="Link to this section"></a>1. Ubiquitous language</h2>
 <p>The first pillar of DDD is setting up a <strong>shared language</strong> between everyone on the project. And by shared I mean that the words the survivor leader uses to describe how the shelter is run have to be exactly the same ones that show up in the code, the tests, the docs and the team meetings.</p>
 <p>Why does this matter so much? Let&#39;s take a concrete example from the apocalypse.</p>
 <p>Say the group leader tells you: &quot;When a survivor shows signs of infection, they go into quarantine immediately until a doctor checks them.&quot; If you, the developer, translate that in your head into <code>user.status = 2</code> and <code>user.quarantine = true</code>, what happens three months later when another developer has to change that logic? They&#39;ll have to do some code archaeology just to figure out what <code>status = 2</code> means.</p>
@@ -125,10 +125,10 @@
 <li>We don&#39;t have a <code>setHealth(value)</code> method, we have <code>takeInjury()</code>, <code>heal()</code> or <code>applyBandage()</code>. Anyone gets what they do without opening the docs.</li>
 <li>There&#39;s no <code>status = 5</code>, there&#39;s a <code>quarantine()</code> method that does exactly what it says.</li>
 </ul>
-<h3>What happens if we skip the ubiquitous language?</h3>
+<h3 id="what-happens-if-we-skip-the-ubiquitous-language"><a class="ancla" href="#what-happens-if-we-skip-the-ubiquitous-language" aria-label="Link to this section"></a>What happens if we skip the ubiquitous language?</h3>
 <p>The direct result is <strong>lost domain knowledge</strong>. The code turns cryptic, full of abbreviations and abstractions only the original developer understands. When that person leaves (or worse, turns into a zombie), what they knew goes with them.</p>
 <p>On top of that, every conversation with the business team becomes an exercise in simultaneous interpretation: they talk about &quot;emergency resupply&quot; and you think <code>supply.priority = 1</code>. They say &quot;safe route&quot; and you see <code>route.safe = true</code>. It&#39;s exhausting and, worst of all, an easy way to misunderstand each other.</p>
-<h3>In practice</h3>
+<h3 id="in-practice"><a class="ancla" href="#in-practice" aria-label="Link to this section"></a>In practice</h3>
 <p>If the group leader mentions &quot;quarantine&quot; in a spec, the code will have a class or concept called <code>Quarantine</code>, not <code>IsolationZone</code> or <code>StatusType2</code>. If they talk about &quot;critical supplies&quot;, the code will have <code>CriticalSupplies</code>, not <code>ImportantSupplies</code>.</p>
 <p>This shared language becomes the project&#39;s living dictionary. And it should be written down: a simple glossary defining the key domain terms can save your team hours of confusion.</p>
 <p><img src="/images/ddd-lenguaje-ubicuo.webp" alt="The leader and the developer speak the same language (labels in Spanish)"></p>
@@ -142,7 +142,7 @@ user.quarantine = true;
 survivor.quarantine();
 </code></pre>
 <p>In the first case, what does <code>status = 2</code> mean? Is there a <code>status = 1</code>? A <code>status = 3</code>? Who knows what each number implies? In the second case the intent is crystal clear. And if later on quarantine also means locking the survivor out of the mess hall or notifying the doctor, where does that logic go? In the <code>quarantine()</code> method, of course. The code organizes itself when the language is right.</p>
-<h2>2. Bounded contexts</h2>
+<h2 id="2-bounded-contexts"><a class="ancla" href="#2-bounded-contexts" aria-label="Link to this section"></a>2. Bounded contexts</h2>
 <p>Here comes one of the most powerful ideas in DDD, and also one of the most misunderstood. A <strong>bounded context</strong> is basically a boundary inside which a specific model makes sense and holds together.</p>
 <p>Why do we need it? Because in large systems the same word can mean completely different things depending on who&#39;s using it. That isn&#39;t a mistake, it&#39;s just how things are.</p>
 <p>Let&#39;s take an example from the apocalypse: the word <strong>&quot;Survivor&quot;</strong>.</p>
@@ -152,7 +152,7 @@ survivor.quarantine();
 <li>For the <strong>Command</strong> team, it&#39;s a unit with specific skills that can be assigned to shelters or missions. They care about combat experience or technical know-how.</li>
 </ul>
 <p>See the problem? If we try to cram all of that into a single <code>Survivor</code> class, we&#39;ll end up with a 50-property monster where half the fields make no sense in any given context. Even worse, when Logistics wants to change how carrying capacity is calculated, they could accidentally break something in Medical.</p>
-<h3>Divide and conquer</h3>
+<h3 id="divide-and-conquer"><a class="ancla" href="#divide-and-conquer" aria-label="Link to this section"></a>Divide and conquer</h3>
 <p>The fix is to split our system into <strong>bounded contexts</strong>, each with its own model:</p>
 <h4>Logistics context</h4>
 <ul>
@@ -178,7 +178,7 @@ survivor.quarantine();
 <p>Inside each context, the model and the language are consistent and focused. No &quot;extra&quot; properties, no responsibilities that don&#39;t belong there.</p>
 <p><img src="/images/ddd-bounded-contexts.webp" alt="The three bounded contexts of our apocalypse"></p>
 <p><em>In the image above you can see the three bounded contexts of our apocalypse: logistics, medical and command.</em></p>
-<h3>Communication between contexts</h3>
+<h3 id="communication-between-contexts"><a class="ancla" href="#communication-between-contexts" aria-label="Link to this section"></a>Communication between contexts</h3>
 <p>Of course, these contexts don&#39;t live in isolation. When Medical detects an outbreak, Command needs to know so it can trigger an evacuation. When Logistics updates a shelter&#39;s stock, Command has to find out whether there&#39;s a critical shortage.</p>
 <p>Contexts talk to each other through <strong>well-defined contracts</strong>:</p>
 <ul>
@@ -189,9 +189,9 @@ survivor.quarantine();
 <p>For example, when Medical publishes the <code>OutbreakDetected</code> event, Command doesn&#39;t need the internal medical details. It only gets what it cares about: which shelter is affected and how many people are at risk.</p>
 <p><img src="/images/ddd-context-communications.webp" alt="Communication diagram between Medical, Logistics and Command (labels in Spanish)"></p>
 <p><em>Communication diagram between Medical, Logistics and Command</em></p>
-<h2>3. Entities and value objects</h2>
+<h2 id="3-entities-and-value-objects"><a class="ancla" href="#3-entities-and-value-objects" aria-label="Link to this section"></a>3. Entities and value objects</h2>
 <p>One of the most important distinctions in DDD is the difference between something that &quot;is&quot; and something that &quot;has&quot;. Sounds philosophical, but it has very practical consequences for how we design our code.</p>
-<h3>Entity: what matters is WHO it is</h3>
+<h3 id="entity-what-matters-is-who-it-is"><a class="ancla" href="#entity-what-matters-is-who-it-is" aria-label="Link to this section"></a>Entity: what matters is WHO it is</h3>
 <p>An <strong>entity</strong> is something with a <strong>unique identity that carries on over time</strong>, no matter how its attributes change.</p>
 <p>Take a survivor named Gema. When Gema arrives at the shelter, she has 100 health points and isn&#39;t infected. Over the following days Gema gets wounded (now she&#39;s at 80), then she&#39;s patched up (back to 95), then she catches a mild infection... her state keeps changing. But the whole time we&#39;re still talking about <strong>Gema</strong>, the same survivor. Her identity stays put even though her attributes don&#39;t.</p>
 <p>That&#39;s an entity. What matters is <strong>who it is</strong>, not <strong>what shape it&#39;s in</strong>.</p>
@@ -236,7 +236,7 @@ const anotherPerson = new Survivor(&quot;survivor-2&quot;, &quot;Gema&quot;, 95)
 // Same name and same health, but NOT the same person
 console.log(gema.equals(anotherPerson)); // false → different ID
 </code></pre>
-<h3>Value object: what matters is WHAT it is</h3>
+<h3 id="value-object-what-matters-is-what-it-is"><a class="ancla" href="#value-object-what-matters-is-what-it-is" aria-label="Link to this section"></a>Value object: what matters is WHAT it is</h3>
 <p>A <strong>value object</strong> is something defined entirely by its attributes. It has no identity of its own, it just <strong>represents a value</strong>.</p>
 <p>Think about the coordinates of a supply point: <code>{ lat: 40.4168, lon: -3.7038 }</code>. Those coordinates aren&#39;t anybody or anything. They&#39;re just a value that describes a location. If tomorrow you have another position with exactly the same latitude and longitude, it&#39;s <strong>the same coordinate</strong>, no matter who uses it or when it was created.</p>
 <p>What value objects look like:</p>
@@ -276,7 +276,7 @@ const point2 = new Coordinates(41.3851, 2.1734); // New object
 console.log(point1.equals(point2)); // false
 console.log(point1.equals(new Coordinates(40.4168, -3.7038))); // true
 </code></pre>
-<h3>Why does the distinction matter?</h3>
+<h3 id="why-does-the-distinction-matter"><a class="ancla" href="#why-does-the-distinction-matter" aria-label="Link to this section"></a>Why does the distinction matter?</h3>
 <p>Mix up entities and value objects and you can make some serious mistakes:</p>
 <ul>
 <li><strong>Treating an entity like a value object</strong>: if you compare two survivors only by their current health, you could decide they&#39;re the same person. Disaster.</li>
@@ -284,12 +284,12 @@ console.log(point1.equals(new Coordinates(40.4168, -3.7038))); // true
 </ul>
 <p>The simple rule: if &quot;is it the same one?&quot; gets answered with an ID, it&#39;s an entity. If it gets answered by comparing values, it&#39;s a value object.</p>
 <p><img src="/images/ddd-entidades.webp" alt="Entity vs value object (labels in Spanish)"></p>
-<h2>4. Aggregates: the keeper of the rules</h2>
+<h2 id="4-aggregates-the-keeper-of-the-rules"><a class="ancla" href="#4-aggregates-the-keeper-of-the-rules" aria-label="Link to this section"></a>4. Aggregates: the keeper of the rules</h2>
 <p>Now we get to one of the most powerful concepts in DDD: <strong>aggregates</strong>. If you&#39;ve made it this far thinking &quot;fine, I&#39;ve got entities and value objects, what else do I need?&quot;, brace yourself, because aggregates are what really keep your domain in one piece.</p>
-<h3>What&#39;s an aggregate?</h3>
+<h3 id="what-s-an-aggregate"><a class="ancla" href="#what-s-an-aggregate" aria-label="Link to this section"></a>What&#39;s an aggregate?</h3>
 <p>An <strong>aggregate</strong> is a group of entities and value objects treated as a single unit when changes are made. Inside that group there&#39;s an <strong>aggregate root</strong>, which is the only door you&#39;re allowed to use to change anything inside the aggregate.</p>
 <p>Think of it as a shelter with a single guarded entrance. Nobody gets in or out without going through that door. Nobody changes anything inside without the guard&#39;s say-so. That guard is the aggregate root.</p>
-<h3>Why do we need this?</h3>
+<h3 id="why-do-we-need-this"><a class="ancla" href="#why-do-we-need-this" aria-label="Link to this section"></a>Why do we need this?</h3>
 <p>In our zombie apocalypse, say we have a shelter with these critical rules:</p>
 <ol>
 <li><strong>Maximum capacity</strong>: a shelter can only hold a limited number of survivors (otherwise the air or the food runs out, or people simply don&#39;t fit).</li>
@@ -297,7 +297,7 @@ console.log(point1.equals(new Coordinates(40.4168, -3.7038))); // true
 <li><strong>Supply management</strong>: the shelter&#39;s supplies have to be controlled and accounted for.</li>
 </ol>
 <p>If we let any part of the code change the survivor list or the supplies directly, who makes sure these rules hold? Nobody. And as soon as someone adds a survivor without checking capacity, or hands out supplies with no control, chaos is guaranteed.</p>
-<h3>The shelter as an aggregate</h3>
+<h3 id="the-shelter-as-an-aggregate"><a class="ancla" href="#the-shelter-as-an-aggregate" aria-label="Link to this section"></a>The shelter as an aggregate</h3>
 <p>We&#39;re going to model <code>Shelter</code> as the <strong>aggregate root</strong>. Everything that happens to that shelter&#39;s survivors and supplies has to go through it:</p>
 <ul>
 <li>✅ The root (<code>Shelter</code>) exposes methods that check the invariants before making changes</li>
@@ -413,7 +413,7 @@ console.log(electricShelter.getSupplies());
 // [Supply: { &quot;name&quot;: &quot;bandages&quot;, &quot;amount&quot;: 17 }]
 // Notice there aren&#39;t two &quot;bandages&quot; entries, they&#39;ve been merged
 </code></pre>
-<h3>Key points of the aggregate</h3>
+<h3 id="key-points-of-the-aggregate"><a class="ancla" href="#key-points-of-the-aggregate" aria-label="Link to this section"></a>Key points of the aggregate</h3>
 <p>Look at what makes this code a good aggregate:</p>
 <ol>
 <li><p><strong>Private state</strong>: the <code>survivors</code> and <code>supplies</code> arrays are private. There&#39;s no way to change them from outside without going through the root&#39;s methods.</p>
@@ -433,7 +433,7 @@ console.log(electricShelter.getSupplies());
 <p>And if we bring it into the physical world of the apocalypse, the analogy fits perfectly:</p>
 <p><img src="/images/ddd-agregado.webp" alt="The shelter as an aggregate: the guard decides who gets in (labels in Spanish)"></p>
 <p>The fighter at the door is the aggregate root. It doesn&#39;t matter who&#39;s trying to get in or how urgent things are: if the shelter is full, nobody gets in. The invariants always hold. And when the truck shows up with supplies, it goes through him too before the boxes make it inside.</p>
-<h2>To be continued</h2>
+<h2 id="to-be-continued"><a class="ancla" href="#to-be-continued" aria-label="Link to this section"></a>To be continued</h2>
 <p>In this first part we&#39;ve laid the foundations of DDD: the <strong>ubiquitous language</strong> that gets rid of mental translation, <strong>bounded contexts</strong> that split the system along sensible lines, <strong>entities and value objects</strong> that model identity and value, and <strong>aggregates</strong> that protect the domain&#39;s invariants.</p>
 <p>In <a href="/articles/en/posts/20260228.html">part two</a> we&#39;ll see how to connect all this to the outside world: <strong>domain services</strong>, <strong>events</strong>, <strong>repositories</strong> and the <strong>application layer</strong>. We&#39;ll also look at the most common antipatterns and when DDD makes sense (and when it doesn&#39;t).</p>
 <p><strong>More articles in the series</strong></p>
@@ -443,7 +443,7 @@ console.log(electricShelter.getSupplies());
 <li><a href="/articles/en/posts/20260322.html">Part 4</a>: The Outbox pattern, eventual consistency between aggregates and the Snapshot pattern.</li>
 <li><a href="/articles/en/posts/20260402.html">FAQ</a>: Frequently asked questions.</li>
 </ul>
-<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS CONTINUES IN THE SHELTER</strong><p>If this left you wanting more architecture, <a href="/books/en/ddd-zombie.html" data-umami-event="book-callout" data-umami-event-book="ddd" data-umami-event-lang="en"><strong>Domain-Driven Design in a Zombie Apocalypse</strong></a> tells the whole story: entities, aggregates, bounded contexts, and a shelter that holds up as the project grows. In paperback and on Kindle, with a free sample if you want to look inside first.</p><p>To pick up where this article leaves off, the book has:</p><ul><li>Chapter 3, “Context map”: who's upstream and who's downstream, the ways contexts relate and the full map of the shelter.</li><li>Chapter 5, “Aggregates”: factories for complex construction, where the logic lives and when an entity with a list is enough.</li></ul></div>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS CONTINUES IN THE SHELTER</strong><p>If this left you wanting more architecture, <a href="/books/en/ddd-zombie.html" data-umami-event="book-callout" data-umami-event-book="ddd" data-umami-event-lang="en"><strong>Domain-Driven Design in a Zombie Apocalypse</strong></a> tells the whole story: entities, aggregates, bounded contexts, and a shelter that holds up as the project grows. In paperback and on Kindle, with a free sample if you want to look inside first.</p><p>To pick up where this article leaves off, the book has:</p><ul><li>Chapter 3, “Context map”: who's upstream and who's downstream, the ways contexts relate and the full map of the shelter.</li><li>Chapter 5, “Aggregates”: factories for complex construction, where the logic lives and when an entity with a list is enough.</li></ul></div></div></div>
     </article>
   </main>
   <footer class="pie">

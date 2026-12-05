@@ -15,7 +15,34 @@ document.addEventListener('DOMContentLoaded', function(){
   barrasDeCodigo();
   progresoDeLectura();
   filtroPorTema();
+  maquinaDeEscribir();
 });
+
+// Máquina de escribir de la portada ([data-frases], de src/index.md): deja la primera frase un rato,
+// la borra y escribe la siguiente, en bucle, a un ritmo algo irregular. Con reducción de movimiento,
+// o con una sola frase, se queda la primera fija.
+function maquinaDeEscribir() {
+  var el = document.querySelector('[data-frases]');
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var frases;
+  try { frases = JSON.parse(el.getAttribute('data-frases')); } catch (e) { return; }
+  if (!frases || frases.length < 2) return;
+  var i = 0, n = frases[0].length, borrando = true;
+  function paso() {
+    if (borrando) {
+      el.textContent = frases[i].slice(0, --n);
+      if (n > 0) return setTimeout(paso, 30);
+      borrando = false;
+      i = (i + 1) % frases.length;
+      return setTimeout(paso, 400);
+    }
+    el.textContent = frases[i].slice(0, ++n);
+    if (n < frases[i].length) return setTimeout(paso, 50 + Math.random() * 80);
+    borrando = true;
+    setTimeout(paso, 2200);
+  }
+  setTimeout(paso, 2200);
+}
 
 // Filtro por tema del índice de artículos (scripts/build/topics.js): muestra solo las entradas del
 // tema elegido, oculta los años que se quedan vacíos (en la lista y en el árbol) y deja el tema en la

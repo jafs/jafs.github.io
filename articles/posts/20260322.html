@@ -79,7 +79,8 @@
 </head>
 <body>
 <div class="crt"><div class="envoltorio">
-  <header class="cabecera">
+  <a href="#contenido" class="saltar">[ saltar al contenido ]</a>
+<header class="cabecera">
   <a href="/" class="marca" title="José Antonio Fuentes Santiago" aria-label="José Antonio Fuentes Santiago, inicio">
     <img src="/images/logo-mini.webp" alt="" width="40" height="40" />
     <span><span class="marca-nombre">JAFS</span><span class="marca-sub">José Antonio Fuentes Santiago</span></span>
@@ -98,7 +99,7 @@
   </div>
 </header>
 
-  <main>
+  <main id="contenido">
     <article class="articulo prose caja">
       <h1>DDD en un apocalipsis zombi. Parte 4</h1><p class="fecha-articulo">22-03-2026</p><p>En las tres entregas anteriores construimos los cimientos del refugio: el <a href="/articles/posts/20260221.html">lenguaje ubicuo y los Bounded Contexts</a> que hacen que todos hablen el mismo idioma, los <a href="/articles/posts/20260228.html">Servicios de Dominio, Repositorios, capa de Aplicación y Eventos de Dominio</a> que conectan el núcleo con el exterior, y las <a href="/articles/posts/20260306.html">Sagas, antipatrones y tests</a> que mantienen la integridad cuando las cosas se complican.</p>
 <p>La noche del día 94 descubrimos a las malas, si todo lo aprendido nos había servido. Una horda más grande de lo habitual obligó a una evacuación urgente del Refugio 3 hacia el Refugio 7. El sistema procesó las órdenes, los registros parecían correctos, pero el contexto de Sanidad nunca recibió los avisos: tres supervivientes con heridas abiertas pasaron la noche sin revisión médica. Por la mañana, uno de ellos había infectado a su compañero de litera y hubo que cerrar toda la sala para contener el brote. El código era correcto. La infraestructura, no.</p>

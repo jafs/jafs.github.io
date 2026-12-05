@@ -70,7 +70,8 @@
 </head>
 <body>
 <div class="crt"><div class="envoltorio">
-  <header class="cabecera">
+  <a href="#contenido" class="saltar">[ saltar al contenido ]</a>
+<header class="cabecera">
   <a href="/" class="marca" title="José Antonio Fuentes Santiago" aria-label="José Antonio Fuentes Santiago, inicio">
     <img src="/images/logo-mini.webp" alt="" width="40" height="40" />
     <span><span class="marca-nombre">JAFS</span><span class="marca-sub">José Antonio Fuentes Santiago</span></span>
@@ -89,7 +90,7 @@
   </div>
 </header>
 
-  <main>
+  <main id="contenido">
     <article class="articulo prose caja">
       <h1>DDD en un apocalipsis zombi. Parte 1</h1><p class="fecha-articulo">22-02-2026</p><p>Imaginemos que estamos en pleno apocalipsis zombi. Tu grupo de supervivientes ha encontrado refugio en una vieja central eléctrica abandonada, pero la situación es crítica: hay que gestionar refugios, coordinar reabastecimientos, controlar infecciones y tomar decisiones que pueden significar vida o muerte. Decides crear un sistema para ayudar a gestionar todo esto.</p>
 <p>Meses después, el sistema funciona, pero hay un problema: cada vez que el líder del grupo (nuestro &quot;experto de negocio&quot;) pide un cambio, tú y tu equipo os perdéis en traducciones. Él habla de &quot;supervivientes en cuarentena&quot;, tú piensas en <code>user.status = 3</code>. Él menciona &quot;refugio en capacidad crítica&quot;, tú ves <code>shelter.count &gt;= shelter.max</code>. El código funciona, pero nadie entiende realmente qué hace sin abrir cada archivo y desentrañar la lógica. Y en un apocalipsis zombi, perder tiempo tratando de entender el código puede costarte la vida.</p>

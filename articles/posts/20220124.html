@@ -78,7 +78,8 @@ table td:first-child {
 </head>
 <body>
 <div class="crt"><div class="envoltorio">
-  <header class="cabecera">
+  <a href="#contenido" class="saltar">[ saltar al contenido ]</a>
+<header class="cabecera">
   <a href="/" class="marca" title="José Antonio Fuentes Santiago" aria-label="José Antonio Fuentes Santiago, inicio">
     <img src="/images/logo-mini.webp" alt="" width="40" height="40" />
     <span><span class="marca-nombre">JAFS</span><span class="marca-sub">José Antonio Fuentes Santiago</span></span>
@@ -97,7 +98,7 @@ table td:first-child {
   </div>
 </header>
 
-  <main>
+  <main id="contenido">
     <article class="articulo prose caja">
       <h1>Principios SOLID. Capítulo I: Interface-Segregation Principle</h1><p class="fecha-articulo">24-01-2022</p><p>Si en el capítulo anterior vimos como una mala herencia puede provocar que haya clases con métodos que no deberían implementar, para este cuarto principio tenemos un ejemplo muy parecido, pero con el caso de las interfaces.</p>
 <p>Su nacimiento se remonta a los tiempos en los que Robert C. Martin trabajaba en la empresa Xerox. Dicha empresa había creado un software que llevaba a cabo la mayor parte de tareas que puede llevar a cabo un sistema de impresión. El problema es que había una sola clase que hacía todo el trabajo, algo que ya también incumplía varios de los principios que hemos visto (como el Principio de Responsabilidad Única). Pues bien, tras ver como cada cambio implicaba cada un mayor tiempo de desarrollo, se optó por crear varias interfaces que acotaran las tareas: grapado, envío de fax, impresión, etc. Y de ahí salió la definición del Principio de Segregación de Interfaces:</p>

@@ -78,6 +78,9 @@ h1, h2, h3 { margin: 0; font-weight: 600; color: var(--fosforo-vivo); letter-spa
 .cabecera-caja h2 { font-size: 15px; }
 
 /* ---------------------------------------------------------------- cabecera */
+/* Enlace para saltar la cabecera con el teclado: fuera de la pantalla hasta que recibe el foco. */
+.saltar { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 6px 12px; background: var(--fondo); color: var(--fosforo-vivo); border: 1px solid var(--fosforo-vivo); box-shadow: 0 0 12px rgba(124, 240, 135, .35); transform: translateY(-200%); }
+.saltar:focus { transform: none; text-decoration: none; }
 .cabecera { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--linea); }
 .marca { display: flex; align-items: center; gap: 10px; color: inherit; }
 .marca:hover { text-decoration: none; }

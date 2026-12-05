@@ -70,7 +70,8 @@
 </head>
 <body>
 <div class="crt"><div class="envoltorio">
-  <header class="cabecera">
+  <a href="#contenido" class="saltar">[ saltar al contenido ]</a>
+<header class="cabecera">
   <a href="/" class="marca" title="José Antonio Fuentes Santiago" aria-label="José Antonio Fuentes Santiago, inicio">
     <img src="/images/logo-mini.webp" alt="" width="40" height="40" />
     <span><span class="marca-nombre">JAFS</span><span class="marca-sub">José Antonio Fuentes Santiago</span></span>
@@ -89,7 +90,7 @@
   </div>
 </header>
 
-  <main>
+  <main id="contenido">
     <article class="articulo prose caja">
       <h1>Iteradores en JavaScript. Parte 1. Symbol.iterator</h1><p class="fecha-articulo">26-12-2021</p><p>En ocasiones tenemos algún tipo de lista de la que queremos recorrer su elementos de uno en uno. Para este menester vienen a ayudarnos nuestros amigos los iteradores. Y es que en JavaScript podemos hacer que cualquier objeto funcione como un iterador, de forma que podemos ir moviéndonos uno a uno por los elementos que lo componen.</p>
 <p>Lo primero de todo es definir como es la estructura de un iterador en JavaScript, y es que es tan simple, como un objeto que tiene definido un método next() y devuelve un objeto con dos atributos:</p>

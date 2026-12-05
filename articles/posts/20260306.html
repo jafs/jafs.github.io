@@ -79,7 +79,8 @@
 </head>
 <body>
 <div class="crt"><div class="envoltorio">
-  <header class="cabecera">
+  <a href="#contenido" class="saltar">[ saltar al contenido ]</a>
+<header class="cabecera">
   <a href="/" class="marca" title="José Antonio Fuentes Santiago" aria-label="José Antonio Fuentes Santiago, inicio">
     <img src="/images/logo-mini.webp" alt="" width="40" height="40" />
     <span><span class="marca-nombre">JAFS</span><span class="marca-sub">José Antonio Fuentes Santiago</span></span>
@@ -98,7 +99,7 @@
   </div>
 </header>
 
-  <main>
+  <main id="contenido">
     <article class="articulo prose caja">
       <h1>DDD en un apocalipsis zombi. Parte 3</h1><p class="fecha-articulo">06-03-2026</p><p>En la <a href="/articles/posts/20260221.html">primera parte</a> establecimos los cimientos: el <strong>lenguaje ubicuo</strong> que hace que la líder del grupo y el desarrollador hablen el mismo idioma, los <strong>Bounded Contexts</strong> para que Sanidad, Logística y Comando no se pisen entre sí, y los <strong>Agregados</strong> que actúan como guardián en la puerta del refugio. En la <a href="/articles/posts/20260228.html">segunda parte</a> conectamos ese núcleo con el exterior: <strong>Servicios de Dominio</strong> para lógica que involucra a varios actores, <strong>Repositorios</strong> que mantienen el dominio ajeno a la base de datos, la <strong>capa de Aplicación</strong> como directora de orquesta y los <strong>Eventos de Dominio</strong> que permiten que todo el sistema reaccione sin dependencias directas.</p>
 <p>Pero hay tres preguntas que todavía están en el aire: ¿qué pasa cuando una sola transacción no basta para coordinar una evacuación completa? ¿Cuáles son los errores más graves que puedes cometer implementando DDD, y cómo los evitas? ¿Y cómo pruebas que todas esas piezas funcionan de verdad antes de que llegue la horda?</p>

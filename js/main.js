@@ -13,7 +13,32 @@ document.addEventListener('DOMContentLoaded', function(){
   visorDeImagenes();
   indiceDelArticulo();
   barrasDeCodigo();
+  progresoDeLectura();
 });
+
+// Barra de progreso de lectura, solo en los artículos: se llena desde que empieza el texto
+// hasta que el final del artículo llega al pie de la pantalla.
+function progresoDeLectura() {
+  var articulo = document.querySelector('.articulo');
+  if (!articulo || !articulo.querySelector('.fecha-articulo')) return;
+  var barra = document.createElement('div');
+  barra.className = 'progreso-lectura';
+  barra.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(barra);
+
+  var pendiente = false;
+  function medir() {
+    pendiente = false;
+    var caja = articulo.getBoundingClientRect();
+    var recorrido = caja.height - window.innerHeight;
+    var p = recorrido > 0 ? -caja.top / recorrido : 1;
+    barra.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p)).toFixed(4) + ')';
+  }
+  function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } }
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  medir();
+}
 
 // Barra encima de cada bloque de código del artículo: el lenguaje a la izquierda y [ copiar ] a la
 // derecha. Los diagramas Mermaid (<pre class="mermaid">, sin <code>) no la llevan.

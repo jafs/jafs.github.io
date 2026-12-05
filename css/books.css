@@ -13,7 +13,6 @@ button { font: inherit; color: inherit; text-shadow: inherit; background: none; 
 .idioma a { padding: 3px 10px; border-left: 1px solid var(--linea); color: var(--fosforo); }
 .idioma a:hover { text-decoration: none; color: var(--fosforo-vivo); }
 .idioma a[aria-current="true"] { background: var(--relleno); color: var(--fosforo-vivo); }
-.otros-archivos { margin: 0; font-size: 12px; color: var(--fosforo-tenue); }
 
 /* ---------------------------------------------------------------- títulos de la ficha */
 h2 { font-size: 15px; }

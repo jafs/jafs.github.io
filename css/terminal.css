@@ -233,6 +233,20 @@ html.temblor .crt { animation: temblor .12s linear 8; }
 .estanteria .nombre { color: var(--fosforo-vivo); font-weight: 600; display: block; margin-bottom: 4px; }
 .estanteria .sub { font-size: 12px; color: var(--fosforo-tenue); }
 .estanteria .sello { display: inline-block; margin-bottom: 4px; border: 1px dashed var(--ambar-tenue); border-radius: 3px; padding: 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ambar); text-shadow: none; }
+/* Relatos sueltos (build/stories.js): la misma ficha en la portada, en /books/ y al final de cada relato. */
+.estanteria .sello.relato { border-color: var(--linea-viva); color: var(--fosforo-vivo); }
+.estanteria .sello + .sub { display: block; }
+.estanteria .formatos { display: block; margin-top: 6px; font-size: 11px; color: var(--fosforo-tenue); text-transform: uppercase; letter-spacing: .04em; }
+.relatos .saga-titulo { font-size: 18px; }
+.ruta-relato { font-size: 12px; margin-bottom: 1.2em; }
+.otros-relatos { margin-top: 2.4em; padding-top: 1.2em; border-top: 1px solid var(--linea); }
+.otros-relatos h2, .articulo .otros-relatos h2 { margin: 0 0 12px; font-size: 13px; color: var(--fosforo-vivo); }
+.otros-relatos h2::before, .articulo .otros-relatos h2::before { content: "> "; color: var(--fosforo-tenue); }
+.articulo .estanteria a, .articulo .ruta-relato a { text-decoration: none; }
+.articulo .ruta-relato a:hover { text-decoration: underline; }
+.otros-relatos p { margin: 14px 0 0; font-size: 13px; }
+.estado a { color: inherit; text-decoration: underline dotted; }
+.estado a:hover { color: var(--fosforo-vivo); }
 
 /* ---------------------------------------------------------------- listados de artículos */
 /* Índice de artículos: lista por años y, a la derecha, el árbol de temas (filtro, main.js) y años. */

@@ -129,6 +129,30 @@ h1, h2, h3 { margin: 0; font-weight: 600; color: var(--fosforo-vivo); letter-spa
 .estanteria .sello { display: inline-block; margin-bottom: 4px; border: 1px dashed var(--ambar-tenue); border-radius: 3px; padding: 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ambar); text-shadow: none; }
 
 /* ---------------------------------------------------------------- listados de artículos */
+/* Índice de artículos: lista por años y, a la derecha, el árbol de temas (filtro, main.js) y años. */
+.arbol ul { list-style: none; margin: 0 0 10px; padding: 0; }
+.arbol li { margin: .15em 0; font-size: 13px; }
+.arbol li::before { content: "├── "; color: var(--fosforo-tenue); }
+.arbol li:last-child::before, .arbol li.ultimo::before { content: "└── "; }
+.arbol .temas[hidden] { display: none; }
+.arbol .tema { font: inherit; color: var(--fosforo); background: none; border: 0; padding: 0; cursor: pointer; text-shadow: inherit; }
+.arbol .tema:hover, .arbol .tema:focus-visible { color: var(--fosforo-vivo); }
+.arbol .tema[aria-pressed="true"] { color: var(--fosforo-vivo); text-shadow: var(--brillo); }
+.arbol .tema[aria-pressed="true"]::before { content: "> "; }
+.arbol .n { font-size: 11px; color: var(--fosforo-tenue); }
+.arbol-sec { margin: 10px 0 2px; font-size: 11px; color: var(--ambar); text-transform: uppercase; letter-spacing: .1em; }
+.arbol summary .n { margin-left: .3em; }
+.anio { scroll-margin-top: 8px; }
+@media (min-width: 1000px) {
+  .con-arbol { display: grid; grid-template-columns: minmax(0, 1fr) 190px; column-gap: 28px; align-items: start; }
+  .con-arbol > .lista { grid-column: 1; grid-row: 1; min-width: 0; }
+  .con-arbol > .arbol { grid-column: 2; grid-row: 1; position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; margin: 0; }
+}
+.anio + .anio { margin-top: 10px; }
+.anio-titulo { position: sticky; top: 0; z-index: 2; margin: 0; padding: 6px 4px; background: var(--panel); border-bottom: 1px solid var(--linea-viva); font-size: 15px; color: var(--fosforo-vivo); letter-spacing: .08em; }
+.anio-titulo::before { content: "── "; color: var(--fosforo-tenue); }
+.anio-titulo span { margin-left: .6em; font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--fosforo-tenue); }
+.anio .entradas > li:first-child { border-top: 0; }
 .entradas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .entradas > li { border-top: 1px solid var(--linea); }
 .entradas > li:first-child { border-top: 0; }

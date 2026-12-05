@@ -14,7 +14,65 @@ document.addEventListener('DOMContentLoaded', function(){
   indiceDelArticulo();
   barrasDeCodigo();
   progresoDeLectura();
+  filtroPorTema();
 });
+
+// Filtro por tema del índice de artículos (scripts/build/topics.js): muestra solo las entradas del
+// tema elegido, oculta los años que se quedan vacíos (en la lista y en el árbol) y deja el tema en la
+// URL (#tema-ddd).
+function filtroPorTema() {
+  var grupo = document.querySelector('.temas');
+  if (!grupo) return;
+  var botones = Array.prototype.slice.call(grupo.querySelectorAll('.tema'));
+  var entradas = Array.prototype.slice.call(document.querySelectorAll('.anio .entradas > li'));
+  var anios = Array.prototype.slice.call(document.querySelectorAll('.anio'));
+  var ramas = Array.prototype.slice.call(document.querySelectorAll('.arbol .anios li'));
+  var en = (document.documentElement.getAttribute('lang') || 'es').indexOf('en') === 0;
+  var plural = function (n) { return n + (en ? (n === 1 ? ' article' : ' articles') : (n === 1 ? ' artículo' : ' artículos')); };
+  grupo.hidden = false;
+
+  function elegir(tema, cambiarUrl) {
+    botones.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tema') === tema ? 'true' : 'false'); });
+    entradas.forEach(function (li) {
+      var temas = (li.getAttribute('data-temas') || '').split(' ');
+      li.hidden = !!tema && temas.indexOf(tema) < 0;
+    });
+    anios.forEach(function (anio) {
+      var visibles = anio.querySelectorAll('.entradas > li:not([hidden])').length;
+      anio.hidden = visibles === 0;
+      var cuenta = anio.querySelector('.anio-titulo span');
+      if (cuenta) cuenta.textContent = plural(visibles);
+      var rama = document.querySelector('.arbol .anios li[data-anio="' + anio.getAttribute('data-anio') + '"]');
+      if (rama) {
+        rama.hidden = visibles === 0;
+        rama.querySelector('.n').textContent = visibles;
+      }
+    });
+    // La última rama visible del árbol se dibuja con └──.
+    var visiblesArbol = ramas.filter(function (r) { return !r.hidden; });
+    ramas.forEach(function (r) { r.classList.toggle('ultimo', r === visiblesArbol[visiblesArbol.length - 1]); });
+    if (cambiarUrl) {
+      try { history.replaceState(null, '', tema ? '#tema-' + tema : location.pathname + location.search); } catch (e) { /* no-op */ }
+    }
+  }
+
+  function desdeUrl() {
+    var m = location.hash.match(/^#tema-([\w-]+)$/);
+    var tema = m && botones.some(function (b) { return b.getAttribute('data-tema') === m[1]; }) ? m[1] : '';
+    elegir(tema, false);
+  }
+
+  grupo.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.tema');
+    if (!b) return;
+    elegir(b.getAttribute('data-tema'), true);
+    // En móvil el árbol es un desplegable encima de la lista: se cierra para ver el resultado.
+    var desplegable = grupo.closest('details');
+    if (desplegable && !window.matchMedia('(min-width: 1000px)').matches) desplegable.open = false;
+  });
+  window.addEventListener('hashchange', desdeUrl);
+  desdeUrl();
+}
 
 // Barra de progreso de lectura, solo en los artículos: se llena desde que empieza el texto
 // hasta que el final del artículo llega al pie de la pantalla. Con los minutos que pone el build
@@ -144,6 +202,7 @@ function indiceDelArticulo() {
   function marcar() {
     var actual = null;
     for (var i = 0; i < titulos.length; i++) {
+      if (titulos[i].offsetParent === null) continue;  // oculto (p. ej. un año vacío con el filtro)
       if (titulos[i].getBoundingClientRect().top <= 120) actual = titulos[i]; else break;
     }
     enlaces.forEach(function (a) {

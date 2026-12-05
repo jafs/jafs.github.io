@@ -6,7 +6,7 @@
     <description>Artículos sobre programación, TypeScript, arquitectura de software y desarrollo web.</description>
     <language>es</language>
     <managingEditor>contact@jafs.es (José Antonio Fuentes Santiago)</managingEditor>
-    <lastBuildDate>Sat, 05 Dec 2026 17:42:34 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 17:48:39 GMT</lastBuildDate>
     <atom:link href="https://jafs.es/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://jafs.es/favicon-96x96.png</url>
@@ -123,6 +123,7 @@
       <guid isPermaLink="true">https://jafs.es/articles/posts/20250720.html</guid>
       <description>En el artículo anterior pudimos revisar en qué consisten las neuronas artificiales, y además vimos cómo poder implementar una neurona en JavaScript. Si aún no lo has leído, te recomiendo que empieces por ahí para entender la base de lo que vamos a ver ahora.</description>
       <pubDate>Sun, 20 Jul 2025 18:12:04 GMT</pubDate>
+      <category>IA</category>
       <category>Programación</category>
       <media:content url="https://jafs.es/images/redes-neuronales.webp" medium="image" />
     </item>

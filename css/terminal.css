@@ -107,6 +107,13 @@ h1, h2, h3 { margin: 0; font-weight: 600; color: var(--fosforo-vivo); letter-spa
 
 .estado { display: flex; gap: 4px 18px; flex-wrap: wrap; font-size: 12px; color: var(--fosforo-tenue); }
 .estado b { color: var(--fosforo); font-weight: 500; }
+.aviso-libro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 7px 12px; font-size: 13px; color: var(--ambar); border: 1px solid var(--ambar); border-left-width: 4px; border-radius: 3px; background: rgba(214, 162, 60, .06); text-decoration: none; text-shadow: 0 0 6px rgba(214, 162, 60, .35); }
+.aviso-libro:hover { background: rgba(214, 162, 60, .14); text-decoration: none; }
+.aviso-libro .sello { font-weight: 700; letter-spacing: .08em; }
+.aviso-libro .titulo { color: var(--ambar); }
+.aviso-libro .vol { font-size: 12px; opacity: .75; }
+.aviso-libro .ir { margin-left: auto; }
+.aviso-libro:hover .ir { text-decoration: underline; }
 
 /* ---------------------------------------------------------------- inicio */
 .presentacion { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; align-items: center; }

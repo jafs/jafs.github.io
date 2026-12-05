@@ -70,7 +70,21 @@
 </head>
 <body>
 <div class="crt"><div class="envoltorio">
-  <a href="#contenido" class="saltar">[ saltar al contenido ]</a>
+  <script>
+  // Opciones de pantalla (panel [ aA ] de la cabecera; lógica en _footer.html): se aplican aquí, antes
+  // de pintar, para que no se vea la web un instante con el aspecto por defecto. Sin elección guardada,
+  // manda el sistema: «más contraste» y «reducir movimiento».
+  (function () {
+    var d = document.documentElement, p = {};
+    try { p = JSON.parse(localStorage.getItem('pantalla')) || {}; } catch (e) { /* sin memoria */ }
+    function sistema(q) { return !!(window.matchMedia && window.matchMedia(q).matches); }
+    d.setAttribute('data-tema', p.tema || (sistema('(prefers-contrast: more)') ? 'contraste' : 'fosforo'));
+    d.setAttribute('data-letra', p.letra || '0');
+    d.setAttribute('data-tipo', p.tipo || 'mono');
+    d.setAttribute('data-efectos', p.efectos || (sistema('(prefers-reduced-motion: reduce)') ? 'off' : 'on'));
+  })();
+</script>
+<a href="#contenido" class="saltar">[ saltar al contenido ]</a>
 <header class="cabecera">
   <a href="/" class="marca" title="José Antonio Fuentes Santiago" aria-label="José Antonio Fuentes Santiago, inicio">
     <img src="/images/logo-mini.webp" alt="" width="40" height="40" />
@@ -88,6 +102,17 @@
       <input type="search" id="buscar-cabecera" name="q" placeholder="buscar..." aria-label="Buscar artículos" aria-keyshortcuts="/ Control+K Meta+K" />
       <kbd class="atajo" aria-hidden="true">/</kbd>
     </form>
+    <div class="pantalla">
+      <button type="button" class="pantalla-boton" aria-expanded="false" aria-controls="pantalla-panel" aria-label="Opciones de pantalla" title="Opciones de pantalla">[ aA ]</button>
+      <div class="pantalla-panel" id="pantalla-panel" role="group" aria-label="Opciones de pantalla" hidden>
+        <p class="prompt">pantalla</p>
+        <fieldset><legend>tema</legend><label><input type="radio" name="pantalla-tema" value="fosforo"><span>fósforo</span></label><label><input type="radio" name="pantalla-tema" value="contraste"><span>contraste</span></label></fieldset>
+        <fieldset><legend>letra</legend><label><input type="radio" name="pantalla-letra" value="0"><span>A</span></label><label><input type="radio" name="pantalla-letra" value="1"><span>A+</span></label><label><input type="radio" name="pantalla-letra" value="2"><span>A++</span></label></fieldset>
+        <fieldset><legend>tipo</legend><label><input type="radio" name="pantalla-tipo" value="mono"><span>mono</span></label><label><input type="radio" name="pantalla-tipo" value="legible"><span>legible</span></label></fieldset>
+        <fieldset><legend>efectos</legend><label><input type="radio" name="pantalla-efectos" value="on"><span>on</span></label><label><input type="radio" name="pantalla-efectos" value="off"><span>off</span></label></fieldset>
+        <button type="button" class="enlace pantalla-reset">[ restablecer ]</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -211,7 +236,7 @@ for (const value of fibonacciIterator) {
     window.addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(ver); } }, { passive: true });
     ver();
     b.addEventListener('click', function () {
-      var suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var suave = document.documentElement.getAttribute('data-efectos') !== 'off';
       window.scrollTo({ top: 0, behavior: suave ? 'smooth' : 'auto' });
       var indice = document.querySelector('.indice summary');
       if (indice) indice.focus({ preventScroll: true });
@@ -234,6 +259,49 @@ for (const value of fibonacciIterator) {
       }
     });
   })();
+  // Panel de opciones de pantalla ([ aA ] de la cabecera). El script de _header.html ya ha puesto los
+  // atributos en <html>; aquí se marcan en el panel y se guarda lo que elige el visitante.
+  (function () {
+    var boton = document.querySelector('.pantalla-boton');
+    var panel = document.getElementById('pantalla-panel');
+    if (!boton || !panel) return;
+    var d = document.documentElement;
+    var OPCIONES = ['tema', 'letra', 'tipo', 'efectos'];
+    function marcar() {
+      OPCIONES.forEach(function (o) {
+        var r = panel.querySelector('input[name="pantalla-' + o + '"][value="' + d.getAttribute('data-' + o) + '"]');
+        if (r) r.checked = true;
+      });
+    }
+    function abrir(si) {
+      panel.hidden = !si;
+      boton.setAttribute('aria-expanded', String(si));
+      if (si) { marcar(); var r = panel.querySelector('input:checked'); if (r) r.focus(); }
+    }
+    boton.addEventListener('click', function () { abrir(panel.hidden); });
+    panel.addEventListener('change', function (ev) {
+      var o = ev.target.name.replace('pantalla-', '');
+      d.setAttribute('data-' + o, ev.target.value);
+      var p = {};
+      OPCIONES.forEach(function (k) { p[k] = d.getAttribute('data-' + k); });
+      try { localStorage.setItem('pantalla', JSON.stringify(p)); } catch (e) { /* sin memoria */ }
+    });
+    panel.querySelector('.pantalla-reset').addEventListener('click', function () {
+      try { localStorage.removeItem('pantalla'); } catch (e) { /* sin memoria */ }
+      var sistema = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+      d.setAttribute('data-tema', sistema('(prefers-contrast: more)') ? 'contraste' : 'fosforo');
+      d.setAttribute('data-letra', '0');
+      d.setAttribute('data-tipo', 'mono');
+      d.setAttribute('data-efectos', sistema('(prefers-reduced-motion: reduce)') ? 'off' : 'on');
+      marcar();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !panel.hidden) { abrir(false); boton.focus(); }
+    });
+    document.addEventListener('click', function (ev) {
+      if (!panel.hidden && !ev.target.closest('.pantalla')) abrir(false);
+    });
+  })();
   // Alerta de horda: destello rojo, temblor y un aviso. La lanzan el código Konami (↑↑↓↓←→←→BA) y la
   // orden «zombi» de la terminal de la portada. Con reducción de movimiento, solo el aviso.
   (function () {
@@ -241,7 +309,7 @@ for (const value of fibonacciIterator) {
     window.alertaZombi = function () {
       if (activa) return;
       activa = true;
-      var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var quieto = document.documentElement.getAttribute('data-efectos') === 'off';
       var capa = document.createElement('div');
       capa.className = 'alerta-zombi' + (quieto ? ' quieta' : '');
       capa.setAttribute('role', 'alert');

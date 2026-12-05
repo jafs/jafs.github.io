@@ -6,7 +6,7 @@
 // o con una sola frase, se queda la primera fija.
 function maquinaDeEscribir() {
   var el = document.querySelector('[data-frases]');
-  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!el || document.documentElement.getAttribute('data-efectos') === 'off') return;
   var frases;
   try { frases = JSON.parse(el.getAttribute('data-frases')); } catch (e) { return; }
   if (!frases || frases.length < 2) return;

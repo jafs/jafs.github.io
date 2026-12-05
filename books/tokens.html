@@ -113,11 +113,14 @@
 <p>A través de los ojos de Marta, una chica que pertenece al grupo de los que llaman «sincronizados», exploramos un mundo donde las emociones y la creatividad tienen un coste computacional. Y donde el pensamiento crítico es una quimera del pasado.</p>
 </div>
 </div><h4>Audio relato</h4>
-<audio class="w-full" controls src="/resources/tokens.mp3"></audio><h4>Descargas gratuitas</h4>
-<div class="flex flex-wrap gap-2"><a href="/resources/tokens.mp3" data-umami-event="download" data-umami-event-file="tokens.mp3" class="mt-2 p-2 bg-cyan-800 hover:bg-cyan-500 text-white hover:text-white rounded box-border inline-flex items-center gap-2 not-prose"><img src="/images/icons/mp3.svg" alt="Audio relato" class="inline-block w-6 h-6 mr-1 align-middle not-prose" /><span>Audio relato</span></a>
-<a href="/resources/tokens.epub" data-umami-event="download" data-umami-event-file="tokens.epub" class="mt-2 p-2 bg-cyan-800 hover:bg-cyan-500 text-white hover:text-white rounded box-border inline-flex items-center gap-2 not-prose"><img src="/images/icons/epub.svg" alt="EPUB" class="inline-block w-6 h-6 mr-1 align-middle not-prose" /><span>EPUB</span></a>
-<a href="/resources/tokens.pdf" data-umami-event="download" data-umami-event-file="tokens.pdf" class="mt-2 p-2 bg-cyan-800 hover:bg-cyan-500 text-white hover:text-white rounded box-border inline-flex items-center gap-2 not-prose"><img src="/images/icons/pdf.svg" alt="PDF" class="inline-block w-6 h-6 mr-1 align-middle not-prose" /><span>PDF</span></a>
-<a href="https://www.wattpad.com/story/409098881-tokens" data-umami-event="download" data-umami-event-file="tokens-wattpad" class="mt-2 p-2 bg-cyan-800 hover:bg-cyan-500 text-white hover:text-white rounded box-border inline-flex items-center gap-2 not-prose"><img src="/images/icons/wattpad.svg" alt="Leer en Wattpad" class="inline-block w-6 h-6 mr-1 align-middle not-prose" /><span>Leer en Wattpad</span></a></div>
+<div class="reproductor not-prose" data-reproductor>
+<p class="prompt">play tokens.mp3</p>
+<audio controls preload="metadata" src="/resources/tokens.mp3"></audio>
+</div><h4>Descargas gratuitas</h4>
+<div class="relato-enlaces not-prose"><a class="relato-enlace" href="/resources/tokens.mp3" data-umami-event="download" data-umami-event-file="tokens.mp3"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="3" y="0" width="6" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="4"/><rect x="10" y="2" width="1" height="4"/><rect x="0" y="6" width="3" height="5"/><rect x="9" y="6" width="3" height="5"/></svg><b>Audio relato</b><span>MP3 · 20 MB</span></a>
+<a class="relato-enlace" href="/resources/tokens.epub" data-umami-event="download" data-umami-event-file="tokens.epub"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="5" y="0" width="2" height="4"/><rect x="2" y="4" width="8" height="1"/><rect x="3" y="5" width="6" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="5" y="7" width="2" height="1"/><rect x="0" y="9" width="1" height="3"/><rect x="11" y="9" width="1" height="3"/><rect x="0" y="11" width="12" height="1"/></svg><b>EPUB</b><span>0,5 MB</span></a>
+<a class="relato-enlace" href="/resources/tokens.pdf" data-umami-event="download" data-umami-event-file="tokens.pdf"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="5" y="0" width="2" height="4"/><rect x="2" y="4" width="8" height="1"/><rect x="3" y="5" width="6" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="5" y="7" width="2" height="1"/><rect x="0" y="9" width="1" height="3"/><rect x="11" y="9" width="1" height="3"/><rect x="0" y="11" width="12" height="1"/></svg><b>PDF</b><span>0,8 MB</span></a>
+<a class="relato-enlace externo" href="https://www.wattpad.com/story/409098881-tokens" data-umami-event="download" data-umami-event-file="tokens-wattpad"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="0" y="2" width="5" height="1"/><rect x="0" y="2" width="1" height="10"/><rect x="0" y="11" width="10" height="1"/><rect x="9" y="7" width="1" height="5"/><rect x="6" y="0" width="6" height="1"/><rect x="11" y="0" width="1" height="6"/><rect x="10" y="1" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/></svg><b>Leer en Wattpad</b><span>wattpad.com</span></a></div>
     </article>
   </main>
   <footer class="pie">
@@ -244,5 +247,6 @@
 </div></div>
   <script src="/js/highlight.min.js"></script>
   <script src="/js/main.js"></script>
+<script src="/js/reproductor.js"></script>
 </body>
 </html>

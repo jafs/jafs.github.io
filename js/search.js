@@ -143,7 +143,7 @@
           <article class="entrada${article.imageMini ? '' : ' sin-imagen'}">
             ${imageHtml}
             <div>
-              <time datetime="${escapeHtml(article.date)}">${escapeHtml(article.date)}</time>
+              <p class="meta-entrada"><time datetime="${escapeHtml(article.date)}">${escapeHtml(article.date)}</time>${article.minutes ? `<span>${Number(article.minutes)} min de lectura</span>` : ''}</p>
               <h2><a href="${url}">${escapeHtml(article.title)}</a></h2>
               <p>${escapeHtml(article.description)}</p>
             </div>

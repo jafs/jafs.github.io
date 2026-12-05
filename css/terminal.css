@@ -128,7 +128,8 @@ h1, h2, h3 { margin: 0; font-weight: 600; color: var(--fosforo-vivo); letter-spa
 .entradas > li:first-child { border-top: 0; }
 .entrada { overflow-wrap: anywhere; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 12px 4px; }
 .entrada.sin-imagen { grid-template-columns: minmax(0, 1fr); }
-.entrada time { display: block; font-size: 12px; color: var(--fosforo-tenue); font-variant-numeric: tabular-nums; }
+.entrada .meta-entrada { margin: 0; font-size: 12px; color: var(--fosforo-tenue); font-variant-numeric: tabular-nums; }
+.entrada .meta-entrada span::before { content: " · "; }
 .entrada h2, .entrada h3 { font-size: 15px; line-height: 1.35; margin: 1px 0 4px; }
 .entrada h2 a, .entrada h3 a { color: var(--fosforo-vivo); }
 .entrada p { margin: 0; color: var(--fosforo); font-size: 13px; }

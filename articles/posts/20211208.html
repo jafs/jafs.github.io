@@ -92,7 +92,7 @@
 
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>Orientación a objetos con JavaScript (ES6). Parte 4. Método valueOf()</h1><p class="fecha-articulo">08-12-2021</p><p>En ocasiones puede que tengamos un objeto que represente un valor que podría ser de tipo primitivo, es decir, un boolean, string o number (principalmente). Para acceder a este valor podríamos tener un método que llamemos &quot;manualmente&quot; cuando queramos usar el objeto como valor primitivo, pero JavaScript nos proporciona un atajo, y es sobrescribir el método <code>valueOf()</code>. Si tenemos dicho método implementado, cuando sea necesario usar el objeto como si fuera un tipo primitivo, el intérprete pasará a llamarlo de forma transparente para nosotros.</p>
+      <h1>Orientación a objetos con JavaScript (ES6). Parte 4. Método valueOf()</h1><p class="fecha-articulo">08-12-2021 · 2 min de lectura</p><p>En ocasiones puede que tengamos un objeto que represente un valor que podría ser de tipo primitivo, es decir, un boolean, string o number (principalmente). Para acceder a este valor podríamos tener un método que llamemos &quot;manualmente&quot; cuando queramos usar el objeto como valor primitivo, pero JavaScript nos proporciona un atajo, y es sobrescribir el método <code>valueOf()</code>. Si tenemos dicho método implementado, cuando sea necesario usar el objeto como si fuera un tipo primitivo, el intérprete pasará a llamarlo de forma transparente para nosotros.</p>
 <p>Veamos primero un ejemplo de una posible clase que representara un instante de tiempo con horas, minutos y segundos.</p>
 <pre><code class="language-javascript">class Time {
   #hours = 0;

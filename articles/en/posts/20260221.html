@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DDD in a Zombie Apocalypse. Part 1 — JAFS</title>
+  <meta name="description" content="Picture this: we're in the middle of a zombie apocalypse. Your group of survivors has holed up in an old abandoned power plant, and things are bad. Someone h..." />
+  <meta name="author" content="José Antonio Fuentes Santiago" />
+  <meta name="keywords" content="José Antonio Fuentes Santiago, JAFS, Programming, DDD" />
+  <meta name="article:published_time" content="2026-02-22T00:00:00.000Z" />
+  
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://jafs.es/articles/en/posts/20260221.html" />
+  <meta property="og:title" content="DDD in a Zombie Apocalypse. Part 1" />
+  <meta property="og:description" content="Picture this: we're in the middle of a zombie apocalypse. Your group of survivors has holed up in an old abandoned power plant, and things are bad. Someone h..." />
+  <meta property="og:site_name" content="JAFS" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://jafs.es/images/ddd.webp" />
+  
+  <meta property="article:published_time" content="2026-02-22T00:00:00.000Z" />
+  
+  <meta property="article:author" content="José Antonio Fuentes Santiago" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DDD in a Zombie Apocalypse. Part 1" />
+  <meta name="twitter:description" content="Picture this: we're in the middle of a zombie apocalypse. Your group of survivors has holed up in an old abandoned power plant, and things are bad. Someone h..." />
+  <meta name="twitter:image" content="https://jafs.es/images/ddd.webp" />
+  
+
+  <!-- Canonical & RSS -->
+  <link rel="canonical" href="https://jafs.es/articles/en/posts/20260221.html" />
+  <link rel="alternate" hreflang="es" href="https://jafs.es/articles/posts/20260221.html" />
+  <link rel="alternate" hreflang="en" href="https://jafs.es/articles/en/posts/20260221.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jafs.es/articles/posts/20260221.html" />
+  <link rel="alternate" type="application/rss+xml" title="JAFS" href="/articles/en/feed.xml" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="stylesheet" href="/css/dist.css">
+  <link rel="stylesheet" href="/css/github-dark.min.css">
+  <link rel="stylesheet" href="/css/terminal.css">
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "DDD in a Zombie Apocalypse. Part 1",
+  "author": {
+    "@type": "Person",
+    "name": "José Antonio Fuentes Santiago"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "José Antonio Fuentes Santiago"
+  },
+  "description": "Picture this: we're in the middle of a zombie apocalypse. Your group of survivors has holed up in an old abandoned power plant, and things are bad. Someone h...",
+  "url": "https://jafs.es/articles/en/posts/20260221.html",
+  "inLanguage": "en",
+  "translationOfWork": {
+    "@type": "Article",
+    "@id": "https://jafs.es/articles/posts/20260221.html"
+  },
+  "datePublished": "2026-02-22T00:00:00.000Z",
+  "image": "https://jafs.es/images/ddd.webp"
+}
+  </script>
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="56549d62-265c-4a48-886d-5538b68e16ed"></script>
+</head>
+<body>
+<div class="crt"><div class="envoltorio">
+  <a href="#contenido" class="saltar">[ skip to content ]</a>
+<header class="cabecera">
+  <a href="/" class="marca" title="José Antonio Fuentes Santiago" aria-label="José Antonio Fuentes Santiago, home">
+    <img src="/images/logo-mini.webp" alt="" width="40" height="40" />
+    <span><span class="marca-nombre">JAFS</span><span class="marca-sub">José Antonio Fuentes Santiago</span></span>
+  </a>
+  <div class="controles">
+    <nav class="menu" aria-label="Main">
+      <a href="/index.html" class="">home</a>
+      <a href="/articles/en/" class="activo">articles</a>
+      <a href="/books/en/" class="">books</a>
+      <a href="/about.html" class="">about (es)</a>
+    </nav>
+    <form action="/search.html" method="get" class="buscar" role="search">
+      <label for="buscar-cabecera">grep</label>
+      <input type="search" id="buscar-cabecera" name="q" placeholder="search..." aria-label="Search articles (Spanish)" />
+    </form>
+  </div>
+</header>
+
+  <main id="contenido">
+    <article class="articulo prose caja">
+      <h1>DDD in a Zombie Apocalypse. Part 1</h1><p class="fecha-articulo">2026-02-22 · <a href="/articles/posts/20260221.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><p>Picture this: we&#39;re in the middle of a zombie apocalypse. Your group of survivors has holed up in an old abandoned power plant, and things are bad. Someone has to manage shelters, coordinate supply runs, keep infections in check and make calls that can mean life or death. So you decide to build a system to help with all of it.</p>
+<p>Months later the system works, but there&#39;s a problem. Every time the group leader (our &quot;domain expert&quot;) asks for a change, you and your team get lost in translation. The leader talks about &quot;quarantined survivors&quot; and you think <code>user.status = 3</code>. The leader says &quot;shelter at critical capacity&quot; and you see <code>shelter.count &gt;= shelter.max</code>. The code works, but nobody really understands what it does without opening every file and untangling the logic. And in a zombie apocalypse, wasting time trying to figure out the code can get you killed.</p>
+<p>This is exactly the kind of problem <strong>Domain-Driven Design</strong> set out to solve. And no, <strong>DDD isn&#39;t an architecture</strong>, or a magic framework you install with npm. It&#39;s a way of building software that proposes something radical and obvious at the same time: the code should be a faithful mirror of how things work in the real world of the business (or, in our case, of the apocalypse).</p>
+<p><strong>Eric Evans</strong> laid out the idea in 2003 in his book <a href="https://amzn.to/4kT4iaG">Domain-Driven Design: Tackling Complexity in the Heart of Software</a>. More than two decades later, the premise is as strong as ever: if the survivor leader and the developer both look at the system&#39;s model, they should see the same thing. Same concepts, same words, same rules.</p>
+<p>Sounds simple? It is. Easy to pull off? Not at all. But when it works, the difference is huge: the code stops being an incomprehensible black box and becomes a living picture of the domain.</p>
+<h2>Why DDD in a zombie apocalypse?</h2>
+<p>Our survival domain has everything a good DDD model needs:</p>
+<ul>
+<li><strong>Clear actors</strong>: Survivors, Shelters, Supplies, the Infected</li>
+<li><strong>Hard rules</strong>: maximum shelter capacity, risk of infection by proximity, evacuation priority</li>
+<li><strong>Events that matter</strong>: <code>SurvivorInfected</code>, <code>ShelterResupplied</code>, <code>QuarantineActivated</code></li>
+<li><strong>Immediate consequences</strong>: one bug in the quarantine logic can mean a massive outbreak</li>
+</ul>
+<p>If the code speaks the same language as the apocalypse, decisions get faster and less dangerous. If instead we have <code>User.status = 2</code> where there should be <code>Survivor.infect()</code>, somebody&#39;s going to get bitten because they didn&#39;t know what that &quot;2&quot; did.</p>
+<p>Now that we understand the problem, let&#39;s see what tools DDD gives us to fix it.</p>
+<p><img src="/images/ddd-ciudad.webp" alt="Post-apocalyptic city"></p>
+<h2>1. Ubiquitous language</h2>
+<p>The first pillar of DDD is setting up a <strong>shared language</strong> between everyone on the project. And by shared I mean that the words the survivor leader uses to describe how the shelter is run have to be exactly the same ones that show up in the code, the tests, the docs and the team meetings.</p>
+<p>Why does this matter so much? Let&#39;s take a concrete example from the apocalypse.</p>
+<p>Say the group leader tells you: &quot;When a survivor shows signs of infection, they go into quarantine immediately until a doctor checks them.&quot; If you, the developer, translate that in your head into <code>user.status = 2</code> and <code>user.quarantine = true</code>, what happens three months later when another developer has to change that logic? They&#39;ll have to do some code archaeology just to figure out what <code>status = 2</code> means.</p>
+<p>The ubiquitous language removes that mental translation. In our shelter:</p>
+<ul>
+<li>We don&#39;t say <code>User</code>, we say <code>Survivor</code>. Because in a zombie apocalypse there are no &quot;users&quot;, there are people fighting to stay alive.</li>
+<li>We don&#39;t have a <code>setHealth(value)</code> method, we have <code>takeInjury()</code>, <code>heal()</code> or <code>applyBandage()</code>. Anyone gets what they do without opening the docs.</li>
+<li>There&#39;s no <code>status = 5</code>, there&#39;s a <code>quarantine()</code> method that does exactly what it says.</li>
+</ul>
+<h3>What happens if we skip the ubiquitous language?</h3>
+<p>The direct result is <strong>lost domain knowledge</strong>. The code turns cryptic, full of abbreviations and abstractions only the original developer understands. When that person leaves (or worse, turns into a zombie), what they knew goes with them.</p>
+<p>On top of that, every conversation with the business team becomes an exercise in simultaneous interpretation: they talk about &quot;emergency resupply&quot; and you think <code>supply.priority = 1</code>. They say &quot;safe route&quot; and you see <code>route.safe = true</code>. It&#39;s exhausting and, worst of all, an easy way to misunderstand each other.</p>
+<h3>In practice</h3>
+<p>If the group leader mentions &quot;quarantine&quot; in a spec, the code will have a class or concept called <code>Quarantine</code>, not <code>IsolationZone</code> or <code>StatusType2</code>. If they talk about &quot;critical supplies&quot;, the code will have <code>CriticalSupplies</code>, not <code>ImportantSupplies</code>.</p>
+<p>This shared language becomes the project&#39;s living dictionary. And it should be written down: a simple glossary defining the key domain terms can save your team hours of confusion.</p>
+<p><img src="/images/ddd-lenguaje-ubicuo.webp" alt="The leader and the developer speak the same language (labels in Spanish)"></p>
+<p><em>In the image above, the developer has to stop thinking in technical terms and start speaking the same language as the leader.</em></p>
+<p>The difference between the code on the left and the code on the right looks cosmetic, but in practice it&#39;s enormous:</p>
+<pre><code class="language-typescript">// ❌ Without ubiquitous language
+user.status = 2;
+user.quarantine = true;
+
+// ✅ With ubiquitous language
+survivor.quarantine();
+</code></pre>
+<p>In the first case, what does <code>status = 2</code> mean? Is there a <code>status = 1</code>? A <code>status = 3</code>? Who knows what each number implies? In the second case the intent is crystal clear. And if later on quarantine also means locking the survivor out of the mess hall or notifying the doctor, where does that logic go? In the <code>quarantine()</code> method, of course. The code organizes itself when the language is right.</p>
+<h2>2. Bounded contexts</h2>
+<p>Here comes one of the most powerful ideas in DDD, and also one of the most misunderstood. A <strong>bounded context</strong> is basically a boundary inside which a specific model makes sense and holds together.</p>
+<p>Why do we need it? Because in large systems the same word can mean completely different things depending on who&#39;s using it. That isn&#39;t a mistake, it&#39;s just how things are.</p>
+<p>Let&#39;s take an example from the apocalypse: the word <strong>&quot;Survivor&quot;</strong>.</p>
+<ul>
+<li>For the <strong>Logistics</strong> team, it&#39;s someone who uses up resources, has a location and can carry supplies. They care about how much the survivor can carry and which route they&#39;re on.</li>
+<li>For the <strong>Medical</strong> team, it&#39;s a potential patient with a medical history, a health level and an infection risk. They care about body temperature and whether the survivor has been exposed to bites.</li>
+<li>For the <strong>Command</strong> team, it&#39;s a unit with specific skills that can be assigned to shelters or missions. They care about combat experience or technical know-how.</li>
+</ul>
+<p>See the problem? If we try to cram all of that into a single <code>Survivor</code> class, we&#39;ll end up with a 50-property monster where half the fields make no sense in any given context. Even worse, when Logistics wants to change how carrying capacity is calculated, they could accidentally break something in Medical.</p>
+<h3>Divide and conquer</h3>
+<p>The fix is to split our system into <strong>bounded contexts</strong>, each with its own model:</p>
+<h4>Logistics context</h4>
+<ul>
+<li>Manages supply routes between shelters</li>
+<li>Tracks stock levels and expected consumption</li>
+<li>Calculates transport costs and route risks</li>
+<li>Its <code>Survivor</code> has: location, carrying capacity, mobility status</li>
+</ul>
+<h4>Medical context</h4>
+<ul>
+<li>Tracks infections and possible outbreaks</li>
+<li>Manages vaccines and medical treatments</li>
+<li>Monitors general health</li>
+<li>Its <code>Survivor</code> has: medical history, symptoms, immunity level</li>
+</ul>
+<h4>Command context</h4>
+<ul>
+<li>Assigns survivors to shelters</li>
+<li>Decides evacuations and redistributions</li>
+<li>Plans missions and strategy</li>
+<li>Its <code>Survivor</code> has: skills, experience, assigned shelter</li>
+</ul>
+<p>Inside each context, the model and the language are consistent and focused. No &quot;extra&quot; properties, no responsibilities that don&#39;t belong there.</p>
+<p><img src="/images/ddd-bounded-contexts.webp" alt="The three bounded contexts of our apocalypse"></p>
+<p><em>In the image above you can see the three bounded contexts of our apocalypse: logistics, medical and command.</em></p>
+<h3>Communication between contexts</h3>
+<p>Of course, these contexts don&#39;t live in isolation. When Medical detects an outbreak, Command needs to know so it can trigger an evacuation. When Logistics updates a shelter&#39;s stock, Command has to find out whether there&#39;s a critical shortage.</p>
+<p>Contexts talk to each other through <strong>well-defined contracts</strong>:</p>
+<ul>
+<li><strong>APIs</strong>: clear interfaces that expose only what&#39;s needed</li>
+<li><strong>Domain events</strong>: &quot;X has happened&quot; (for example, <code>SurvivorInfected</code>, <code>ShelterResupplied</code>)</li>
+<li><strong>Anti-corruption layers</strong>: layers that translate between the models of different contexts, shielding each one from changes in the other</li>
+</ul>
+<p>For example, when Medical publishes the <code>OutbreakDetected</code> event, Command doesn&#39;t need the internal medical details. It only gets what it cares about: which shelter is affected and how many people are at risk.</p>
+<p><img src="/images/ddd-context-communications.webp" alt="Communication diagram between Medical, Logistics and Command (labels in Spanish)"></p>
+<p><em>Communication diagram between Medical, Logistics and Command</em></p>
+<h2>3. Entities and value objects</h2>
+<p>One of the most important distinctions in DDD is the difference between something that &quot;is&quot; and something that &quot;has&quot;. Sounds philosophical, but it has very practical consequences for how we design our code.</p>
+<h3>Entity: what matters is WHO it is</h3>
+<p>An <strong>entity</strong> is something with a <strong>unique identity that carries on over time</strong>, no matter how its attributes change.</p>
+<p>Take a survivor named Gema. When Gema arrives at the shelter, she has 100 health points and isn&#39;t infected. Over the following days Gema gets wounded (now she&#39;s at 80), then she&#39;s patched up (back to 95), then she catches a mild infection... her state keeps changing. But the whole time we&#39;re still talking about <strong>Gema</strong>, the same survivor. Her identity stays put even though her attributes don&#39;t.</p>
+<p>That&#39;s an entity. What matters is <strong>who it is</strong>, not <strong>what shape it&#39;s in</strong>.</p>
+<p>What entities look like:</p>
+<ul>
+<li>They have a unique identifier (ID) that tells them apart</li>
+<li>Their identity persists over time</li>
+<li>They can change state and still be themselves</li>
+<li>Two entities with the same attributes but different IDs are different<ul>
+<li>Gema with 100 health ≠ Pedro with 100 health (they&#39;re different people)</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-typescript">// Entity - Has its own identity through the ID
+class Survivor {
+  constructor(
+    public readonly id: string, // The ID never changes
+    public name: string,
+    public health: number
+  ) {}
+
+  takeInjury(points: number): void {
+    this.health = Math.max(0, this.health - points);
+  }
+
+  heal(points: number): void {
+    this.health = Math.min(100, this.health + points);
+  }
+
+  // Equality is decided by ID, not by attributes
+  equals(other: Survivor): boolean {
+    return this.id === other.id;
+  }
+}
+
+const gema = new Survivor(&quot;survivor-1&quot;, &quot;Gema&quot;, 100);
+gema.takeInjury(20); // health: 80 → still Gema
+gema.heal(15);      // health: 95 → still Gema
+
+const anotherPerson = new Survivor(&quot;survivor-2&quot;, &quot;Gema&quot;, 95);
+
+// Same name and same health, but NOT the same person
+console.log(gema.equals(anotherPerson)); // false → different ID
+</code></pre>
+<h3>Value object: what matters is WHAT it is</h3>
+<p>A <strong>value object</strong> is something defined entirely by its attributes. It has no identity of its own, it just <strong>represents a value</strong>.</p>
+<p>Think about the coordinates of a supply point: <code>{ lat: 40.4168, lon: -3.7038 }</code>. Those coordinates aren&#39;t anybody or anything. They&#39;re just a value that describes a location. If tomorrow you have another position with exactly the same latitude and longitude, it&#39;s <strong>the same coordinate</strong>, no matter who uses it or when it was created.</p>
+<p>What value objects look like:</p>
+<ul>
+<li>They have no identity of their own</li>
+<li>They&#39;re defined entirely by their attributes</li>
+<li>They&#39;re <strong>immutable</strong>: if you need to change one, you create a new one</li>
+<li>Two value objects with the same attributes are identical<ul>
+<li>Coordinates(40.4168, -3.7038) === Coordinates(40.4168, -3.7038)</li>
+</ul>
+</li>
+</ul>
+<p>Other examples in our apocalypse:</p>
+<ul>
+<li><strong><code>Supply</code></strong>: one pack of bandages is identical to any other pack of bandages of the same kind</li>
+<li><strong><code>EvacuationDate</code></strong>: December 25, 2026 is the same day for everyone</li>
+<li><strong><code>AmmoCount</code></strong>: 50 rounds are 50 rounds, no matter who counts them</li>
+</ul>
+<pre><code class="language-typescript">// Value Object - Immutable
+class Coordinates {
+  constructor(
+    public readonly lat: number,
+    public readonly lon: number
+  ) {}
+
+  // Compared by value, not by reference
+  equals(other: Coordinates): boolean {
+    return this.lat === other.lat &amp;&amp; this.lon === other.lon;
+  }
+}
+
+// If you need different coordinates, you create new ones
+const point1 = new Coordinates(40.4168, -3.7038);
+const point2 = new Coordinates(41.3851, 2.1734); // New object
+
+// Comparison
+console.log(point1.equals(point2)); // false
+console.log(point1.equals(new Coordinates(40.4168, -3.7038))); // true
+</code></pre>
+<h3>Why does the distinction matter?</h3>
+<p>Mix up entities and value objects and you can make some serious mistakes:</p>
+<ul>
+<li><strong>Treating an entity like a value object</strong>: if you compare two survivors only by their current health, you could decide they&#39;re the same person. Disaster.</li>
+<li><strong>Treating a value object like an entity</strong>: if you give every set of coordinates a unique ID, you&#39;ll end up with thousands of &quot;different&quot; objects that actually point to the same spot. Wasted memory and logic that&#39;s more complicated than it needs to be.</li>
+</ul>
+<p>The simple rule: if &quot;is it the same one?&quot; gets answered with an ID, it&#39;s an entity. If it gets answered by comparing values, it&#39;s a value object.</p>
+<p><img src="/images/ddd-entidades.webp" alt="Entity vs value object (labels in Spanish)"></p>
+<h2>4. Aggregates: the keeper of the rules</h2>
+<p>Now we get to one of the most powerful concepts in DDD: <strong>aggregates</strong>. If you&#39;ve made it this far thinking &quot;fine, I&#39;ve got entities and value objects, what else do I need?&quot;, brace yourself, because aggregates are what really keep your domain in one piece.</p>
+<h3>What&#39;s an aggregate?</h3>
+<p>An <strong>aggregate</strong> is a group of entities and value objects treated as a single unit when changes are made. Inside that group there&#39;s an <strong>aggregate root</strong>, which is the only door you&#39;re allowed to use to change anything inside the aggregate.</p>
+<p>Think of it as a shelter with a single guarded entrance. Nobody gets in or out without going through that door. Nobody changes anything inside without the guard&#39;s say-so. That guard is the aggregate root.</p>
+<h3>Why do we need this?</h3>
+<p>In our zombie apocalypse, say we have a shelter with these critical rules:</p>
+<ol>
+<li><strong>Maximum capacity</strong>: a shelter can only hold a limited number of survivors (otherwise the air or the food runs out, or people simply don&#39;t fit).</li>
+<li><strong>Mandatory quarantine</strong>: if there are infected people who aren&#39;t in quarantine, nobody else gets in (risk of mass infection).</li>
+<li><strong>Supply management</strong>: the shelter&#39;s supplies have to be controlled and accounted for.</li>
+</ol>
+<p>If we let any part of the code change the survivor list or the supplies directly, who makes sure these rules hold? Nobody. And as soon as someone adds a survivor without checking capacity, or hands out supplies with no control, chaos is guaranteed.</p>
+<h3>The shelter as an aggregate</h3>
+<p>We&#39;re going to model <code>Shelter</code> as the <strong>aggregate root</strong>. Everything that happens to that shelter&#39;s survivors and supplies has to go through it:</p>
+<ul>
+<li>✅ The root (<code>Shelter</code>) exposes methods that check the invariants before making changes</li>
+<li>✅ Survivors and supplies are <strong>private</strong>, nobody can touch them directly from outside</li>
+<li>✅ Every operation (<code>admit()</code>, <code>addSupply()</code>) protects the business rules</li>
+<li>❌ No public setters and no direct access to the internal state</li>
+</ul>
+<pre><code class="language-typescript">// Value Object - Represents a generic supply
+// Since it&#39;s a Value Object, it&#39;s immutable (readonly)
+class Supply {
+  constructor(
+    public readonly name: string,
+    public readonly amount: number
+  ) {}
+}
+
+// Entity - Represents an individual survivor
+// It has a unique identity (id) and can change state
+class Survivor {
+  constructor(
+    public readonly id: string,
+    public name: string,
+    public health: number
+  ) {}
+}
+
+// Aggregate Root - The &quot;front door&quot; to our aggregate
+// It&#39;s the ONLY way to change survivors and supplies
+export class Shelter {
+  // CRITICAL: These arrays are PRIVATE
+  // Nobody outside this class can change them directly
+  private survivors: Survivor[] = [];
+  private supplies: Supply[] = [];
+  private currentCount = 0;
+
+  constructor(
+    public readonly id: string,
+    public readonly capacity: number  // Invariant: we can&#39;t go over it
+  ) {}
+
+  // Public method to admit survivors
+  // This is where we protect our business rules
+  public admit(s: Survivor): void {
+    // INVARIANT 1: Check capacity BEFORE admitting
+    // This is the rule that must NEVER be broken
+    if (this.currentCount + 1 &gt; this.capacity) {
+      throw new Error(&quot;Shelter full: we can&#39;t admit any more survivors&quot;);
+    }
+
+    // Only if the check passes do we change the state
+    this.survivors.push(s);
+    this.currentCount++;
+
+    // We could publish an event here: SurvivorAdmitted
+  }
+
+  // Method to add supplies
+  // Business logic: if the supply already exists, add up the amounts
+  public addSupply(supply: Supply): void {
+    const existing = this.supplies.find(x =&gt; x.name === supply.name);
+
+    if (existing) {
+      // Value Objects are immutable, so we create a new one
+      const merged = new Supply(existing.name, existing.amount + supply.amount);
+      // Replace the old one with the new one
+      this.supplies = this.supplies.map(x =&gt; x === existing ? merged : x);
+    } else {
+      // If it doesn&#39;t exist, just add it
+      this.supplies.push(supply);
+    }
+  }
+
+  // Query methods: we return COPIES, not the original references
+  // That way nobody can change the state from outside
+  public getSurvivors(): Survivor[] {
+    return [...this.survivors];
+  }
+
+  public getSupplies(): Supply[] {
+    return [...this.supplies];
+  }
+}
+</code></pre>
+<p>Let&#39;s see how it works in practice:</p>
+<pre><code class="language-typescript">// Create a shelter with room for 3 survivors
+const electricShelter = new Shelter(&quot;Abandoned Power Plant&quot;, 3);
+
+// Admit three survivors, no problem
+electricShelter.admit(new Survivor(&quot;1&quot;, &quot;Pepe&quot;, 10));
+electricShelter.admit(new Survivor(&quot;2&quot;, &quot;Juana&quot;, 8));
+electricShelter.admit(new Survivor(&quot;3&quot;, &quot;Atolón&quot;, 9));
+
+console.log(electricShelter.getSurvivors());
+// [
+//   Survivor: { &quot;id&quot;: &quot;1&quot;, &quot;name&quot;: &quot;Pepe&quot;, &quot;health&quot;: 10 },
+//   Survivor: { &quot;id&quot;: &quot;2&quot;, &quot;name&quot;: &quot;Juana&quot;, &quot;health&quot;: 8},
+//   Survivor: { &quot;id&quot;: &quot;3&quot;, &quot;name&quot;: &quot;Atolón&quot;, &quot;health&quot;: 9 }
+// ]
+
+// If we try to admit a fourth survivor...
+// electricShelter.admit(new Survivor(&quot;4&quot;, &quot;Ariel&quot;, 7));
+// ❌ Error: &quot;Shelter full: we can&#39;t admit any more survivors&quot;
+// The invariant keeps us from breaking the rule
+
+// Add supplies
+electricShelter.addSupply(new Supply(&quot;bandages&quot;, 10));
+console.log(electricShelter.getSupplies());
+// [Supply: { &quot;name&quot;: &quot;bandages&quot;, &quot;amount&quot;: 10 }]
+
+// If we add more bandages, they&#39;re added up automatically
+electricShelter.addSupply(new Supply(&quot;bandages&quot;, 7));
+console.log(electricShelter.getSupplies());
+// [Supply: { &quot;name&quot;: &quot;bandages&quot;, &quot;amount&quot;: 17 }]
+// Notice there aren&#39;t two &quot;bandages&quot; entries, they&#39;ve been merged
+</code></pre>
+<h3>Key points of the aggregate</h3>
+<p>Look at what makes this code a good aggregate:</p>
+<ol>
+<li><p><strong>Private state</strong>: the <code>survivors</code> and <code>supplies</code> arrays are private. There&#39;s no way to change them from outside without going through the root&#39;s methods.</p>
+</li>
+<li><p><strong>Protected invariants</strong>: before changing any state, we check that we aren&#39;t breaking the rules (<code>capacity</code>). If a rule would be broken, we throw an error and the state stays untouched.</p>
+</li>
+<li><p><strong>Methods that mean something to the business</strong>: there&#39;s no <code>setSurvivors()</code> or <code>addSurvivorToArray()</code>. There&#39;s <code>admit()</code>, which means something in the language of the domain.</p>
+</li>
+<li><p><strong>Defensive copies</strong>: the getters return copies (<code>[...this.survivors]</code>), not the original references. That stops anyone from doing <code>shelter.getSurvivors().push(...)</code> and changing the state without going through the checks.</p>
+</li>
+<li><p><strong>Transactional consistency</strong>: when you change an aggregate, all the changes happen together. Either the survivor is fully admitted (with every check), or they aren&#39;t admitted at all. No invalid in-between states.</p>
+</li>
+</ol>
+<p>The next image sums up the aggregate&#39;s structure: <code>Shelter</code> is the root, the survivors and supplies live inside it, and access always goes through the root&#39;s public methods:</p>
+<p><img src="/images/ddd-aggregate-root.webp" alt="Class diagram of the aggregate (labels in Spanish)"></p>
+<p><em>Class diagram of the aggregate: <code>Shelter</code> as the root, <code>Survivor</code> as an entity and <code>Supply</code> as a value object.</em></p>
+<p>And if we bring it into the physical world of the apocalypse, the analogy fits perfectly:</p>
+<p><img src="/images/ddd-agregado.webp" alt="The shelter as an aggregate: the guard decides who gets in (labels in Spanish)"></p>
+<p>The fighter at the door is the aggregate root. It doesn&#39;t matter who&#39;s trying to get in or how urgent things are: if the shelter is full, nobody gets in. The invariants always hold. And when the truck shows up with supplies, it goes through him too before the boxes make it inside.</p>
+<h2>To be continued</h2>
+<p>In this first part we&#39;ve laid the foundations of DDD: the <strong>ubiquitous language</strong> that gets rid of mental translation, <strong>bounded contexts</strong> that split the system along sensible lines, <strong>entities and value objects</strong> that model identity and value, and <strong>aggregates</strong> that protect the domain&#39;s invariants.</p>
+<p>In <a href="/articles/en/posts/20260228.html">part two</a> we&#39;ll see how to connect all this to the outside world: <strong>domain services</strong>, <strong>events</strong>, <strong>repositories</strong> and the <strong>application layer</strong>. We&#39;ll also look at the most common antipatterns and when DDD makes sense (and when it doesn&#39;t).</p>
+<p><strong>More articles in the series</strong></p>
+<ul>
+<li><a href="/articles/en/posts/20260228.html">Part 2</a>: Domain services, repositories, the application layer and domain events.</li>
+<li><a href="/articles/en/posts/20260306.html">Part 3</a>: Sagas, antipatterns and tests.</li>
+<li><a href="/articles/en/posts/20260322.html">Part 4</a>: The Outbox pattern, eventual consistency between aggregates and the Snapshot pattern.</li>
+<li><a href="/articles/en/posts/20260402.html">FAQ</a>: Frequently asked questions.</li>
+</ul>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS CONTINUES IN THE SHELTER</strong><p>If this left you wanting more architecture, <a href="/books/en/ddd-zombie.html" data-umami-event="book-callout" data-umami-event-book="ddd" data-umami-event-lang="en"><strong>Domain-Driven Design in a Zombie Apocalypse</strong></a> tells the whole story: entities, aggregates, bounded contexts, and a shelter that holds up as the project grows. In paperback and on Kindle, with a free sample if you want to look inside first.</p><p>To pick up where this article leaves off, the book has:</p><ul><li>Chapter 3, “Context map”: who's upstream and who's downstream, the ways contexts relate and the full map of the shelter.</li><li>Chapter 5, “Aggregates”: factories for complex construction, where the logic lives and when an entity with a list is enough.</li></ul></div>
+    </article>
+  </main>
+  <footer class="pie">
+  <nav aria-label="Social">
+    <a href="https://www.linkedin.com/in/joseafs/" target="_blank" rel="noopener noreferrer">[ linkedin ]</a>
+    <a href="https://www.youtube.com/@jafsdeveloper" target="_blank" rel="noopener noreferrer">[ youtube ]</a>
+    <a href="https://www.instagram.com/jafs_developer/" target="_blank" rel="noopener noreferrer">[ instagram ]</a>
+    <a href="https://github.com/jafs" target="_blank" rel="noopener noreferrer">[ github ]</a>
+    <a href="https://ko-fi.com/joseafs" target="_blank" rel="noopener noreferrer" data-umami-event="kofi" data-umami-event-from="pie">[ ko-fi ]</a>
+    <a href="/articles/en/feed.xml">[ rss ]</a>
+  </nav>
+  <span class="cursor">© 2026 José Antonio Fuentes Santiago · end of transmission</span>
+</footer>
+
+</div></div>
+  <script src="/js/highlight.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/lang.js"></script>
+</body>
+</html>

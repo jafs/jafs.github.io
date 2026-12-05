@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DDD in a Zombie Apocalypse. Part 4 — JAFS</title>
+  <meta name="description" content="In the last three parts we laid the shelter's foundations: the ubiquitous language and bounded contexts that get everyone speaking the same language, the dom..." />
+  <meta name="author" content="José Antonio Fuentes Santiago" />
+  <meta name="keywords" content="José Antonio Fuentes Santiago, JAFS, Programming, DDD" />
+  <meta name="article:published_time" content="2026-03-22T00:00:00.000Z" />
+  
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://jafs.es/articles/en/posts/20260322.html" />
+  <meta property="og:title" content="DDD in a Zombie Apocalypse. Part 4" />
+  <meta property="og:description" content="In the last three parts we laid the shelter's foundations: the ubiquitous language and bounded contexts that get everyone speaking the same language, the dom..." />
+  <meta property="og:site_name" content="JAFS" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://jafs.es/images/ddd-4.webp" />
+  
+  <meta property="article:published_time" content="2026-03-22T00:00:00.000Z" />
+  
+  <meta property="article:author" content="José Antonio Fuentes Santiago" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DDD in a Zombie Apocalypse. Part 4" />
+  <meta name="twitter:description" content="In the last three parts we laid the shelter's foundations: the ubiquitous language and bounded contexts that get everyone speaking the same language, the dom..." />
+  <meta name="twitter:image" content="https://jafs.es/images/ddd-4.webp" />
+  
+
+  <!-- Canonical & RSS -->
+  <link rel="canonical" href="https://jafs.es/articles/en/posts/20260322.html" />
+  <link rel="alternate" hreflang="es" href="https://jafs.es/articles/posts/20260322.html" />
+  <link rel="alternate" hreflang="en" href="https://jafs.es/articles/en/posts/20260322.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jafs.es/articles/posts/20260322.html" />
+  <link rel="alternate" type="application/rss+xml" title="JAFS" href="/articles/en/feed.xml" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="stylesheet" href="/css/dist.css">
+  <link rel="stylesheet" href="/css/github-dark.min.css">
+  <link rel="stylesheet" href="/css/terminal.css">
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "DDD in a Zombie Apocalypse. Part 4",
+  "author": {
+    "@type": "Person",
+    "name": "José Antonio Fuentes Santiago"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "José Antonio Fuentes Santiago"
+  },
+  "description": "In the last three parts we laid the shelter's foundations: the ubiquitous language and bounded contexts that get everyone speaking the same language, the dom...",
+  "url": "https://jafs.es/articles/en/posts/20260322.html",
+  "inLanguage": "en",
+  "translationOfWork": {
+    "@type": "Article",
+    "@id": "https://jafs.es/articles/posts/20260322.html"
+  },
+  "datePublished": "2026-03-22T00:00:00.000Z",
+  "image": "https://jafs.es/images/ddd-4.webp"
+}
+  </script>
+
+
+  <!-- Mermaid.js para renderizar diagramas -->
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark'
+    });
+  </script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="56549d62-265c-4a48-886d-5538b68e16ed"></script>
+</head>
+<body>
+<div class="crt"><div class="envoltorio">
+  <a href="#contenido" class="saltar">[ skip to content ]</a>
+<header class="cabecera">
+  <a href="/" class="marca" title="José Antonio Fuentes Santiago" aria-label="José Antonio Fuentes Santiago, home">
+    <img src="/images/logo-mini.webp" alt="" width="40" height="40" />
+    <span><span class="marca-nombre">JAFS</span><span class="marca-sub">José Antonio Fuentes Santiago</span></span>
+  </a>
+  <div class="controles">
+    <nav class="menu" aria-label="Main">
+      <a href="/index.html" class="">home</a>
+      <a href="/articles/en/" class="activo">articles</a>
+      <a href="/books/en/" class="">books</a>
+      <a href="/about.html" class="">about (es)</a>
+    </nav>
+    <form action="/search.html" method="get" class="buscar" role="search">
+      <label for="buscar-cabecera">grep</label>
+      <input type="search" id="buscar-cabecera" name="q" placeholder="search..." aria-label="Search articles (Spanish)" />
+    </form>
+  </div>
+</header>
+
+  <main id="contenido">
+    <article class="articulo prose caja">
+      <h1>DDD in a Zombie Apocalypse. Part 4</h1><p class="fecha-articulo">2026-03-22 · <a href="/articles/posts/20260322.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><p>In the last three parts we laid the shelter&#39;s foundations: the <a href="/articles/en/posts/20260221.html">ubiquitous language and bounded contexts</a> that get everyone speaking the same language, the <a href="/articles/en/posts/20260228.html">domain services, repositories, application layer and domain events</a> that connect the core to the outside world, and the <a href="/articles/en/posts/20260306.html">Sagas, antipatterns and tests</a> that keep things consistent when they get messy.</p>
+<p>On the night of day 94 we found out the hard way whether any of it had actually helped. A bigger horde than usual forced an emergency evacuation from Shelter 3 to Shelter 7. The system processed the orders and the records looked right, but the Medical context never got the alerts: three survivors with open wounds spent the night without a medical check. By morning, one of them had infected his bunkmate, and the whole ward had to be sealed off to contain the outbreak. The code was correct. The infrastructure wasn&#39;t.</p>
+<p>There are three places where almost every team crashes when they take DDD to production. This article is about those three places, about building the defenses a drill never asks for but a horde attack does, and about watching the whole system run from start to finish.</p>
+<p><img src="/images/20260321/ddd-parte4-portada.webp" alt="Operations center with several monitors showing the status of the shelters (labels in Spanish)"></p>
+<h2>1. The dual-write problem and the Outbox pattern</h2>
+<p>In <a href="/articles/en/posts/20260228.html">part two</a> we published events like this, right after saving the aggregate:</p>
+<pre><code class="language-typescript">async handle(cmd: AdmitSurvivorCommand): Promise&lt;void&gt; {
+  const shelter = await this.shelterRepo.findById(cmd.shelterId);
+  shelter.admit(cmd.survivor);
+  await this.shelterRepo.save(shelter);      // ← DB transaction committed
+
+  await this.eventBus.publish({              // ← if the system fails here...
+    type: &quot;SurvivorAdmitted&quot;,
+    shelterId: shelter.id,
+    survivorId: cmd.survivor.id,
+    timestamp: new Date().toISOString()
+  });
+}
+</code></pre>
+<p>And we left a footnote with a very short mention of the Outbox pattern. What happened on the night of day 94 was that footnote coming true.</p>
+<h3>The problem: two pieces of infrastructure, zero atomicity</h3>
+<p>The code above tries to do two things in two different pieces of infrastructure. The relational database and the message bus (Kafka, RabbitMQ or messages over walkie-talkie) are two independent systems. Nothing guarantees that both operations succeed or fail together.</p>
+<p>If the network hits a one-millisecond latency spike between the <code>save</code> and the <code>publish</code>, or the process dies right at that moment, the shelter has the survivor inside but the medical team never hears about it. The wounded guy is in the compound, bleeding on his bunk, and nobody&#39;s coming to treat him because the system as a whole is out of sync. That&#39;s exactly what happened on the night of day 94, times three.</p>
+<p>This is the <strong>dual-write problem</strong>: any attempt to coordinate two writes in different systems without an explicit guarantee is exposed to this kind of silent failure.</p>
+<h3>The fix: the Outbox pattern</h3>
+<p>The idea is simple: instead of publishing the event straight to the bus, we store it in a table in the same database, along with the aggregate&#39;s state, inside <strong>the same SQL transaction</strong>. Either both get saved or neither does.</p>
+<pre><code class="language-typescript">// outbox_events table in the database
+// id | event_type | payload (JSON) | created_at | processed_at (null = pending)
+
+async handle(cmd: AdmitSurvivorCommand): Promise&lt;void&gt; {
+  await this.uow.run(async () =&gt; {
+    // We load inside the unit of work to avoid dirty reads
+    const shelter = await this.uow.shelters.findById(cmd.shelterId);
+    shelter.admit(cmd.survivor);
+
+    // 1. Save the aggregate&#39;s state
+    await this.uow.shelters.save(shelter);
+
+    // 2. Save the pending event in the same unit of work
+    await this.uow.outbox.save({
+      event_type: &quot;SurvivorAdmitted&quot;,
+      payload: JSON.stringify({
+        shelterId: shelter.id,
+        survivorId: cmd.survivor.id,
+        timestamp: new Date().toISOString()
+      })
+    });
+    // If anything fails here, the Unit of Work rolls back both writes
+  });
+}
+</code></pre>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTE FROM THE CABIN</strong><p>That <code>this.uow</code> is the <a href="https://martinfowler.com/eaaCatalog/unitOfWork.html"><strong>Unit of Work pattern</strong></a>, an application-layer abstraction that groups several operations into one atomic unit. The handler gets it through dependency injection and only knows that <code>uow.run()</code> guarantees that either everything is persisted or nothing is. The concrete implementation (the one that opens the SQL transaction, knows about Knex or Postgres and passes the context to each repository) lives in infrastructure. That way the use case follows the dependency rule: it depends on abstractions, not on database details.</p><p>You can read more about it in Martin Fowler&#39;s excellent <a href="https://amzn.to/4lMkNFJ">Patterns of Enterprise Application Architecture</a>.</p></div></p>
+<p>The aggregate&#39;s state and the event are now tied together atomically. Next we need something to publish those pending events.</p>
+<h3>The worker: from the table to the bus</h3>
+<p>A background process reads the <code>outbox_events</code> table every so often and publishes the pending events to the bus:</p>
+<pre><code class="language-typescript">export class OutboxWorker {
+  constructor(
+    private readonly eventBus: EventBus
+  ) {}
+
+  async processPendingEvents(): Promise&lt;void&gt; {
+    const pending = await db(&quot;outbox_events&quot;)
+      .whereNull(&quot;processed_at&quot;)
+      .orderBy(&quot;created_at&quot;, &quot;asc&quot;)
+      .limit(10);
+
+    for (const record of pending) {
+      // Publish to the message bus
+      await this.eventBus.publish(JSON.parse(record.payload));
+
+      // Only once the bus confirms receipt do we mark it as processed
+      await db(&quot;outbox_events&quot;)
+        .where(&quot;id&quot;, record.id)
+        .update({ processed_at: new Date() });
+    }
+  }
+}
+</code></pre>
+<p>This method runs every few seconds through cron, a <code>setInterval</code> or whatever scheduled-task mechanism your stack uses.</p>
+<p>Think of it this way: the <code>outbox_events</code> table is the paper logbook in the shelter&#39;s radio room. When the guard admits a survivor, he writes the entry in the main register and, in the same motion, jots the pending message in that logbook. Both happen together or neither does. The worker is the radio operator who checks the logbook every few minutes, sends the pending messages over the radio (the message bus) and crosses them out only after the recipient confirms they got them. If the power goes out mid-transmission, the logbook is still there: the next operator on shift finds the message not crossed out and sends it again. The blackout doesn&#39;t take the alert with it.</p>
+<p><img src="/images/20260321/ddd-parte4-outbox.webp" alt="Diagram of the Outbox pattern (labels in Spanish)"></p>
+<h3>At-least-once delivery and idempotency</h3>
+<p>The radio operator sends the message, the guard at the destination shelter confirms he got it, but the operator passes out before crossing it off the logbook. When the next shift starts, the message is still there and goes out again.</p>
+<p>In code terms: the worker publishes the event, the bus receives it and confirms, but the worker dies just before running the <code>UPDATE processed_at</code>. When it restarts, it sees that event still pending and sends it again.</p>
+<p>This is called <strong>at-least-once delivery</strong>: the system guarantees the event arrives, but not that it arrives exactly once. The direct consequence is that <strong>consumers must be idempotent</strong>: they have to be able to receive the same event more than once without duplicate side effects.</p>
+<pre><code class="language-typescript">// The Medical service listens for admissions
+eventBus.on(&quot;SurvivorAdmitted&quot;, async (event) =&gt; {
+  // Check whether we already scheduled a checkup for this survivor
+  const alreadyScheduled = await medicalRepo.hasCheckupFor(event.survivorId);
+  if (alreadyScheduled) return; // Ignore the duplicate, no error, no effect
+
+  await medicalService.scheduleCheckup(event.survivorId);
+});
+</code></pre>
+<p>If the doctor already has survivor 42&#39;s checkup on the schedule and gets the alert a second time, he just ignores it. Nobody gets two beds. This property isn&#39;t optional in a system that uses the Outbox pattern: it&#39;s a design requirement every event consumer has to meet.</p>
+<h3>Idempotency in command handlers</h3>
+<p>The people listening to the radio aren&#39;t the only ones who need idempotency. The guard at the gate can also get the same order twice: the signal from headquarters cut out and the operator sent it again just in case. Without protection, he&#39;d admit the same survivor twice.</p>
+<p>Handlers themselves should be able to receive the same command twice without duplicate effects, which is common when there are network retries or clients that resend requests. The fix is to include a unique <code>commandId</code> in every command and record the processed ones inside the same transaction:</p>
+<pre><code class="language-typescript">async handle(cmd: AdmitSurvivorCommand): Promise&lt;void&gt; {
+  await this.uow.run(async () =&gt; {
+    // Check whether this command was already processed
+    const alreadyProcessed = await this.uow.processedCommands.findById(cmd.commandId);
+    if (alreadyProcessed) return;
+
+    const shelter = await this.uow.shelters.findById(cmd.shelterId);
+    if (!shelter) throw new Error(&quot;Shelter not found&quot;);
+
+    shelter.admit(cmd.survivor);
+    await this.uow.shelters.save(shelter);
+
+    await this.uow.outbox.save({ /* ... */ });
+
+    // Record the commandId so we can spot future duplicates
+    await this.uow.processedCommands.save({
+      command_id: cmd.commandId,
+      processed_at: new Date()
+    });
+  });
+}
+</code></pre>
+<p>Back at the shelter, that unique ID is the guard&#39;s checklist: he writes down the headquarters order number when he handles the signal. If the number&#39;s already on the list, he ignores the message and keeps the gate shut. The signal can arrive twice; the gate only opens once.</p>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>FURTHER READING</strong><p>Dual writes, idempotency and at-least-once delivery are covered in depth in <a href="https://amzn.to/4uIPnnF"><strong>Designing Data-Intensive Applications</strong></a> by Martin Kleppmann, probably the best book on modern distributed systems out there.</p></div></p>
+<h3>A word about 2PC</h3>
+<p>After the night of day 94, someone on the crisis committee proposed a different fix: headquarters would act as a central coordinator and require confirmation from <em>every</em> shelter before treating any operation as valid. First it would ask each shelter &quot;are you ready to commit?&quot; (phase 1), and only when they all said yes would it send the final order to commit (phase 2). Total guarantee, in theory.</p>
+<p>The problem is that while each shelter waits for the final confirmation, its resources are locked: nobody gets in or out until the coordinator closes the loop. And if headquarters goes down between the two phases (a power cut, a sniper, a zombie in the generator room), every shelter is frozen indefinitely, waiting for an order that never comes. What was a coordination point becomes a single point of failure. On top of that, not every shelter speaks the same radio protocol, and requiring all of them to support it is an operational constraint nobody can guarantee in the middle of the apocalypse.</p>
+<p>What we just described is the Two-Phase Commit protocol (2PC). In theory it solves the dual-write problem. In practice you&#39;ve turned a coordination point into a single point of failure, added latency to every operation and required every system to support the protocol. In high-availability systems the cost almost always outweighs the benefit. The Outbox pattern with idempotent consumers covers the vast majority of cases with much less operational complexity. Save 2PC for truly exceptional scenarios where you can afford the operational cost and atomicity is strictly non-negotiable.</p>
+<h3>Ordering and concurrency</h3>
+<p>When dozens of groups are sending radio alerts at the same time, messages can arrive in a different order than they were sent. A departure alert that shows up after the arrival alert can make the system think the survivor came in before he left.</p>
+<p>In highly concurrent systems, an earlier event can arrive after a later one. Adding a <strong>version or sequence number</strong> to the aggregate&#39;s events lets the Saga detect out-of-order events and reject them (or queue them). To keep two parallel instances of the same Saga from advancing the same state at once, the Saga&#39;s record has to be protected with pessimistic locking or a uniqueness constraint in the database, so two processes can&#39;t modify the same state at the same time.</p>
+<h2>2. A survivor in the wasteland: eventual consistency between aggregates</h2>
+<p>In part two we introduced <code>SurvivorTransferService</code> as the way to transfer a survivor between two shelters. Let&#39;s take a critical look at it. In fact, this was the very service that bit us on the night of day 94: with four survivors heading to Shelter 7 in parallel, the writes stepped on each other and two transfers ended up in an inconsistent state. The system thought those survivors were still in Shelter 3, which had already been sealed. Nobody knew where they were for hours.</p>
+<pre><code class="language-typescript">// From part 2: modifies TWO aggregates in the same flow
+export class SurvivorTransferService {
+  public transfer(
+    survivor: Survivor,
+    fromShelter: Shelter,
+    toShelter: Shelter
+  ): void {
+    if (survivor.isInfected()) throw new DomainError(&quot;...&quot;);
+    if (!toShelter.hasCapacity()) throw new DomainError(&quot;...&quot;);
+    if (survivor.isSpecialist() &amp;&amp; fromShelter.wouldBeUnsafeWithout(survivor)) {
+      throw new DomainError(&quot;...&quot;);
+    }
+
+    fromShelter.removeSurvivor(survivor.id);
+    toShelter.admit(survivor);
+    // Whoever calls this saves both shelters. Two aggregates. One transaction.
+  }
+}
+</code></pre>
+<p>The business logic is fine. The problem is what happens at scale: picture dozens of shelters sending survivors to the same well-stocked central shelter. Every transfer locks two database rows at once, the source shelter&#39;s and the destination&#39;s. With enough concurrency, you get an avalanche of cascading locks that can freeze the system at the worst possible moment.</p>
+<p>It also breaks DDD&#39;s golden rule: <strong>one aggregate, one transaction</strong>. Aggregates define consistency boundaries that, by design, should be independent of each other.</p>
+<h3>The fix: let the survivor walk</h3>
+<p>The physical version of what we want looks like this: the source shelter opens its gates, the survivor walks out into the wasteland, the gates close and the guard logs his departure. The destination shelter doesn&#39;t know anything yet. Hours later, the survivor shows up and bangs on the door. Only then does the destination shelter decide, with its own current rules, whether there&#39;s room.</p>
+<p>Each shelter only locks its own row. Never both at once.</p>
+<p><strong>Step 1</strong>: the initial command only touches the source shelter.</p>
+<pre><code class="language-typescript">// New method on Shelter: handles the departure and returns the survivor
+public transferOut(survivorId: string): Survivor {
+  const survivor = this.survivors.find(s =&gt; s.id === survivorId);
+  if (!survivor) {
+    throw new DomainError(`Survivor ${survivorId} not found`);
+  }
+  if (survivor.isInfected()) {
+    throw new DomainError(&quot;An infected survivor can&#39;t be transferred&quot;);
+  }
+  this.survivors = this.survivors.filter(s =&gt; s.id !== survivorId);
+  this.currentCount--;
+  return survivor;
+}
+
+// Handler: one transaction, one aggregate
+export class InitiateTransferHandler {
+  async handle(cmd: InitiateTransferCommand): Promise&lt;void&gt; {
+    await db.transaction(async (trx) =&gt; {
+      const fromShelter = await this.shelterRepo.findById(cmd.fromShelterId, trx);
+
+      // The source shelter applies its rules and hands back the survivor
+      const survivor = fromShelter.transferOut(cmd.survivorId);
+      await this.shelterRepo.save(fromShelter, trx);
+
+      // The survivor is &quot;in transit&quot;: we serialize him into the event
+      await trx(&quot;outbox_events&quot;).insert({
+        id: crypto.randomUUID(),
+        event_type: &quot;SurvivorTransferInitiated&quot;,
+        payload: JSON.stringify({
+          survivorId: cmd.survivorId,
+          fromShelterId: cmd.fromShelterId,
+          toShelterId: cmd.toShelterId,
+          survivorSnapshot: survivor.toSnapshot()  // More on this in section 3
+        }),
+        created_at: new Date(),
+        processed_at: null
+      });
+    });
+    // The transaction ends here. The destination shelter doesn&#39;t know anything yet.
+  }
+}
+</code></pre>
+<p><strong>Step 2</strong>: the destination shelter reacts on its own when it receives the event.</p>
+<pre><code class="language-typescript">eventBus.on(&quot;SurvivorTransferInitiated&quot;, async (event) =&gt; {
+  await db.transaction(async (trx) =&gt; {
+    const toShelter = await shelterRepo.findById(event.toShelterId, trx);
+    const survivor = Survivor.reconstitute(event.survivorSnapshot);
+
+    try {
+      // The destination applies its own rules right now
+      toShelter.admit(survivor);
+      await shelterRepo.save(toShelter, trx);
+
+      await trx(&quot;outbox_events&quot;).insert({
+        id: crypto.randomUUID(),
+        event_type: &quot;SurvivorTransferCompleted&quot;,
+        payload: JSON.stringify({
+          survivorId: event.survivorId,
+          shelterId: event.toShelterId
+        }),
+        created_at: new Date(),
+        processed_at: null
+      });
+    } catch (error) {
+      // The destination can&#39;t admit him: we emit the rejection
+      await trx(&quot;outbox_events&quot;).insert({
+        id: crypto.randomUUID(),
+        event_type: &quot;SurvivorAdmissionRejected&quot;,
+        payload: JSON.stringify({
+          survivorId: event.survivorId,
+          fromShelterId: event.fromShelterId,
+          toShelterId: event.toShelterId,
+          survivorSnapshot: event.survivorSnapshot,
+          reason: error.message
+        }),
+        created_at: new Date(),
+        processed_at: null
+      });
+    }
+  });
+});
+</code></pre>
+<pre class="mermaid">
+sequenceDiagram
+    actor G as Guard
+    participant O as Source shelter
+    participant DB as Database
+    participant W as OutboxWorker
+    participant D as Destination shelter
+
+    G-&gt;&gt;O: InitiateTransferCommand
+    rect rgb(20, 40, 20)
+        note over O,DB: Transaction 1: source only
+        O-&gt;&gt;O: transferOut(survivorId)
+        O-&gt;&gt;DB: save(fromShelter)
+        O-&gt;&gt;DB: outbox ← SurvivorTransferInitiated
+    end
+
+    W-&gt;&gt;DB: reads pending events
+    W-&gt;&gt;D: publishes SurvivorTransferInitiated
+
+    alt Destination has capacity
+        rect rgb(20, 20, 40)
+            note over D,DB: Transaction 2: destination only
+            D-&gt;&gt;D: admit(survivor)
+            D-&gt;&gt;DB: save(toShelter)
+            D-&gt;&gt;DB: outbox ← SurvivorTransferCompleted
+        end
+    else Destination is full
+        rect rgb(40, 20, 20)
+            note over D,DB: Transaction 2: compensation
+            D-&gt;&gt;DB: outbox ← SurvivorAdmissionRejected
+        end
+    end
+</pre>
+<h3>The case we can&#39;t ignore: the nomad</h3>
+<p>Eventual consistency opens a can of worms the design has to face: what happens if the survivor walks all the way to the destination shelter and they tell him there&#39;s no room? It&#39;s not a hypothetical. It happens when a simultaneous evacuation from another shelter filled up the destination while he was on the road. He&#39;s been walking for hours and the door won&#39;t open.</p>
+<p>The source shelter already took him off its roster. If we just try to send him back, we put him in danger, because there are zombies on the way back. Compensation isn&#39;t always possible, and the system has to model this state explicitly.</p>
+<pre><code class="language-typescript">eventBus.on(&quot;SurvivorAdmissionRejected&quot;, async (event) =&gt; {
+  // Option 1: redirect to another shelter with capacity
+  const alternative = await shelterRepo.findWithCapacity();
+  if (alternative) {
+    await outboxRepo.insert({
+      event_type: &quot;SurvivorTransferInitiated&quot;,
+      payload: JSON.stringify({
+        ...event,
+        toShelterId: alternative.id
+      })
+    });
+    return;
+  }
+
+  // Option 2: there&#39;s no alternative. The survivor is a Nomad.
+  // This isn&#39;t an error state: it&#39;s a legitimate domain concept.
+  await nomadRegistry.register({
+    survivorId: event.survivorId,
+    survivorSnapshot: event.survivorSnapshot,
+    lastKnownShelterId: event.fromShelterId,
+    reason: event.reason,
+    registeredAt: new Date()
+  });
+
+  await alertService.sendUrgentNotification(
+    `Survivor ${event.survivorId} has nowhere to go: start rescue protocol`
+  );
+});
+</code></pre>
+<p>The <strong>Nomad</strong> isn&#39;t a system error or an exception state. It&#39;s a fact of the domain that eventual consistency forces us to model. In a zombie apocalypse, some people end up without a shelter. Leaving that state out of the code won&#39;t stop it from happening. It&#39;ll just happen without anyone knowing.</p>
+<h3>Persisting the Saga&#39;s state</h3>
+<p>The Saga coordinating the evacuation always knows which survivors have been transferred and which phase the process is in. But what if the server goes down halfway through the evacuation? Without persistence, the Saga loses that context when it restarts and the system is left in an unknown state: some survivors are already in shelter B, others are still in A, and nobody knows exactly how many or which ones.</p>
+<p>The fix is to persist the Saga&#39;s state in its own table, inside the same transaction as the aggregate&#39;s changes:</p>
+<pre><code class="language-typescript">// One row per running Saga instance
+// saga_id | saga_type | state (JSON) | current_step | started_at | updated_at
+
+export class EvacuationSaga {
+  private survivorsTransferred: string[] = [];
+  private currentStep: &quot;initiating&quot; | &quot;transferring&quot; | &quot;completing&quot; | &quot;compensating&quot; = &quot;initiating&quot;;
+
+  public toState(): object {
+    return {
+      survivorsTransferred: this.survivorsTransferred,
+      currentStep: this.currentStep
+    };
+  }
+
+  public static reconstitute(savedState: Record&lt;string, unknown&gt;): EvacuationSaga {
+    const saga = new EvacuationSaga();
+    saga.survivorsTransferred = savedState[&quot;survivorsTransferred&quot;] as string[];
+    saga.currentStep = savedState[&quot;currentStep&quot;] as typeof saga.currentStep;
+    return saga;
+  }
+}
+</code></pre>
+<p>If the server goes down while the survivors are on the road, the Saga knows exactly where it left off when it comes back: who already made it across, who didn&#39;t, and what the next step is (or which compensation to run). That&#39;s what makes Sagas the resilient mechanism for long-running operations. The logic itself is ordinary; what matters is that it survives restarts.</p>
+<p><img src="/images/20260321/ddd-parte4-consistencia.webp" alt="Tactical map showing a survivor in transit between two shelters, and a nomad in the wasteland when no shelter has room (labels in Spanish)"></p>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>FURTHER READING</strong><p>The Saga pattern and handling eventual consistency in microservices are covered in detail in <a href="https://amzn.to/3NP7YxX"><strong>Microservices Patterns</strong></a> by Chris Richardson.</p></div></p>
+<h2>3. The Snapshot pattern: persistence without giving up purity</h2>
+<p>There&#39;s a third problem that didn&#39;t cause the night of day 94, but would have shown up sooner or later: how does the repository save and load an aggregate&#39;s internal state without breaking its encapsulation?</p>
+<p>In part two we showed the PostgreSQL repository like this:</p>
+<pre><code class="language-typescript">export class PostgreSQLShelterRepository implements ShelterRepository {
+  async findById(id: string): Promise&lt;Shelter | null&gt; {
+    const row = await db.query(&quot;SELECT * FROM shelters WHERE id = ?&quot;, [id]);
+    if (!row) return null;
+    return this.mapToAggregate(row); // ← How does this method work?
+  }
+}
+</code></pre>
+<p>And we left it there. That <code>mapToAggregate</code> hides exactly the problem we need to talk about now.</p>
+<h3>The wall: how does the repository get to the private state?</h3>
+<p>The shelter&#39;s <code>survivors</code> and <code>supplies</code> arrays are private. They have no setters. That&#39;s the right design: nobody should be able to change them from outside without going through the business methods.</p>
+<p>But the repository needs to read that state to save it, and rebuild it to load it. Without an explicit solution, teams end up doing one of two things:</p>
+<pre><code class="language-typescript">// ❌ WRONG: ORM decorators right in the domain
+class Shelter {
+  @Column()
+  public id: string;
+
+  @OneToMany(() =&gt; Survivor)
+  public survivors: Survivor[];  // ← private... but now with a TypeORM decorator
+}
+
+// ❌ WRONG: Reflection to get around privacy
+const shelter = new Shelter(row.id, row.capacity);
+(shelter as any)[&quot;survivors&quot;] = survivors.map(mapRow);
+</code></pre>
+<p>Both options wreck what we were protecting. The first one couples the domain to the ORM: if you switch from TypeORM to Prisma, or to raw PostgreSQL, or to a notebook, you have to touch your most critical business classes. The second one uses <code>(shelter as any)</code> to force its way past TypeScript, which is the same thing, just more honest about what it&#39;s doing.</p>
+<h3>The fix: the Snapshot pattern</h3>
+<p>The idea is that the aggregate itself exposes a flat representation of its state, purely so infrastructure can work with it. An object with no behavior and no business rules, just data:</p>
+<pre><code class="language-typescript">// Snapshot interface: data only, no behavior
+export interface ShelterSnapshot {
+  id: string;
+  capacity: number;
+  currentCount: number;
+  survivors: Array&lt;{ id: string; name: string; health: number }&gt;;
+  supplies: Array&lt;{ name: string; amount: number }&gt;;
+}
+
+export interface SurvivorSnapshot {
+  id: string;
+  name: string;
+  health: number;
+}
+</code></pre>
+<p>The aggregate gets two new methods: one to extract its state and one to rebuild itself from a snapshot.</p>
+<pre><code class="language-typescript">export class Shelter {
+  private survivors: Survivor[] = [];
+  private supplies: Supply[] = [];
+  private currentCount = 0;
+
+  constructor(
+    public readonly id: string,
+    public readonly capacity: number
+  ) {}
+
+  // ── Existing business methods ───────────────────────────────────────────────
+
+  public admit(s: Survivor): void {
+    if (this.currentCount + 1 &gt; this.capacity) {
+      throw new DomainError(&quot;Shelter full: we can&#39;t admit any more survivors&quot;);
+    }
+    this.survivors.push(s);
+    this.currentCount++;
+  }
+
+  // ... rest of the business methods
+
+  // ── Persistence ─────────────────────────────────────────────────────────────
+
+  /**
+   * Returns the current state as a plain object.
+   * Only the repository should use it, to persist.
+   */
+  public toSnapshot(): ShelterSnapshot {
+    return {
+      id: this.id,
+      capacity: this.capacity,
+      currentCount: this.currentCount,
+      survivors: this.survivors.map(s =&gt; s.toSnapshot()),
+      supplies: this.supplies.map(s =&gt; ({ name: s.name, amount: s.amount }))
+    };
+  }
+
+  /**
+   * Rebuilds a Shelter from a snapshot stored in the database.
+   * It does NOT apply business invariants: it&#39;s loading a historical fact, not processing a new command.
+   */
+  public static reconstitute(snapshot: ShelterSnapshot): Shelter {
+    const shelter = new Shelter(snapshot.id, snapshot.capacity);
+    shelter.currentCount = snapshot.currentCount;
+    shelter.survivors = snapshot.survivors.map(s =&gt; Survivor.reconstitute(s));
+    shelter.supplies = snapshot.supplies.map(s =&gt; new Supply(s.name, s.amount));
+    return shelter;
+  }
+}
+
+export class Survivor {
+  constructor(
+    public readonly id: string,
+    public name: string,
+    public health: number
+  ) {}
+
+  public toSnapshot(): SurvivorSnapshot {
+    return { id: this.id, name: this.name, health: this.health };
+  }
+
+  public static reconstitute(snapshot: SurvivorSnapshot): Survivor {
+    return new Survivor(snapshot.id, snapshot.name, snapshot.health);
+  }
+}
+</code></pre>
+<h3>Why <code>reconstitute</code> skips the invariants: the time trap</h3>
+<p>This is the deepest lesson in this section, so let&#39;s get it straight before moving on: there&#39;s a fundamental difference between <strong>acting in the present</strong> and <strong>reading the past</strong>.</p>
+<p>Picture the sealed files in the bunker&#39;s archive. The September 15 entry says: &quot;100 survivors admitted, shelter at capacity.&quot; When the guard opens that folder today, he doesn&#39;t check whether the shelter has enough oxygen for 100 people. Why would he? That already happened, and it was valid at the time. Reading the file doesn&#39;t trigger any of today&#39;s rules. It just brings back the memory of what was.</p>
+<p><code>reconstitute</code> works exactly like that. It doesn&#39;t process a new command: it rebuilds a state that already existed and was correct when it was saved. Business invariants apply to new commands, not to history.</p>
+<p>Say that on day 40, with the information available back then, the business rule set a shelter&#39;s maximum capacity at 100 people. The shelter filled up with 100 survivors and that state was saved to the database.</p>
+<p>On day 80, the ventilation system in the north sector collapsed, which forced the maximum capacity down to 50 people and the code to be updated to match.</p>
+<p>If the repository tried to rebuild the shelter by running all 100 survivors through <code>admit()</code> one by one, the system would throw an exception at survivor number 51 and fall over. You couldn&#39;t even load the system to see who&#39;s inside.</p>
+<pre><code class="language-typescript">// ❌ What the repository must NOT do:
+const shelter = new Shelter(row.id, row.capacity); // capacity = 50 in the current code
+for (const survivorRow of survivorRows) {
+  shelter.admit(new Survivor(survivorRow.id, ...)); // ← throws at survivor 51
+}
+
+// ✅ What it should do:
+const shelter = Shelter.reconstitute(snapshot); // loads directly, no validation
+</code></pre>
+<p><code>reconstitute</code> doesn&#39;t validate because the data comes from your own database: these are <strong>facts that already happened</strong> and that were valid when they were saved. You&#39;re not trying to squeeze 50 more people in today. You&#39;re just waking the object up so it remembers how many people it has inside.</p>
+<p>Invariants apply to <strong>new commands</strong>, not to history. If someone tries to admit a new survivor under the new rule of 50, <code>admit()</code> will rightly turn them away.</p>
+<h3>The updated repository</h3>
+<p>With <code>toSnapshot()</code> and <code>reconstitute()</code> in place, the repository stays clean and never touches the domain:</p>
+<pre><code class="language-typescript">export class PostgreSQLShelterRepository implements ShelterRepository {
+  async findById(id: string): Promise&lt;Shelter | null&gt; {
+    const row = await db(&quot;shelters&quot;).where({ id }).first();
+    if (!row) return null;
+
+    const survivors = await db(&quot;survivors&quot;).where({ shelter_id: id });
+    const supplies = await db(&quot;supplies&quot;).where({ shelter_id: id });
+
+    // Rebuild from the snapshot: no ORM decorators, no reflection
+    return Shelter.reconstitute({
+      id: row.id,
+      capacity: row.capacity,
+      currentCount: row.current_count,
+      survivors: survivors.map(s =&gt; ({ id: s.id, name: s.name, health: s.health })),
+      supplies: supplies.map(s =&gt; ({ name: s.name, amount: s.amount }))
+    });
+  }
+
+  async save(shelter: Shelter, trx?: Knex.Transaction): Promise&lt;void&gt; {
+    const conn = trx ?? db;
+    const snap = shelter.toSnapshot(); // Ask the aggregate for its picture
+
+    await conn(&quot;shelters&quot;)
+      .insert({ id: snap.id, capacity: snap.capacity, current_count: snap.currentCount })
+      .onConflict(&quot;id&quot;).merge();
+
+    // Replace the survivors: simple enough for this model
+    await conn(&quot;survivors&quot;).where({ shelter_id: snap.id }).delete();
+    if (snap.survivors.length &gt; 0) {
+      await conn(&quot;survivors&quot;).insert(
+        snap.survivors.map(s =&gt; ({ ...s, shelter_id: snap.id }))
+      );
+    }
+
+    await conn(&quot;supplies&quot;).where({ shelter_id: snap.id }).delete();
+    if (snap.supplies.length &gt; 0) {
+      await conn(&quot;supplies&quot;).insert(
+        snap.supplies.map(s =&gt; ({ ...s, shelter_id: snap.id }))
+      );
+    }
+  }
+}
+</code></pre>
+<p>The domain knows nothing about SQL. The infrastructure knows nothing about business rules. The boundary is exactly where it should be.</p>
+<p>This approach is a variant of the <strong>Data Mapper</strong> pattern: instead of an external mapper that has to know the aggregate&#39;s internal structure (breaking encapsulation), the aggregate itself exposes and consumes its serializable representation through <code>toSnapshot()</code> and <code>reconstitute()</code>. The effect is the same as using explicit mapping DTOs, without coupling infrastructure to the domain. The domain doesn&#39;t know there&#39;s a SQL table; the infrastructure doesn&#39;t know which business rules the domain enforces.</p>
+<p><img src="/images/20260321/ddd-parte4-snapshot.webp" alt="Diagram of the Snapshot pattern (labels in Spanish)"></p>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>FURTHER READING</strong><p>The Data Mapper pattern, which Snapshot is a variant of, is documented in <a href="https://amzn.to/4lMkNFJ"><strong>Patterns of Enterprise Application Architecture</strong></a> by Martin Fowler (the same book that covers the Unit of Work pattern mentioned earlier).</p></div></p>
+<h2>4. Putting it all together: three days in the shelter</h2>
+<p>Time for the full drill. The code is on <a href="https://github.com/jafs/ddd-zombie-patterns">GitHub</a>, with three chained scenarios covering everything we&#39;ve seen: admission, transfer and the Nomad case with real concurrency.</p>
+<p><strong>Day 95: María and Carlos arrive at Shelter 7</strong></p>
+<p>Shelter 7 has room for two people. <code>AdmitSurvivorHandler</code> handles each arrival separately: it loads the shelter from the repository (using <code>reconstitute</code> under the hood), calls <code>shelter.admit()</code> so the domain applies its rules, persists the new state (using <code>toSnapshot</code>) and leaves the <code>SurvivorAdmitted</code> event in the outbox. The worker publishes it, Medical schedules the checkups and Logistics updates the rations. The shelter is now full.</p>
+<pre><code class="language-text">AdmitSurvivorHandler → [Domain] admit() → [Repo] toSnapshot → [Outbox] SurvivorAdmitted
+OutboxWorker → Medical schedules checkup · Logistics updates rations
+</code></pre>
+<p><strong>Day 96: Carlos moves to Shelter 8</strong></p>
+<p>Shelter 7 is full and Carlos needs to move. <code>InitiateTransferHandler</code> only touches the source shelter: it takes Carlos out with <code>transferOut()</code>, saves the updated state and emits <code>SurvivorTransferInitiated</code> with Carlos&#39;s snapshot serialized inside. One transaction, one aggregate. The worker processes the event: <code>TransferEventHandlers</code> loads Shelter 8, applies its own rules and admits Carlos. Shelter 8: full.</p>
+<pre><code class="language-text">InitiateTransferHandler → [Domain] transferOut() → [Outbox] SurvivorTransferInitiated
+OutboxWorker → TransferEventHandlers → [Domain] admit() at destination → SurvivorTransferCompleted
+</code></pre>
+<p><strong>Day 97: Pedro becomes a Nomad</strong></p>
+<p>Pedro takes the spot Carlos left in Shelter 7 (so the shelter is full again), and then his transfer to Shelter 8 starts. At that point Pedro&#39;s event is sitting in the outbox, waiting to be processed. Before the worker gets to it, Ana arrives and takes the spot Pedro just freed up in Shelter 7. When the worker finally processes the transfer, Shelter 8 is full, and so is Shelter 7. There&#39;s no alternative. Pedro is a Nomad and his record shows up in <code>data/nomads/</code>.</p>
+<p>This third scenario isn&#39;t made up. It&#39;s exactly what happens when eventual consistency and concurrency cross paths: the system can&#39;t guarantee the destination will still be available between the moment the transfer order goes out and the moment it runs. Adding more locks won&#39;t fix it (that sends us right back to the problem in section 2). What does fix it is modeling the Nomad for what it is: a fact of the domain with its own state, its own alert and its own rescue protocol.</p>
+<pre><code class="language-text">InitiateTransferHandler → [Outbox] SurvivorTransferInitiated (Pedro in transit)
+[Concurrency] Ana admitted → Shelter 7 full
+OutboxWorker → Shelter 8 full → SurvivorAdmissionRejected
+             → no alternative → Pedro registered in data/nomads/
+</code></pre>
+<h2>5. The shelter holds</h2>
+<p>Four articles later, the system has gone from a <code>user.status = 2</code> to a domain that speaks the language of the apocalypse, protects its invariants, coordinates several contexts without coupling them to each other and persists its state without giving up its purity.</p>
+<p>But the most important lesson isn&#39;t technical. DDD is, above all, an ongoing conversation with the domain. The tools (bounded contexts, aggregates, repositories, Outbox, Snapshots) come from listening carefully to that domain and modeling what you find, including the awkward states, like the nomad survivor a comfortable system would rather ignore.</p>
+<p>A well-modeled domain isn&#39;t one without edge cases. It&#39;s one that names them, handles them and turns them into code anyone on the team can read without opening the docs.</p>
+<p>Keep the gates shut and the code clean.</p>
+<p>In the next and final installment we&#39;ll wrap up the series with a frequently asked questions article, a quick DDD checklist to keep handy and, maybe most important of all, an honest guide to when DDD is worth it and when it isn&#39;t. Because not every apocalypse needs a rich domain.</p>
+<p><strong>Other articles in the series</strong></p>
+<ul>
+<li><a href="/articles/en/posts/20260221.html">Part 1</a>: Ubiquitous language, bounded contexts, entities, value objects and aggregates.</li>
+<li><a href="/articles/en/posts/20260228.html">Part 2</a>: Domain services, repositories, application layer and domain events.</li>
+<li><a href="/articles/en/posts/20260306.html">Part 3</a>: Sagas, antipatterns and tests.</li>
+<li><a href="/articles/en/posts/20260402.html">FAQ</a>: Frequently asked questions.</li>
+</ul>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS CONTINUES IN THE SHELTER</strong><p>If this left you wanting more architecture, <a href="/books/en/ddd-zombie.html" data-umami-event="book-callout" data-umami-event-book="ddd" data-umami-event-lang="en"><strong>Domain-Driven Design in a Zombie Apocalypse</strong></a> tells the whole story: entities, aggregates, bounded contexts, and a shelter that holds up as the project grows. In paperback and on Kindle, with a free sample if you want to look inside first.</p><p>To pick up where this article leaves off, the book has:</p><ul><li>Chapter 7, “Repositories”: the Snapshot pattern, CQRS and several persistence technologies in the same context.</li><li>Chapter 9, “Domain events”: the Outbox pattern, at-least-once delivery and idempotent consumers.</li><li>Chapter 11, “Sagas”: what to do when there's no going back, stuck Sagas and choreography.</li></ul></div>
+    </article>
+  </main>
+  <footer class="pie">
+  <nav aria-label="Social">
+    <a href="https://www.linkedin.com/in/joseafs/" target="_blank" rel="noopener noreferrer">[ linkedin ]</a>
+    <a href="https://www.youtube.com/@jafsdeveloper" target="_blank" rel="noopener noreferrer">[ youtube ]</a>
+    <a href="https://www.instagram.com/jafs_developer/" target="_blank" rel="noopener noreferrer">[ instagram ]</a>
+    <a href="https://github.com/jafs" target="_blank" rel="noopener noreferrer">[ github ]</a>
+    <a href="https://ko-fi.com/joseafs" target="_blank" rel="noopener noreferrer" data-umami-event="kofi" data-umami-event-from="pie">[ ko-fi ]</a>
+    <a href="/articles/en/feed.xml">[ rss ]</a>
+  </nav>
+  <span class="cursor">© 2026 José Antonio Fuentes Santiago · end of transmission</span>
+</footer>
+
+</div></div>
+  <script src="/js/highlight.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DDD in a Zombie Apocalypse. Part 2 — JAFS</title>
+  <meta name="description" content="In the first installment of this series we laid the groundwork for bringing DDD into our camp. We set up a ubiquitous language to close the gap between what ..." />
+  <meta name="author" content="José Antonio Fuentes Santiago" />
+  <meta name="keywords" content="José Antonio Fuentes Santiago, JAFS, Programming, DDD" />
+  <meta name="article:published_time" content="2026-02-28T00:00:00.000Z" />
+  
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://jafs.es/articles/en/posts/20260228.html" />
+  <meta property="og:title" content="DDD in a Zombie Apocalypse. Part 2" />
+  <meta property="og:description" content="In the first installment of this series we laid the groundwork for bringing DDD into our camp. We set up a ubiquitous language to close the gap between what ..." />
+  <meta property="og:site_name" content="JAFS" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://jafs.es/images/ddd-2.webp" />
+  
+  <meta property="article:published_time" content="2026-02-28T00:00:00.000Z" />
+  
+  <meta property="article:author" content="José Antonio Fuentes Santiago" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DDD in a Zombie Apocalypse. Part 2" />
+  <meta name="twitter:description" content="In the first installment of this series we laid the groundwork for bringing DDD into our camp. We set up a ubiquitous language to close the gap between what ..." />
+  <meta name="twitter:image" content="https://jafs.es/images/ddd-2.webp" />
+  
+
+  <!-- Canonical & RSS -->
+  <link rel="canonical" href="https://jafs.es/articles/en/posts/20260228.html" />
+  <link rel="alternate" hreflang="es" href="https://jafs.es/articles/posts/20260228.html" />
+  <link rel="alternate" hreflang="en" href="https://jafs.es/articles/en/posts/20260228.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jafs.es/articles/posts/20260228.html" />
+  <link rel="alternate" type="application/rss+xml" title="JAFS" href="/articles/en/feed.xml" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="stylesheet" href="/css/dist.css">
+  <link rel="stylesheet" href="/css/github-dark.min.css">
+  <link rel="stylesheet" href="/css/terminal.css">
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "DDD in a Zombie Apocalypse. Part 2",
+  "author": {
+    "@type": "Person",
+    "name": "José Antonio Fuentes Santiago"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "José Antonio Fuentes Santiago"
+  },
+  "description": "In the first installment of this series we laid the groundwork for bringing DDD into our camp. We set up a ubiquitous language to close the gap between what ...",
+  "url": "https://jafs.es/articles/en/posts/20260228.html",
+  "inLanguage": "en",
+  "translationOfWork": {
+    "@type": "Article",
+    "@id": "https://jafs.es/articles/posts/20260228.html"
+  },
+  "datePublished": "2026-02-28T00:00:00.000Z",
+  "image": "https://jafs.es/images/ddd-2.webp"
+}
+  </script>
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="56549d62-265c-4a48-886d-5538b68e16ed"></script>
+</head>
+<body>
+<div class="crt"><div class="envoltorio">
+  <a href="#contenido" class="saltar">[ skip to content ]</a>
+<header class="cabecera">
+  <a href="/" class="marca" title="José Antonio Fuentes Santiago" aria-label="José Antonio Fuentes Santiago, home">
+    <img src="/images/logo-mini.webp" alt="" width="40" height="40" />
+    <span><span class="marca-nombre">JAFS</span><span class="marca-sub">José Antonio Fuentes Santiago</span></span>
+  </a>
+  <div class="controles">
+    <nav class="menu" aria-label="Main">
+      <a href="/index.html" class="">home</a>
+      <a href="/articles/en/" class="activo">articles</a>
+      <a href="/books/en/" class="">books</a>
+      <a href="/about.html" class="">about (es)</a>
+    </nav>
+    <form action="/search.html" method="get" class="buscar" role="search">
+      <label for="buscar-cabecera">grep</label>
+      <input type="search" id="buscar-cabecera" name="q" placeholder="search..." aria-label="Search articles (Spanish)" />
+    </form>
+  </div>
+</header>
+
+  <main id="contenido">
+    <article class="articulo prose caja">
+      <h1>DDD in a Zombie Apocalypse. Part 2</h1><p class="fecha-articulo">2026-02-28 · <a href="/articles/posts/20260228.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><p>In the <a href="/articles/en/posts/20260221.html">first installment</a> of this series we laid the groundwork for bringing DDD into our camp. We set up a <strong>ubiquitous language</strong> to close the gap between what the group leader says and what the developer writes. We split the system into <strong>bounded contexts</strong> so Medical, Logistics and Command stop stepping on each other&#39;s toes. We learned to tell <strong>entities</strong> from <strong>value objects</strong>, and finally we saw how <strong>aggregates</strong> act as the guard at the shelter door: nobody changes anything without going through them. I&#39;d read that one first, because we&#39;ll reuse several of the classes we defined there.</p>
+<p>All of that was the inside. The core. The logic that keeps order within the walls.</p>
+<p>But a shelter needs more than that to survive. It needs operations that involve several people at once, ways to communicate without creating direct dependencies between contexts, and a way to persist state without the domain knowing whether you&#39;re on PostgreSQL or a pile of beat-up notebooks. Someone has to coordinate all of it without becoming the one person who knows everything and controls everything. You know how zombie apocalypses go: whoever knows where the generator keys are, has access to the critical supplies and understands how the ventilation works is, without fail, the first one to turn at the worst possible moment. And when that happens, the whole system goes down because nobody else knows how it works.</p>
+<p>That&#39;s what this second part is about: <strong>domain services</strong>, <strong>repositories</strong>, the <strong>application layer</strong> and <strong>domain events</strong>.</p>
+<p><img src="/images/20260228/ddd-parte2-refugio.webp" alt="Outside the shelter: capacity maxed out and zombies prowling around (labels in Spanish)"></p>
+<h2>1. Domain Services</h2>
+<p>Sometimes you run into business logic that doesn&#39;t fit naturally in any entity or value object. It isn&#39;t the job of a single aggregate. It touches concepts from several of them, or it&#39;s just a domain operation that doesn&#39;t &quot;belong&quot; to anyone in particular.</p>
+<h3>When do you need a domain service?</h3>
+<p>Ask yourself: is this logic the responsibility of a Survivor? Of a Shelter? If the answer is &quot;not really, it&#39;s something that happens between them&quot; or &quot;it&#39;s a calculation that pulls information from several places&quot;, you probably need a <strong>domain service</strong>.</p>
+<p>A domain service holds pure business logic. It doesn&#39;t do I/O (no databases, no external services), it keeps no internal state, and it works on the parameters it receives to return a result. It shouldn&#39;t turn into a junk drawer of assorted utilities either: it exists to express domain rules under a clear name.</p>
+<h3>A real example: calculating infection risk</h3>
+<p>Picture this. Luis, one of our scouts, just got back with a torn suit and a scared look on his face. He was surrounded by infected, but he says he kept his distance... more or less. The shelter&#39;s doctor needs to work out his real chance of infection based on how close he got to the zombies and how long he was exposed. This logic:</p>
+<ul>
+<li>Isn&#39;t Luis&#39;s responsibility (the <code>Survivor</code>). He doesn&#39;t decide whether he gets infected, he just suffers the consequences.</li>
+<li>Isn&#39;t the <code>Shelter</code>&#39;s responsibility either. It&#39;s a calculation that can happen outside too.</li>
+<li>Is a <strong>domain rule</strong> that depends on the physics of the zombie apocalypse.</li>
+</ul>
+<p>Given all that, this is where a domain service comes in:</p>
+<pre><code class="language-typescript">export class InfectionSpreadService {
+  /**
+   * Calculates the chance of infection from distance and exposure time
+   *
+   * @param distanceMeters - Distance to the infected person in meters
+   * @param exposureMinutes - Minutes of exposure
+   * @returns Probability between 0 (no risk) and 1 (certain infection)
+   */
+  public chanceOfInfection(
+    distanceMeters: number,
+    exposureMinutes: number
+  ): number {
+    // Domain rule: the closer you are, the higher the risk
+    // At 0 meters = maximum risk (1.0)
+    // At 20+ meters = no risk (0.0)
+    const base = Math.max(0, 1 - distanceMeters / 20);
+
+    // Domain rule: exposure time increases the risk
+    // Under 60 minutes = risk proportional to time
+    // 60+ minutes = maximum factor (1.0)
+    const timeFactor = Math.min(1, exposureMinutes / 60);
+
+    // Infection formula: combine distance and time
+    // Starts at 50% of the base and grows to 100% with time
+    return Math.min(1, base * (0.5 + 0.5 * timeFactor));
+  }
+}
+
+const infectionSpreadService = new InfectionSpreadService();
+
+// Using the service
+const risk1 = infectionSpreadService.chanceOfInfection(5, 30);
+console.log(risk1);
+// ~0.59 (59% chance: Luis goes into isolation)
+
+const risk2 = infectionSpreadService.chanceOfInfection(15, 90);
+console.log(risk2);
+// ~0.25 (25% chance: farther away, but he was out there a long time)
+
+const risk3 = infectionSpreadService.chanceOfInfection(1, 120);
+console.log(risk3);
+// ~0.95 (95% chance: Luis is pretty much gone)
+</code></pre>
+<h3>Who uses this service?</h3>
+<p>This service is <strong>pure domain logic</strong>, so it can be used by:</p>
+<ul>
+<li>The <code>Shelter</code> aggregate, when it decides whether to trigger an automatic quarantine.</li>
+<li>A process that simulates interactions between survivors.</li>
+<li>The application layer, when it has to decide whether an <code>ExposedSurvivor</code> should be marked as <code>Infected</code> (we&#39;ll get to that layer in section 3).</li>
+</ul>
+<p>What matters is that the business logic (how infection is calculated) lives in one place, under a clear name that says what it does. If tomorrow the zombie experts announce that &quot;actually, it spreads faster through the air&quot;, you only change this service.</p>
+<h3>When the service coordinates several aggregates</h3>
+<p>The previous example is a &quot;pure&quot; service: it just does math on primitive values. There&#39;s another situation that&#39;s just as valid, though: business logic that <strong>involves several aggregates at once</strong>.</p>
+<p>Say we need to move a survivor from one shelter to another. The operation has specific business rules:</p>
+<ul>
+<li>An infected survivor can&#39;t be transferred.</li>
+<li>The destination shelter must have room.</li>
+<li>If the survivor is a specialist (doctor, engineer), the source shelter can&#39;t drop below its required minimum of specialists.</li>
+</ul>
+<p>Where does this logic live? Not in the shelter (<code>Shelter</code>), which knows nothing about the other shelter. Not in the survivor (<code>Survivor</code>), who doesn&#39;t decide where they go. It&#39;s a rule that spans two aggregates, and that&#39;s where the domain service steps in.</p>
+<pre><code class="language-typescript">export class SurvivorTransferService {
+  /**
+   * Validates and carries out the transfer of a survivor between two shelters,
+   * applying every business rule in the domain.
+   *
+   * ⚠️ The aggregates must arrive already loaded: this service
+   * doesn&#39;t touch repositories or the database.
+   */
+  public transfer(
+    survivor: Survivor,
+    fromShelter: Shelter,
+    toShelter: Shelter
+  ): void {
+    // Domain rule: infected survivors don&#39;t get moved
+    if (survivor.isInfected()) {
+      throw new DomainError(&quot;An infected survivor can&#39;t be transferred&quot;);
+    }
+
+    // Domain rule: the destination must have room
+    if (!toShelter.hasCapacity()) {
+      throw new DomainError(`Shelter ${toShelter.id} is at capacity`);
+    }
+
+    // Domain rule: a specialist can&#39;t leave if that drops the source
+    // shelter below the safety minimum
+    if (survivor.isSpecialist() &amp;&amp; fromShelter.wouldBeUnsafeWithout(survivor)) {
+      throw new DomainError(
+        `${survivor.name} is a specialist and leaving would put the shelter in a critical situation`
+      );
+    }
+
+    // Apply the transfer to both aggregates
+    fromShelter.removeSurvivor(survivor.id);
+    toShelter.admit(survivor);
+  }
+}
+</code></pre>
+<p>The key is in the comment: <strong>the aggregates arrive already loaded</strong>. This service doesn&#39;t know or care whether the data came from PostgreSQL, a cache or a grimy filing cabinet. It just applies domain rules to domain objects.</p>
+<p>Even though <code>SurvivorTransferService</code> coordinates the move between two shelters, the aggregates still have the final say. The service doesn&#39;t do <code>shelter.count++</code> by hand (that would break encapsulation). It calls <code>toShelter.admit()</code>, and the aggregate makes sure its invariant (&quot;never go over maximum capacity&quot;, for example) holds. If the service tried to force something illegal, the aggregate would throw and protect the shelter&#39;s integrity.</p>
+<p><img src="/images/20260228/ddd-parte2-diagrama-servicio.png" alt="Class diagram (labels in Spanish)"></p>
+<h2>2. Repositories</h2>
+<p>We have aggregates with well-guarded business rules and domain services that calculate important things. One piece is still missing, and it&#39;s a big one: how do we save these aggregates to the database and get them back?</p>
+<h3>The persistence problem</h3>
+<p>Think of it this way. The shelter&#39;s doctor knows how to treat wounds, stitch up bites and spot the first symptoms of a zombie infection. But there&#39;s no reason for them to know where the cabinet with the medical records is, or how the medical supply room is organized. Those are two completely different jobs. The day we change the filing system, the doctor doesn&#39;t have to learn anything new. They just keep doing their job.</p>
+<p>Same with the domain and persistence.</p>
+<p>If we let our aggregates know how they get stored in the database, we&#39;d be mixing two completely different responsibilities:</p>
+<pre><code class="language-typescript">// ❌ AWFUL: The aggregate knows about SQL
+class Shelter {
+  public async save(): Promise&lt;void&gt; {
+    await db.query(
+      &quot;UPDATE shelters SET capacity = ?, current_count = ? WHERE id = ?&quot;,
+      [this.capacity, this.currentCount, this.id]
+    );
+    // And now what do we do with the survivors? Another table? JSON?
+  }
+}
+</code></pre>
+<p>That throws separation of concerns out the window. The domain shouldn&#39;t know whether you persist data with PostgreSQL, MongoDB, JSON files or carrier pigeons.</p>
+<h3>The fix: repositories as abstractions</h3>
+<p>A <strong>repository</strong> is an abstraction that behaves like an in-memory collection, while underneath it can store the data wherever it needs to. It&#39;s the go-between for the pure domain and the dirty infrastructure. In DDD it&#39;s always an <strong>interface</strong> (or an abstract class). The domain uses that interface without knowing how it&#39;s implemented:</p>
+<pre><code class="language-typescript">// This goes in the DOMAIN layer
+// It defines WHAT operations we need, not HOW they&#39;re done
+export interface ShelterRepository {
+  // Find a shelter by its ID
+  findById(id: string): Promise&lt;Shelter | null&gt;;
+
+  // Save a shelter (create or update)
+  save(shelter: Shelter): Promise&lt;void&gt;;
+
+  // Find shelters near some coordinates
+  findAllNear(coords: Coordinates, radiusKm: number): Promise&lt;Shelter[]&gt;;
+
+  // Find every shelter with room available
+  findWithCapacity(): Promise&lt;Shelter[]&gt;;
+}
+</code></pre>
+<p>Look at what&#39;s <strong>NOT</strong> in this interface:</p>
+<ul>
+<li>❌ No SQL, MongoDB or any other specific technology</li>
+<li>❌ Nothing about tables, collections or data structure</li>
+<li>❌ Nothing about connections, transactions or pooling</li>
+</ul>
+<p>Only domain operations, in the language of the business: &quot;find shelter&quot;, &quot;save shelter&quot;, &quot;find nearby&quot;.</p>
+<h3>Implementations go in infrastructure</h3>
+<p>The concrete implementation (SQL, Mongo, in-memory) lives in the <strong>infrastructure layer</strong>, fully separated from the domain:</p>
+<pre><code class="language-typescript">// This goes in the INFRASTRUCTURE layer
+export class PostgreSQLShelterRepository implements ShelterRepository {
+  async findById(id: string): Promise&lt;Shelter | null&gt; {
+    const row = await db.query(&quot;SELECT * FROM shelters WHERE id = ?&quot;, [id]);
+    if (!row) return null;
+
+    // Map from the database row to the aggregate
+    return this.mapToAggregate(row);
+  }
+
+  async save(shelter: Shelter): Promise&lt;void&gt; {
+    // Here we decide how to persist the aggregate
+    await db.query(
+      &quot;INSERT INTO shelters ... ON CONFLICT UPDATE ...&quot;,
+      [shelter.id, shelter.capacity, /* etc */]
+    );
+  }
+
+  // ... other methods
+}
+
+// We could also have an in-memory implementation for tests
+export class InMemoryShelterRepository implements ShelterRepository {
+  private shelters: Map&lt;string, Shelter&gt; = new Map();
+
+  async findById(id: string): Promise&lt;Shelter | null&gt; {
+    return this.shelters.get(id) || null;
+  }
+
+  async save(shelter: Shelter): Promise&lt;void&gt; {
+    this.shelters.set(shelter.id, shelter);
+  }
+
+  // ... other methods
+}
+</code></pre>
+<h3>What you get out of it</h3>
+<ol>
+<li><strong>A pure domain</strong>: Aggregates know nothing about persistence. They only hold business logic.</li>
+<li><strong>Testability</strong>: You can test your domain with an <code>InMemoryRepository</code>, no real database to spin up.</li>
+<li><strong>Flexibility</strong>: You can switch from PostgreSQL to MongoDB without touching a single line of the domain. You only swap the repository implementation.</li>
+<li><strong>Dependency inversion</strong>: The domain defines the interface it needs, and infrastructure implements it. The domain doesn&#39;t depend on infrastructure, it&#39;s the other way around (that&#39;s the <a href="/articles/posts/20220131.html">D in SOLID</a>, an older article of mine in Spanish).</li>
+</ol>
+<p>In short, repositories are the border between the clean world of business rules and the messy world of databases, APIs and files. And that border is drawn very precisely by an interface.</p>
+<h2>3. The application layer: the conductor</h2>
+<p>We now have aggregates with business rules and repositories that persist data. Something&#39;s still missing, though: who coordinates all this? Who takes requests from the outside and turns them into domain operations?</p>
+<p>That&#39;s the job of the <strong>application layer</strong>. It <strong>orchestrates</strong>, and it holds no business logic. It&#39;s the orchestra conductor saying &quot;you do this, then you do that, and finally you do the other thing&quot;.</p>
+<h3>What does the application layer do?</h3>
+<p>The application layer is in charge of:</p>
+<ol>
+<li><strong>Receiving commands or requests</strong> from the outside (REST API, GraphQL, CLI, etc.)</li>
+<li><strong>Checking permissions and authorization</strong> (is this user allowed to do this?)</li>
+<li><strong>Loading aggregates</strong> from the repositories</li>
+<li><strong>Calling domain methods</strong> (where the real business logic lives)</li>
+<li><strong>Saving the changes</strong> through the repositories</li>
+<li><strong>Publishing domain events</strong> so others find out (we&#39;ll cover them in the next section)</li>
+</ol>
+<p>Just as important is what the application layer does <strong>NOT</strong> do:</p>
+<ul>
+<li>❌ Hold business rules (that&#39;s the domain)</li>
+<li>❌ Know about persistence details (that&#39;s infrastructure)</li>
+<li>❌ Format responses for HTTP, GraphQL, etc. (that&#39;s the presentation layer)</li>
+</ul>
+<h3>Use cases and the Command + Handler pattern</h3>
+<p>Every operation the system exposes to the outside world is a <strong>use case</strong>. For example:</p>
+<ul>
+<li>Admit a survivor</li>
+<li>Transfer supplies</li>
+<li>Trigger a quarantine</li>
+</ul>
+<p>The application layer is organized around them: one use case per operation, with all the orchestration it needs and nothing else.</p>
+<p>A very common DDD pattern for implementing those use cases is <strong>Commands</strong> and <strong>Handlers</strong>. The Command describes the intent; the Handler is the implemented use case:</p>
+<pre><code class="language-typescript">// A Command represents an INTENT
+// &quot;I want to admit this survivor into this shelter&quot;
+export class AdmitSurvivorCommand {
+  constructor(
+    public readonly shelterId: string,
+    public readonly survivor: Survivor
+  ) {}
+}
+
+// The Handler is what CARRIES OUT the intent
+export class AdmitSurvivorHandler {
+  constructor(
+    private shelterRepo: ShelterRepository,
+    private eventBus: EventBus
+  ) {}
+
+  async handle(cmd: AdmitSurvivorCommand): Promise&lt;void&gt; {
+    // 1. Load the aggregate from the repository
+    const shelter = await this.shelterRepo.findById(cmd.shelterId);
+    if (!shelter) {
+      throw new Error(&quot;Shelter not found&quot;);
+    }
+
+    // 2. Call the domain method
+    // THIS is where the business rules get checked (capacity, etc.)
+    shelter.admit(cmd.survivor);
+
+    // 3. Persist the changes
+    await this.shelterRepo.save(shelter);
+
+    // 4. Publish a domain event (we&#39;ll explain this in the next section)
+    // ...
+  }
+}
+</code></pre>
+<h3>The whole flow</h3>
+<p>One big win of organizing the application layer into use cases is that the same use case can be called from any entry point into the system: a REST API, a command-line tool, an event coming from another service or an automated batch job. The business logic and the orchestration stay the same every time. The only thing that changes is who builds the <code>Command</code> and hands it to the <code>Handler</code>.</p>
+<p>Here&#39;s an example, with a REST API calling the use case we just defined:</p>
+<pre><code class="language-typescript">// The API receives an HTTP request (presentation layer)
+app.post(&quot;/shelters/:id/admit&quot;, async (req, res) =&gt; {
+  const command = new AdmitSurvivorCommand(
+    req.params.id,
+    new Survivor(req.body.survivorId, req.body.name, req.body.health)
+  );
+
+  // Build the Command and delegate to the use case
+  await admitSurvivorHandler.handle(command);
+
+  res.status(200).json({ message: &quot;Survivor admitted&quot; });
+});
+</code></pre>
+<p>Notice how the responsibilities are split:</p>
+<ul>
+<li><strong>API (presentation)</strong>: Takes HTTP in, builds the command, sends HTTP back</li>
+<li><strong>Handler (application)</strong>: Orchestrates the use case, with no business logic</li>
+<li><strong>Shelter (domain)</strong>: Checks capacity, applies the rules, protects the invariants</li>
+<li><strong>Repository (infrastructure)</strong>: Persists to the database</li>
+</ul>
+<p>If tomorrow you wanted to admit survivors from a CLI, from a message sent by another system or from a nightly job, the only thing that would change is how the <code>AdmitSurvivorCommand</code> gets built. The use case (the <code>AdmitSurvivorHandler</code>) stays untouched. And the domain doesn&#39;t even notice.</p>
+<h3>Domain service vs. application layer</h3>
+<p>This is where a lot of people get confused, because an application use case also &quot;coordinates&quot; things. The difference matters a lot:</p>
+<pre><code class="language-typescript">// DOMAIN SERVICE
+// Receives objects already loaded, applies business rules, no I/O
+transferService.transfer(survivor, shelterA, shelterB);
+
+// APPLICATION HANDLER
+// Loads objects, calls the domain, saves changes, dispatches events
+class TransferSurvivorHandler {
+  public constructor(
+    private survivorRepo: SurvivorRepository,
+    private shelterRepo: ShelterRepository,
+    private transferService: SurvivorTransferService
+  ) { }
+
+  async handle(cmd: TransferSurvivorCommand): Promise&lt;void&gt; {
+    // 1. LOAD (I/O: repository access)
+    const survivor = await this.survivorRepo.findById(cmd.survivorId);
+    const fromShelter = await this.shelterRepo.findById(cmd.fromShelterId);
+    const toShelter = await this.shelterRepo.findById(cmd.toShelterId);
+
+    // 2. DOMAIN (no I/O: business logic only)
+    this.transferService.transfer(survivor, fromShelter, toShelter);
+
+    // 3. SAVE (I/O: repository access)
+    await this.shelterRepo.save(fromShelter);
+    await this.shelterRepo.save(toShelter);
+    await this.survivorRepo.save(survivor);
+  }
+}
+</code></pre>
+<p>This table sums up the differences between the two kinds of service so you don&#39;t mix them up:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Domain service</th>
+<th>Application service</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What does it do?</td>
+<td>Applies business rules</td>
+<td>Orchestrates a whole use case</td>
+</tr>
+<tr>
+<td>What does it work with?</td>
+<td>Domain objects, already loaded</td>
+<td>Repositories, events, external services</td>
+</tr>
+<tr>
+<td>Does it do I/O?</td>
+<td>❌ Never</td>
+<td>✅ Always</td>
+</tr>
+<tr>
+<td>Does it hold business logic?</td>
+<td>✅ Yes</td>
+<td>❌ No (it delegates to the domain)</td>
+</tr>
+<tr>
+<td>Does it know about external connections?</td>
+<td>❌ Never</td>
+<td>Indirectly, through repositories</td>
+</tr>
+</tbody></table>
+<p>Put another way: the domain service knows <strong>which rules</strong> govern a business operation. The application service knows <strong>how to run</strong> that use case from start to finish. One is logic; the other is coordination, or orchestration.</p>
+<p>If you ever catch yourself asking &quot;should this be a domain service or a use case?&quot;, look at the I/O. If the code needs to hit repositories or any other external infrastructure, it&#39;s application. If it only works on domain objects you already have in memory, it&#39;s domain.</p>
+<h2>4. Domain Events</h2>
+<p><strong>Domain events</strong> represent facts that already happened and that matter to the business. They aren&#39;t orders or requests. They&#39;re <strong>notifications</strong> of something that happened and that other parts of the system might want to know about.</p>
+<h3>Why do they matter?</h3>
+<p>Events are the key to <strong>decoupling</strong> parts of the system that shouldn&#39;t know about each other directly. Back to our apocalypse.</p>
+<p>Say a zombie squeezes through a gap in the perimeter fence. The lookout who spots it can&#39;t run off to warn the doctor, then the Logistics lead, then the commander, one at a time. By the time he finished the rounds, half the shelter would be infected. So he rings the alarm instead, and everyone who needs to react does. The lookout doesn&#39;t know or care who hears it. His job is to spot and warn, not to coordinate. That&#39;s exactly what domain events are.</p>
+<p>As usual, a code example makes this easier. Think about what has to happen when someone gets admitted into the shelter&#39;s group of survivors:</p>
+<ul>
+<li>The <strong>Logistics</strong> team needs to know there&#39;s one more mouth to feed</li>
+<li>The <strong>Medical</strong> team has to register the survivor for a checkup</li>
+<li>The <strong>Command</strong> team updates the staff deployment map</li>
+</ul>
+<p>If you did all this directly in the shelter&#39;s <code>admit()</code> method, you&#39;d end up with something like this:</p>
+<pre><code class="language-typescript">// ❌ BAD: The shelter knows way too much
+public admit(survivor: Survivor): void {
+  this.survivors.push(survivor);
+  this.logisticService.updateFoodConsumption(this.id);
+  this.medicalService.scheduleCheckup(survivor.id);
+  this.commandService.updateMap(this.id, this.currentCount);
+}
+</code></pre>
+<p>This is terrible because:</p>
+<ul>
+<li>The <code>Shelter</code> now depends on 3 services that aren&#39;t its business</li>
+<li>If tomorrow you want something else to react to an admission, you have to change the <code>Shelter</code></li>
+<li>You&#39;re coupling contexts that should stay apart</li>
+</ul>
+<h3>The fix: domain events</h3>
+<p>Instead of calling all those services directly, the Handler (the one we met in the previous section) publishes an <strong>event</strong> after saving the aggregate. Whoever cares about that event can react to it.</p>
+<p>First we define the events as types named in the past tense (they already happened, they&#39;re done deals):</p>
+<pre><code class="language-typescript">type DomainEvent =
+  | {
+      type: &quot;SurvivorAdmitted&quot;;
+      shelterId: string;
+      survivorId: string;
+      timestamp: string;
+    }
+  | {
+      type: &quot;SurvivorInfected&quot;;
+      survivorId: string;
+      infectedBy?: string; // Optional: who infected them
+      timestamp: string;
+    }
+  | {
+      type: &quot;ShelterRestocked&quot;;
+      shelterId: string;
+      supplies: Array&lt;{ name: string; amount: number }&gt;;
+      timestamp: string;
+    }
+  | {
+      type: &quot;QuarantineActivated&quot;;
+      shelterId: string;
+      reason: string;
+      affectedCount: number;
+      timestamp: string;
+    };
+</code></pre>
+<p>The shelter&#39;s <code>admit()</code> method stays clean. It applies rules and changes state, and knows nothing about what happens next:</p>
+<pre><code class="language-typescript">public admit(s: Survivor): void {
+  if (this.currentCount + 1 &gt; this.capacity) {
+    throw new Error(&quot;Shelter is full&quot;);
+  }
+  this.survivors.push(s);
+  this.currentCount++;
+  // That&#39;s it: the domain applies rules and changes state
+}
+</code></pre>
+<p>And the Handler is the one that publishes the event, always after saving. It knows which operation it just ran, so it can publish the right event:</p>
+<pre><code class="language-typescript">class AdmitSurvivorHandler {
+  async handle(cmd: AdmitSurvivorCommand): Promise&lt;void&gt; {
+    const shelter = await this.shelterRepo.findById(cmd.shelterId);
+    shelter.admit(cmd.survivor);
+    await this.shelterRepo.save(shelter);
+
+    // If everything went well, announce the event.
+    await this.eventBus.publish({
+      type: &quot;SurvivorAdmitted&quot;,
+      shelterId: shelter.id,
+      survivorId: cmd.survivor.id,
+      timestamp: new Date().toISOString()
+    });
+  }
+}
+</code></pre>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTE FROM THE CABIN</strong><p>In production systems, people usually reach for the Outbox pattern to guarantee the event really gets published once all the transactions have gone through. That&#39;s out of scope for this article, but you can read about it in <a href="/articles/en/posts/20260322.html">part four</a> of this series.</p></div></p>
+<h3>Who listens to the events?</h3>
+<p>Different parts of the system can subscribe to the events they care about:</p>
+<pre><code class="language-typescript">// The Logistics service listens for admissions
+eventBus.on(&quot;SurvivorAdmitted&quot;, (event) =&gt; {
+  logisticService.updateFoodConsumption(event.shelterId);
+});
+
+// So does the Medical service
+eventBus.on(&quot;SurvivorAdmitted&quot;, (event) =&gt; {
+  medicalService.scheduleCheckup(event.survivorId);
+});
+
+// Command reacts to infections to assess evacuations
+eventBus.on(&quot;SurvivorInfected&quot;, (event) =&gt; {
+  commandService.evaluateEvacuation(event.shelterId);
+});
+
+// Medical sends out alerts when there&#39;s an outbreak
+eventBus.on(&quot;QuarantineActivated&quot;, (event) =&gt; {
+  alertService.sendUrgentNotification(
+    `Quarantine activated in ${event.shelterId}! Reason: ${event.reason}`
+  );
+});
+</code></pre>
+<h3>Why use events</h3>
+<ol>
+<li><strong>Decoupling</strong>: The <code>Shelter</code> doesn&#39;t know who reacts to its events, and doesn&#39;t care. It just publishes what happened.</li>
+<li><strong>Extensibility</strong>: If tomorrow another service needs to react to <code>SurvivorAdmitted</code>, you add a listener. You don&#39;t touch the <code>Shelter</code> code.</li>
+<li><strong>Auditing</strong>: Events are a record of everything that happened. Since anyone can receive them, you can store them and keep a full history of the apocalypse.</li>
+<li><strong>Async processes</strong>: Events let you kick off processes that don&#39;t need to finish right away (sending alerts, updating dashboards, generating reports, etc.).</li>
+<li><strong>Event Sourcing</strong>: If you also store every event in chronological order, you&#39;re one step away from Event Sourcing, which, as Doc Brown would say, is the domain&#39;s real time machine: it lets you rebuild everything that happened, step by step, from day 0 of the apocalypse.</li>
+</ol>
+<p>Events are the backbone of well-designed complex systems. In DDD, they&#39;re the glue that holds bounded contexts together without creating direct dependencies between them.</p>
+<p><img src="/images/20260228/ddd-parte2-eventos.webp" alt="Chain reaction when a zombie breach is spotted: each team reacts to the same event without anyone coordinating them directly"></p>
+<h2>Wrapping up</h2>
+<p>Building these layers can look like a lot of extra work when there are zombies pounding on the door, but it&#39;s what separates an organized group of survivors from an all-you-can-eat buffet for the undead. Because the medical team (domain) and the supply crew (infrastructure) speak the same language and respect each other&#39;s borders, Luis is now in a safe isolation area instead of shambling around the mess hall looking for brains.</p>
+<p>We&#39;ve gone from &quot;code that works&quot; to a system that reflects the reality of our survival.</p>
+<p>In the <a href="/articles/en/posts/20260306.html">next article</a> we take the final step: how to keep everything from blowing up when several things happen at once (transactions), which mistakes you should never make (antipatterns) and how to prove our shelter really is impenetrable (testing). Keep the doors locked and the code clean!</p>
+<p><strong>More articles in the series</strong></p>
+<ul>
+<li><a href="/articles/en/posts/20260221.html">Part 1</a>: Ubiquitous language, bounded contexts, entities, value objects and aggregates.</li>
+<li><a href="/articles/en/posts/20260306.html">Part 3</a>: Sagas, antipatterns and tests.</li>
+<li><a href="/articles/en/posts/20260322.html">Part 4</a>: The Outbox pattern, eventual consistency between aggregates, the Snapshot pattern.</li>
+<li><a href="/articles/en/posts/20260402.html">FAQ</a>: Frequently asked questions.</li>
+</ul>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS CONTINUES IN THE SHELTER</strong><p>If this left you wanting more architecture, <a href="/books/en/ddd-zombie.html" data-umami-event="book-callout" data-umami-event-book="ddd" data-umami-event-lang="en"><strong>Domain-Driven Design in a Zombie Apocalypse</strong></a> tells the whole story: entities, aggregates, bounded contexts, and a shelter that holds up as the project grows. In paperback and on Kindle, with a free sample if you want to look inside first.</p><p>To pick up where this article leaves off, the book has:</p><ul><li>Chapter 9, “Domain events”: where an event is born, domain events vs. integration events, projections and Event Sourcing.</li><li>Chapter 10, “Hexagonal architecture”: the domain at the center, adapters and folder structure.</li></ul></div>
+    </article>
+  </main>
+  <footer class="pie">
+  <nav aria-label="Social">
+    <a href="https://www.linkedin.com/in/joseafs/" target="_blank" rel="noopener noreferrer">[ linkedin ]</a>
+    <a href="https://www.youtube.com/@jafsdeveloper" target="_blank" rel="noopener noreferrer">[ youtube ]</a>
+    <a href="https://www.instagram.com/jafs_developer/" target="_blank" rel="noopener noreferrer">[ instagram ]</a>
+    <a href="https://github.com/jafs" target="_blank" rel="noopener noreferrer">[ github ]</a>
+    <a href="https://ko-fi.com/joseafs" target="_blank" rel="noopener noreferrer" data-umami-event="kofi" data-umami-event-from="pie">[ ko-fi ]</a>
+    <a href="/articles/en/feed.xml">[ rss ]</a>
+  </nav>
+  <span class="cursor">© 2026 José Antonio Fuentes Santiago · end of transmission</span>
+</footer>
+
+</div></div>
+  <script src="/js/highlight.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/lang.js"></script>
+</body>
+</html>

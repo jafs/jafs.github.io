@@ -32,6 +32,9 @@
 
   <!-- Canonical & RSS -->
   <link rel="canonical" href="https://jafs.es/articles/posts/20260809.html" />
+  <link rel="alternate" hreflang="es" href="https://jafs.es/articles/posts/20260809.html" />
+  <link rel="alternate" hreflang="en" href="https://jafs.es/articles/en/posts/20260809.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jafs.es/articles/posts/20260809.html" />
   <link rel="alternate" type="application/rss+xml" title="JAFS" href="/feed.xml" />
 
   <!-- Favicons -->
@@ -61,6 +64,10 @@
   "description": "Patrón GBU + SRP: cuatro agentes de IA (planificador, implementador, revisor y saboteador) implementados paso a paso con Claude Code y LangGraph.",
   "url": "https://jafs.es/articles/posts/20260809.html",
   "inLanguage": "es",
+  "workTranslation": {
+    "@type": "Article",
+    "@id": "https://jafs.es/articles/en/posts/20260809.html"
+  },
   "datePublished": "2026-08-09T00:00:00.000Z",
   "image": "https://jafs.es/resources/20260809/gbu-2.webp"
 }
@@ -90,9 +97,16 @@
   </div>
 </header>
 
+  <section id="aviso-idioma" class="aviso-idioma" role="status" hidden>
+    <p><b>EN:</b> This terminal is showing the Spanish version, but your browser prefers English. Switch to the English version? This device will remember your choice.</p>
+    <div class="acciones">
+      <a class="boton-ambar principal" id="aviso-si" href="/articles/en/posts/20260809.html" hreflang="en">Switch to English</a>
+      <button class="boton-ambar" type="button" id="aviso-no">Stay in Spanish</button>
+    </div>
+  </section>
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>El Listo, El Bueno, El Feo y El Malo: cuando SRP se une a GBU</h1><p class="fecha-articulo">09-08-2026</p><p>En el <a href="/articles/posts/20260802.html">artículo anterior</a> había una pequeña limitación que no aprecié hasta empezar a usar el patrón más a menudo y en proyectos más complejos.</p>
+      <h1>El Listo, El Bueno, El Feo y El Malo: cuando SRP se une a GBU</h1><p class="fecha-articulo">09-08-2026 · <a href="/articles/en/posts/20260809.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">[ read in English ]</a></p><p>En el <a href="/articles/posts/20260802.html">artículo anterior</a> había una pequeña limitación que no aprecié hasta empezar a usar el patrón más a menudo y en proyectos más complejos.</p>
 <p>En este artículo vamos a resolver ese problema añadiendo un nuevo personaje al principio del patrón y veremos cómo aplicarlo en un caso práctico con Claude Code. Así que aquí comienza una nueva aventura en el Viejo Softweste.</p>
 <h2>El Listo entra en escena</h2>
 <p><img src="/resources/20260809/gbu-2-full.webp" alt="Explicación gráfica"></p>
@@ -319,6 +333,7 @@ Cuando no quedan pasos: COMPLETADO CON ÉXITO
     <a href="https://www.youtube.com/@jafsdeveloper" target="_blank" rel="noopener noreferrer">[ youtube ]</a>
     <a href="https://www.instagram.com/jafs_developer/" target="_blank" rel="noopener noreferrer">[ instagram ]</a>
     <a href="https://github.com/jafs" target="_blank" rel="noopener noreferrer">[ github ]</a>
+    <a href="https://ko-fi.com/joseafs" target="_blank" rel="noopener noreferrer" data-umami-event="kofi" data-umami-event-from="pie">[ ko-fi ]</a>
     <a href="/feed.xml">[ rss ]</a>
   </nav>
   <span class="cursor">© 2026 José Antonio Fuentes Santiago · fin de la transmisión</span>
@@ -327,5 +342,6 @@ Cuando no quedan pasos: COMPLETADO CON ÉXITO
 </div></div>
   <script src="/js/highlight.min.js"></script>
   <script src="/js/main.js"></script>
+  <script src="/js/lang.js"></script>
 </body>
 </html>

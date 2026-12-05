@@ -32,6 +32,9 @@
 
   <!-- Canonical & RSS -->
   <link rel="canonical" href="https://jafs.es/articles/posts/20260322.html" />
+  <link rel="alternate" hreflang="es" href="https://jafs.es/articles/posts/20260322.html" />
+  <link rel="alternate" hreflang="en" href="https://jafs.es/articles/en/posts/20260322.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jafs.es/articles/posts/20260322.html" />
   <link rel="alternate" type="application/rss+xml" title="JAFS" href="/feed.xml" />
 
   <!-- Favicons -->
@@ -61,6 +64,10 @@
   "description": "En las tres entregas anteriores construimos los cimientos del refugio: el lenguaje ubicuo y los Bounded Contexts que hacen que todos hablen el mismo idioma, ...",
   "url": "https://jafs.es/articles/posts/20260322.html",
   "inLanguage": "es",
+  "workTranslation": {
+    "@type": "Article",
+    "@id": "https://jafs.es/articles/en/posts/20260322.html"
+  },
   "datePublished": "2026-03-22T00:00:00.000Z",
   "image": "https://jafs.es/images/ddd-4.webp"
 }
@@ -99,9 +106,16 @@
   </div>
 </header>
 
+  <section id="aviso-idioma" class="aviso-idioma" role="status" hidden>
+    <p><b>EN:</b> This terminal is showing the Spanish version, but your browser prefers English. Switch to the English version? This device will remember your choice.</p>
+    <div class="acciones">
+      <a class="boton-ambar principal" id="aviso-si" href="/articles/en/posts/20260322.html" hreflang="en">Switch to English</a>
+      <button class="boton-ambar" type="button" id="aviso-no">Stay in Spanish</button>
+    </div>
+  </section>
   <main id="contenido">
     <article class="articulo prose caja">
-      <h1>DDD en un apocalipsis zombi. Parte 4</h1><p class="fecha-articulo">22-03-2026</p><p>En las tres entregas anteriores construimos los cimientos del refugio: el <a href="/articles/posts/20260221.html">lenguaje ubicuo y los Bounded Contexts</a> que hacen que todos hablen el mismo idioma, los <a href="/articles/posts/20260228.html">Servicios de Dominio, Repositorios, capa de Aplicación y Eventos de Dominio</a> que conectan el núcleo con el exterior, y las <a href="/articles/posts/20260306.html">Sagas, antipatrones y tests</a> que mantienen la integridad cuando las cosas se complican.</p>
+      <h1>DDD en un apocalipsis zombi. Parte 4</h1><p class="fecha-articulo">22-03-2026 · <a href="/articles/en/posts/20260322.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">[ read in English ]</a></p><p>En las tres entregas anteriores construimos los cimientos del refugio: el <a href="/articles/posts/20260221.html">lenguaje ubicuo y los Bounded Contexts</a> que hacen que todos hablen el mismo idioma, los <a href="/articles/posts/20260228.html">Servicios de Dominio, Repositorios, capa de Aplicación y Eventos de Dominio</a> que conectan el núcleo con el exterior, y las <a href="/articles/posts/20260306.html">Sagas, antipatrones y tests</a> que mantienen la integridad cuando las cosas se complican.</p>
 <p>La noche del día 94 descubrimos a las malas, si todo lo aprendido nos había servido. Una horda más grande de lo habitual obligó a una evacuación urgente del Refugio 3 hacia el Refugio 7. El sistema procesó las órdenes, los registros parecían correctos, pero el contexto de Sanidad nunca recibió los avisos: tres supervivientes con heridas abiertas pasaron la noche sin revisión médica. Por la mañana, uno de ellos había infectado a su compañero de litera y hubo que cerrar toda la sala para contener el brote. El código era correcto. La infraestructura, no.</p>
 <p>Hay tres puntos donde casi todos los equipos se estrellan cuando llevan DDD a producción. Este artículo va de esos tres puntos, de cómo construir las defensas que un simulacro no exige pero el ataque de una horda sí, y de ver todo el sistema funcionando de principio a fin.</p>
 <p><img src="/images/20260321/ddd-parte4-portada.webp" alt="Centro de operaciones con múltiples mostrando el estado de los refugios"></p>
@@ -656,6 +670,7 @@ OutboxWorker → Refugio 8 lleno → SurvivorAdmissionRejected
     <a href="https://www.youtube.com/@jafsdeveloper" target="_blank" rel="noopener noreferrer">[ youtube ]</a>
     <a href="https://www.instagram.com/jafs_developer/" target="_blank" rel="noopener noreferrer">[ instagram ]</a>
     <a href="https://github.com/jafs" target="_blank" rel="noopener noreferrer">[ github ]</a>
+    <a href="https://ko-fi.com/joseafs" target="_blank" rel="noopener noreferrer" data-umami-event="kofi" data-umami-event-from="pie">[ ko-fi ]</a>
     <a href="/feed.xml">[ rss ]</a>
   </nav>
   <span class="cursor">© 2026 José Antonio Fuentes Santiago · fin de la transmisión</span>
@@ -664,5 +679,6 @@ OutboxWorker → Refugio 8 lleno → SurvivorAdmissionRejected
 </div></div>
   <script src="/js/highlight.min.js"></script>
   <script src="/js/main.js"></script>
+  <script src="/js/lang.js"></script>
 </body>
 </html>

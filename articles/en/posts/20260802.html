@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Good, the Bad and the Ugly: How to Get Three Agents Fighting So They Write Your Code for You — JAFS</title>
+  <meta name="description" content="The GBU pattern: run three AI agents (an implementer, a reviewer and a saboteur) to review AI-generated code without reading it line by line." />
+  <meta name="author" content="José Antonio Fuentes Santiago" />
+  <meta name="keywords" content="José Antonio Fuentes Santiago, JAFS, Programming, AI, AI Agents, GBU pattern, AI agents, multi-agent, AI code review, automated code review, agent prompts, AI-assisted development" />
+  <meta name="article:published_time" content="2026-08-02T00:00:00.000Z" />
+  
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://jafs.es/articles/en/posts/20260802.html" />
+  <meta property="og:title" content="The Good, the Bad and the Ugly: How to Get Three Agents Fighting So They Write Your Code for You" />
+  <meta property="og:description" content="The GBU pattern: run three AI agents (an implementer, a reviewer and a saboteur) to review AI-generated code without reading it line by line." />
+  <meta property="og:site_name" content="JAFS" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://jafs.es/resources/20260802/bueno-feo-malo.webp" />
+  
+  <meta property="article:published_time" content="2026-08-02T00:00:00.000Z" />
+  
+  <meta property="article:author" content="José Antonio Fuentes Santiago" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Good, the Bad and the Ugly: How to Get Three Agents Fighting So They Write Your Code for You" />
+  <meta name="twitter:description" content="The GBU pattern: run three AI agents (an implementer, a reviewer and a saboteur) to review AI-generated code without reading it line by line." />
+  <meta name="twitter:image" content="https://jafs.es/resources/20260802/bueno-feo-malo.webp" />
+  
+
+  <!-- Canonical & RSS -->
+  <link rel="canonical" href="https://jafs.es/articles/en/posts/20260802.html" />
+  <link rel="alternate" hreflang="es" href="https://jafs.es/articles/posts/20260802.html" />
+  <link rel="alternate" hreflang="en" href="https://jafs.es/articles/en/posts/20260802.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jafs.es/articles/posts/20260802.html" />
+  <link rel="alternate" type="application/rss+xml" title="JAFS" href="/articles/en/feed.xml" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="stylesheet" href="/css/dist.css">
+  <link rel="stylesheet" href="/css/github-dark.min.css">
+  <link rel="stylesheet" href="/css/terminal.css">
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "The Good, the Bad and the Ugly: How to Get Three Agents Fighting So They Write Your Code for You",
+  "author": {
+    "@type": "Person",
+    "name": "José Antonio Fuentes Santiago"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "José Antonio Fuentes Santiago"
+  },
+  "description": "The GBU pattern: run three AI agents (an implementer, a reviewer and a saboteur) to review AI-generated code without reading it line by line.",
+  "url": "https://jafs.es/articles/en/posts/20260802.html",
+  "inLanguage": "en",
+  "translationOfWork": {
+    "@type": "Article",
+    "@id": "https://jafs.es/articles/posts/20260802.html"
+  },
+  "datePublished": "2026-08-02T00:00:00.000Z",
+  "image": "https://jafs.es/resources/20260802/bueno-feo-malo.webp"
+}
+  </script>
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="56549d62-265c-4a48-886d-5538b68e16ed"></script>
+</head>
+<body>
+<div class="crt"><div class="envoltorio">
+  <a href="#contenido" class="saltar">[ skip to content ]</a>
+<header class="cabecera">
+  <a href="/" class="marca" title="José Antonio Fuentes Santiago" aria-label="José Antonio Fuentes Santiago, home">
+    <img src="/images/logo-mini.webp" alt="" width="40" height="40" />
+    <span><span class="marca-nombre">JAFS</span><span class="marca-sub">José Antonio Fuentes Santiago</span></span>
+  </a>
+  <div class="controles">
+    <nav class="menu" aria-label="Main">
+      <a href="/index.html" class="">home</a>
+      <a href="/articles/en/" class="activo">articles</a>
+      <a href="/books/en/" class="">books</a>
+      <a href="/about.html" class="">about (es)</a>
+    </nav>
+    <form action="/search.html" method="get" class="buscar" role="search">
+      <label for="buscar-cabecera">grep</label>
+      <input type="search" id="buscar-cabecera" name="q" placeholder="search..." aria-label="Search articles (Spanish)" />
+    </form>
+  </div>
+</header>
+
+  <main id="contenido">
+    <article class="articulo prose caja">
+      <h1>The Good, the Bad and the Ugly: How to Get Three Agents Fighting So They Write Your Code for You</h1><p class="fecha-articulo">2026-08-02 · <a href="/articles/posts/20260802.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><p><img src="/resources/20260802/bueno-feo-malo-completa.webp" alt="Cartoon of the three agents at their desks: the Good writes the code, the Ugly reviews it and the Bad tries to break it (labels in Spanish)"></p>
+<p>I remember the afternoons at my parents&#39; house when there was always a western on. Not a day went by without John Wayne strutting across the screen like he owned the place. Truth is, I was never much of a fan. But what if I told you that AI lets us stage a western of our own every time we build software?</p>
+<p>On paper the idea is simple: three agents, each with a clearly defined role.</p>
+<p>But before the opening credits finish rolling (those movies ran the credits at the start, not at the end like now), let&#39;s go back over where we came from, origin-of-species style.</p>
+<h2>Previously on...</h2>
+<p>In the <a href="/articles/en/posts/20260517.html">previous article</a> you saw how to write a spec as well as it can be written (José Luis, I know it&#39;s not the only way, I can hear you complaining from here). The lesson was that without a good spec you don&#39;t get very far, because AI isn&#39;t deterministic.</p>
+<p>But let&#39;s be honest. A flawless spec is very reassuring, sure, but it&#39;s still the law of the town written on a piece of paper that somebody else has to interpret. And out in the Wild West of software, the law is worthless if nobody&#39;s around to play judge.</p>
+<p>Until now, coding with AI has mostly been a sad little dialogue for one: you ask the model for something and it hands you back some nice, shiny code. At that point you have two options:</p>
+<p><strong>Look the other way</strong> <br>Meaning you trust it, you commit, and you let it ride into production like a fugitive slipping past the sheriff. Three minutes later the server is up in flames and the only thing moving in the office is a tumbleweed. AI likes to please. Ask it whether its own code is any good and it&#39;ll tell you it&#39;s a work of art that belongs in a museum, even if there&#39;s a null in there that can lock every user out of the login.</p>
+<p><strong>Review the code</strong> <br>The time AI saved you goes into reading every if it wrote, line by line. Whatever edge AI gave us, we lost by not trusting it. Not trusting it is the right call, mind you, but going over everything in detail isn&#39;t the point. You can also review the code at a high level, which always helps and costs you a lot less time, but then you&#39;re in for several rounds before the code is final.</p>
+<p>Turns out there&#39;s a third way: stop riding solo and put together a posse of agents, so you only review the code once if you like and don&#39;t burn all that time.</p>
+<h2>The cast</h2>
+<p>The idea is simple. You stop trusting a single model to be architect, programmer and tester all at once. Instead you split the work among three clashing personalities who cordially hate each other but have to get along under the watchful eye of the spec. Here&#39;s the cast:</p>
+<ul>
+<li>🤠 The Good: The eager agent who takes the spec with a smile, designs the solution and writes the code, all with a piece of straw between his teeth and a promise that he&#39;s following best practices.</li>
+<li>👺 The Ugly: The sour reviewer. Your archetypal Senior Code Reviewer, brow furrowed and mouth twisted, who isn&#39;t impressed by pretty patterns and will go through every line looking for the spot where you strayed from the original document.</li>
+<li>🌵 The Bad: A ruthless saboteur, dressed in black for some reason, whose only purpose in life is to raise hell in Code City with absurd payloads, empty strings and concurrent requests until a 500 goes off like a stick of dynamite.</li>
+</ul>
+<p><img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExYWlscDMycjR5OXJjb3Mxa3dland4aW9zMjNxeXh4dHk3M256cXM0ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/7ZgBm32jWGn72/giphy.gif" alt="Duel at sundown"></p>
+<p>And where are you in this lineup? You&#39;re the sheriff. Your job is to see that the law is upheld. But thanks to your deputies, all you have to do is skim their reports from your office.</p>
+<p>We could call the whole thing the Good, the Bad and the Ugly pattern. GBU for short.</p>
+<h2>Handing out roles at the saloon: a prompt for each agent</h2>
+<p>To keep this trio from turning into a circus of hallucinations, each agent needs a prompt that spells things out, with clear limits and a personality that&#39;s actually constructive.</p>
+<h3>🤠 The Good (the optimistic developer)</h3>
+<p>You&#39;ve already met him: he&#39;s the agent in charge of the implementation, the sheriff&#39;s first deputy. He reads the spec you wrote in the previous phase and gets to work. He&#39;s constructive, he knows his design patterns and he always goes for the cleanest, most elegant solution.</p>
+<ul>
+<li><strong>Input</strong>: The functional/technical spec and the architecture contract.</li>
+<li><strong>Output</strong>: Production code, basic unit tests and a detailed execution plan.</li>
+</ul>
+<p>His prompt could look something like this:</p>
+<blockquote>
+<p>&quot;You are a Senior developer focused on Clean Architecture (swap in whatever applies, or better, point it at your own markdown docs) and best practices. Your goal is to take the provided spec and write the cleanest, most readable and most testable code possible. Produce a step-by-step implementation plan and the corresponding code. Do not assume requirements that are not in the spec. If anything is ambiguous, document the assumption you made, staying within the limits of the document.&quot;</p>
+</blockquote>
+<h3>👺 The Ugly (the grumpy reviewer)</h3>
+<p>The Ugly is the sheriff&#39;s second deputy, and he resents the Good for being the favorite. His one job in life is to compare what the Good built against what the original spec asked for. He couldn&#39;t care less whether the code is &quot;pretty&quot; or &quot;modern&quot;: if a requirement is missing or a method signature doesn&#39;t match, he rejects the change without mercy.</p>
+<ul>
+<li><strong>Input</strong>: The original spec plus the code the Good wrote.</li>
+<li><strong>Output</strong>: Approved, or a Deviation Report (with the specific points the Good has to fix).</li>
+</ul>
+<p>His prompt:</p>
+<blockquote>
+<p>&quot;You are a strict, uncompromising code auditor and spec reviewer. Your only mission is to verify that the provided code complies 100% with the attached spec. Look for inconsistencies, missing requirements, unnecessary coupling and violations of the architecture rules. Be methodical and critical. If you find the slightest deviation from the original document, reject the code and explain exactly which requirement was not met and how to fix it.&quot;</p>
+</blockquote>
+<h3>🌵 The Bad (the agent of chaos)</h3>
+<p>If the Ugly checks the theory, the Bad tests the practice. He&#39;s an agent trained to break things. His whole outlook is to throw a wrench in the works and be the Good&#39;s main adversary: he doesn&#39;t care whether the architecture is clean, he just wants to find out if a malformed JSON, a negative ID or a string of weird characters will blow up the mine.</p>
+<ul>
+<li><strong>Input</strong>: The code the Ugly approved plus the exposed interfaces and entry points.</li>
+<li><strong>Output</strong>: Adversarial integration tests, edge cases, or a bug report with the stack traces from the wreckage.</li>
+</ul>
+<p>And the prompt for this wicked creature:</p>
+<blockquote>
+<p>&quot;You are an adversarial QA engineer specializing in stress and security testing. Your only goal is to find holes, overflows, validation failures or inconsistent states in the provided code. Design extreme test cases (null values, memory limits, injections, race conditions). If you manage to make the system return an unhandled error or an uncaught exception, write a detailed report with the exploit or payload you used to break it.&quot;</p>
+</blockquote>
+<h3>Showdown at sundown</h3>
+<p>The magic of this pattern has less to do with how smart each agent supposedly is than with how they deal with each other.</p>
+<pre><code class="language-text">                          ┌──────────────────────────┐
+                          │           Spec           │
+                          └─────────────┬────────────┘
+                                        │
+                                        ▼
+    ┌───────────────────────────────────────────────────────────────────────┐
+    │                                                                       │
+    │   1. 🤠 THE GOOD ──► Writes plan and code                             │
+    │           ▲                                                           │
+    │           │ (Rejected: bring it back to the spec)                     │
+    │           │                                                           │
+    │   2. 👺 THE UGLY ─► Audits against the spec                           │
+    │           │                                                           │
+    │           │ (Approved)                                                │
+    │           ▼                                                           │
+    │   3. 🌵 THE BAD ──► Stress tests and edge cases                       │
+    │           │                                                           │
+    │           └─────────── (Broken: send back a fix) ───────────────┐     │
+    │                                                                 │     │
+    └─────────────────────────────────────────────────────────────────┼─────┘
+                                                                      │
+                                   (Survives all 3 phases)            │
+                                              │                       │
+                                              ▼                       ▼
+                                   ┌────────────────────┐   ┌───────────────────┐
+                                   │  ⭐ SHERIFF (you)  │   │     Retry loop    │
+                                   │  (Merge to main)   │   │ (Max. N attempts) │
+                                   └────────────────────┘   └───────────────────┘
+</code></pre>
+<p>That gives us the three phases of the idea:</p>
+<ul>
+<li>Build: The Good reads the spec and gets the code ready.</li>
+<li>Audit: The Ugly reviews the code. If it strays from the spec, he bounces the task back to the Good with specific comments. The loop repeats until the Ugly, tired of looking for excuses, stamps it approved.</li>
+<li>Ambush: Code in hand, the Bad holds up the stagecoach the code is riding in. If he manages to stop it and make off with the jewels, he tells the Good how he did it, just to laugh in his face.</li>
+</ul>
+<p>The sheriff&#39;s signature: Once the code has survived the Ugly&#39;s scrutiny and the Bad&#39;s attack, it lands on your desk. All that&#39;s left for you is a strategic, high-level review and, if it holds up, pulling the trigger on the merge.</p>
+<h3>Keeping the infinite loop on a leash</h3>
+<p>Leave three AIs arguing unsupervised and they may end up in an infinite loop, with the Good and the Ugly trading grievances forever over the length of a method or the name of a variable (you know some models love to ramble like a grandpa at a bus stop). If you don&#39;t want your tokens going up in smoke, especially now that they&#39;re priced like gold nuggets, here are three rules you can follow:</p>
+<ul>
+<li>A hard cap on retries: If the Good and the Ugly haven&#39;t agreed after 3 rounds, the system stops and escalates the decision to the sheriff (the human).</li>
+<li>The Ugly outranks the Good on design: If the Good tries to argue why he picked one abstraction over another, the Ugly always wins as long as the spec backs him up. No philosophical debates.</li>
+<li>The Bad has to bring a failing test: The Bad can&#39;t reject code by saying &quot;this looks unsafe to me.&quot; He has to hand over an automated test or a reproducible script that triggers the failure. If the test passes, his objection is thrown out.</li>
+</ul>
+<h3>Wrapping up: the sheriff works less and gets twice as much done</h3>
+<p>You used to have one deputy who did the job but, being young, had more drive and optimism than sense, which left you apologizing to everyone in town who got hurt by his mistakes. Now you run a gang of rival agents whose feuding does wonders for the quality of the software that comes out.</p>
+<p>With this setup, AI stops being that eager partner who says yes to everything with a smile while the cattle wander off down the river. With an auditor (the Ugly) and a wrecker (the Bad) on the payroll, you force the Good to keep himself in check against the one thing that can&#39;t afford to be ambiguous: the original spec.</p>
+<p>So next time you&#39;re about to ask an LLM for a whole module, don&#39;t just fire off loose orders. Set up a proper western, give each agent a part, pour yourself something cold and let them beat each other senseless while you take care of what really matters: making sure the law of the business rules is upheld.</p>
+<p>One last thing: if you&#39;d like to see a hands-on example of how to set all this up, say so on LinkedIn or Instagram and we&#39;ll do it.</p>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="5" y="0" width="2" height="1"/><rect x="4" y="1" width="4" height="1"/><rect x="3" y="2" width="6" height="5"/><rect x="2" y="7" width="8" height="1"/><rect x="1" y="8" width="10" height="1"/><rect x="5" y="10" width="2" height="1"/></svg><strong>UPDATE</strong><p>You asked, and here it is: in <a href="/articles/en/posts/20260809.html"><strong>The Brains, the Good, the Bad and the Ugly</strong></a> the pattern gets a fourth agent who does the planning, and you&#39;ll see the full implementation with Claude Code, command by command.</p></div></p>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS ONE IS STILL BEING WRITTEN</strong><p>All of this is turning into a book: <a href="/books/en/ai-zombie.html" data-umami-event="book-callout" data-umami-event-book="ia" data-umami-event-lang="en"><strong>AI-Assisted Development in a Zombie Apocalypse</strong></a>, the third in the series. I'm still writing the Spanish edition, and the English one comes after it. If you want to hear when it ships, <a href="https://www.amazon.es/stores/author/B0HHVXPHC5" data-umami-event="follow-author" data-umami-event-from="callout"><strong>follow the author on Amazon</strong></a>: the shelter doesn't send email, but Amazon does.</p></div>
+    </article>
+  </main>
+  <footer class="pie">
+  <nav aria-label="Social">
+    <a href="https://www.linkedin.com/in/joseafs/" target="_blank" rel="noopener noreferrer">[ linkedin ]</a>
+    <a href="https://www.youtube.com/@jafsdeveloper" target="_blank" rel="noopener noreferrer">[ youtube ]</a>
+    <a href="https://www.instagram.com/jafs_developer/" target="_blank" rel="noopener noreferrer">[ instagram ]</a>
+    <a href="https://github.com/jafs" target="_blank" rel="noopener noreferrer">[ github ]</a>
+    <a href="https://ko-fi.com/joseafs" target="_blank" rel="noopener noreferrer" data-umami-event="kofi" data-umami-event-from="pie">[ ko-fi ]</a>
+    <a href="/articles/en/feed.xml">[ rss ]</a>
+  </nav>
+  <span class="cursor">© 2026 José Antonio Fuentes Santiago · end of transmission</span>
+</footer>
+
+</div></div>
+  <script src="/js/highlight.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/lang.js"></script>
+</body>
+</html>

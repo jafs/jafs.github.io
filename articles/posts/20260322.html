@@ -77,9 +77,10 @@
   <!-- Mermaid.js para renderizar diagramas -->
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    // Con el tema claro del panel de pantalla, diagramas claros (se decide al cargar la página).
     mermaid.initialize({
       startOnLoad: true,
-      theme: 'dark'
+      theme: document.documentElement.getAttribute('data-tema') === 'claro' ? 'neutral' : 'dark'
     });
   </script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="56549d62-265c-4a48-886d-5538b68e16ed"></script>
@@ -122,7 +123,7 @@
       <button type="button" class="pantalla-boton" aria-expanded="false" aria-controls="pantalla-panel" aria-label="Opciones de pantalla" title="Opciones de pantalla">[ aA ]</button>
       <div class="pantalla-panel" id="pantalla-panel" role="group" aria-label="Opciones de pantalla" hidden>
         <p class="prompt">pantalla</p>
-        <fieldset><legend>tema</legend><label><input type="radio" name="pantalla-tema" value="fosforo"><span>fósforo</span></label><label><input type="radio" name="pantalla-tema" value="contraste"><span>contraste</span></label></fieldset>
+        <fieldset><legend>tema</legend><label><input type="radio" name="pantalla-tema" value="fosforo"><span>fósforo</span></label><label><input type="radio" name="pantalla-tema" value="contraste"><span>contraste</span></label><label><input type="radio" name="pantalla-tema" value="claro"><span>claro</span></label></fieldset>
         <fieldset><legend>letra</legend><label><input type="radio" name="pantalla-letra" value="0"><span>A</span></label><label><input type="radio" name="pantalla-letra" value="1"><span>A+</span></label><label><input type="radio" name="pantalla-letra" value="2"><span>A++</span></label></fieldset>
         <fieldset><legend>tipo</legend><label><input type="radio" name="pantalla-tipo" value="mono"><span>mono</span></label><label><input type="radio" name="pantalla-tipo" value="legible"><span>legible</span></label></fieldset>
         <fieldset><legend>efectos</legend><label><input type="radio" name="pantalla-efectos" value="on"><span>on</span></label><label><input type="radio" name="pantalla-efectos" value="off"><span>off</span></label></fieldset>

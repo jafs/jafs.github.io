@@ -134,6 +134,36 @@ html[data-tema="contraste"] *, html[data-tema="contraste"] *::before, html[data-
 html[data-tema="contraste"] main a { text-decoration: underline; text-underline-offset: 2px; }
 html[data-tema="contraste"] .caja { box-shadow: none; }
 
+/* Tema claro: tinta sobre papel, con el verde de acento. Para quien lee mal el texto claro sobre
+   fondo negro (astigmatismo) o con mucha luz. Solo lo activa el panel. */
+html[data-tema="claro"] {
+  color-scheme: light;
+  --fondo: #f3efe4; --panel: #fbf8f1; --relleno: #e3ecdc;
+  --fosforo: #1f2b21; --fosforo-vivo: #0d6326; --fosforo-tenue: #556b59;
+  --linea: #c6d4c2; --linea-viva: #8aaa8e;
+  --ambar: #8a5800; --ambar-tenue: #c4a05c; --ambar-fondo: #f5ead2; --alerta: #b3261e;
+  --brillo: none;
+  /* Con scrollbar-color, Chrome deja la barra estándar en lugar de la de fósforo. */
+  scrollbar-color: #8aaa8e #e6e1d4;
+}
+html[data-tema="claro"] *, html[data-tema="claro"] *::before, html[data-tema="claro"] *::after { text-shadow: none !important; }
+html[data-tema="claro"] .crt::before, html[data-tema="claro"] .crt::after { display: none; }
+html[data-tema="claro"] .caja { box-shadow: 0 1px 3px rgba(60, 50, 20, .08); }
+html[data-tema="claro"] .marca img { box-shadow: none; }
+html[data-tema="claro"] .pantalla-panel { box-shadow: 0 6px 24px rgba(60, 50, 20, .18); }
+html[data-tema="claro"] .articulo { --tw-prose-pre-bg: #fbf9f4; }
+html[data-tema="claro"] .articulo :is(.codigo, .ejemplo, .hljs) { background: #fbf9f4; }
+html[data-tema="claro"] .articulo :is(.hljs-title, .hljs-title.function_, .hljs-title.class_, .hljs-section) { color: #1f5d8c; }
+html[data-tema="claro"] .articulo :is(.hljs-number, .hljs-literal, .hljs-variable.language_, .hljs-attr, .hljs-attribute, .hljs-property) { color: #7a3e9d; }
+html[data-tema="claro"] .articulo .hljs-deletion { background: #fbe4e1; }
+html[data-tema="claro"] .articulo pre.mermaid { background: var(--panel); }
+html[data-tema="claro"] .aviso-libro { background: var(--ambar-fondo); }
+html[data-tema="claro"] .articulo .bg-gray-700 { border-top-color: var(--fosforo-vivo); }
+html[data-tema="claro"] .compra, html[data-tema="claro"] .compra:hover { color: var(--panel); box-shadow: none; }
+html[data-tema="claro"] .compra span { color: #d7ead9; }
+html[data-tema="claro"] .compra.gratis { color: var(--fosforo); }
+html[data-tema="claro"] .compra.gratis span { color: var(--fosforo-tenue); }
+
 /* Tamaño de letra: amplía todo el contenido (como el zoom del navegador, pero recordado). */
 html[data-letra="1"] .envoltorio { zoom: 1.15; }
 html[data-letra="2"] .envoltorio { zoom: 1.3; }

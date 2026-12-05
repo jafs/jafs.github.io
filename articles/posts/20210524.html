@@ -91,7 +91,7 @@
 </header>
 
   <main id="contenido">
-    <article class="articulo prose caja">
+    <article class="articulo prose caja" data-minutos="3">
       <h1>Comunicando pestañas del navegador con localStorage</h1><p class="fecha-articulo">24-05-2021 · 3 min de lectura</p><p>Hay mucha gente que me ha preguntado en ocasiones si sería posible tener comunicación entre dos pestañas del navegador. Y la respuesta es sí, pero siempre que pertenezcan a un mismo host. Para ello utilizaremos un pequeño &quot;truco&quot;, y es que jugaremos con el objeto <a href="https://developer.mozilla.org/es/docs/Web/API/Window/localStorage"><code>localStorage</code></a>.</p>
 <p>Como explicación breve, <code>localStorage</code> es un atributo del objeto window. Y gracias a él, podremos persistir diferentes datos en el navegador. De forma, que dichos datos persistan incluso cuando se cierre el navegador. Para almacenarlos, se utiliza con el sistema clave / valor.</p>
 <p>Como breve inciso, su hermano <code>sessionStorage</code>, hace lo mismo, pero con cada sesión del navegador, es decir, una vez cerremos la pestaña o cambiemos de página, se borrarán todos los datos. Además, si tenemos dos o más pestañas abiertas de un mismo host de forma simultánea, cada una tendrá su propio <code>sessionStorage</code>.</p>

@@ -201,6 +201,7 @@ h1, h2, h3 { margin: 0; font-weight: 600; color: var(--fosforo-vivo); letter-spa
 .indice a:hover { color: var(--fosforo-vivo); }
 .indice a.activo { color: var(--fosforo-vivo); text-shadow: var(--brillo); }
 .indice a.activo::before { content: "> "; }
+.indice .quedan { color: var(--fosforo-tenue); }
 .cuerpo > :first-child { margin-top: 0; }
 @media (min-width: 1000px) {
   .articulo:has(> .con-indice) > * { max-width: none; }

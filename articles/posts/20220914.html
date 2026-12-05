@@ -91,7 +91,7 @@
 </header>
 
   <main id="contenido">
-    <article class="articulo prose caja">
+    <article class="articulo prose caja" data-minutos="3">
       <h1>Web Workers en JavaScript</h1><p class="fecha-articulo">14-09-2022 · 3 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#hola-mundo-de-los-workers">Hola mundo de los workers</a></li><li class="h2"><a href="#mensajeria-entre-worker-y-creador">Mensajería entre Worker y creador</a></li><li class="h2"><a href="#control-de-errores">Control de errores</a></li><li class="h2"><a href="#finalizar-un-worker">Finalizar un worker</a></li><li class="h2"><a href="#conclusion">Conclusión</a></li></ol></details></nav><div class="cuerpo"><p>Estarás acostumbrado o acostumbrada a escuchar que JavaScript corre sobre un único hilo de ejecución. Esto puede en ocasiones acarrear problemas si una tarea es demasiada pesada, pues dejará bloqueado el hilo.</p>
 <p>Para solventar ese problema, se dispone de los <a href="https://developer.mozilla.org/es/docs/Web/API/Web_Workers_API/Using_web_workers">Web Workers</a>, que permiten ejecutar código JavaScript en hilos que se lanzan en segundo plano. Cabe destacar que estos workers utilizan un contexto global distinto al de la ventana (o worker) que lo lanza. Como consejo puedes usar <code>globalThis</code> para reducir dependencias de usar <code>window</code>, <code>self</code>, etc.</p>
 <p>El método de comunicación del worker con su creador es a través de mensajes gestionados como eventos. De forma muy parecida al sistema de comunicación entre iframes.</p>

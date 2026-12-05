@@ -91,7 +91,7 @@
 </header>
 
   <main id="contenido">
-    <article class="articulo prose caja">
+    <article class="articulo prose caja" data-minutos="2">
       <h1>Repromise: Nueva librería para promesas JavaScript</h1><p class="fecha-articulo">19-02-2022 · 2 min de lectura</p><p>¿Echas de menos los Deferred de jQuery cuando trabajas con promesas en JavaScript? Pues bien, acabo de publicar una utilidad con un código muy pequeño (32 líneas), con la que puedes trabajar con las promesas de JavaScript, tal y como lo hacías con los Deferred. La mini-librería se llama <a href="https://github.com/jafs/repromise">Repromise</a>.</p>
 <p>Me explico. Su funcionamiento es muy básico. Si hasta ahora al construir las promesas de JavaScript, tenías que definir un callback, con el que recibir los métodos a los que llamar al resolver y rechazar la promesa. Pongamos un ejemplo de como sería un código más o menos realista con promesas:</p>
 <pre><code class="language-javascript">function findUserByName(userName) {

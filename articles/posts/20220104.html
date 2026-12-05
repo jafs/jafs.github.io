@@ -91,7 +91,7 @@
 </header>
 
   <main id="contenido">
-    <article class="articulo prose caja">
+    <article class="articulo prose caja" data-minutos="2">
       <h1>3 formas extra de definir constantes con TypeScript</h1><p class="fecha-articulo">04-01-2022 · 2 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#metodo-1-declarando-un-objeto-como-const">Método 1. Declarando un objeto como const</a></li><li class="h2"><a href="#metodo-2-usando-readonly">Método 2. Usando readonly</a></li><li class="h2"><a href="#metodo-3-arrays-constantes">Método 3. Arrays constantes</a></li></ol></details></nav><div class="cuerpo"><p>Seguramente ya te has habituado al uso de <code>const</code> en TypeScript (y espero que en JavaScript también, no me declares constantes con <code>let</code> o <code>var</code> &#x1f609;). Y sabemos que con elementos de tipo primitivo funciona de lujo:</p>
 <pre><code class="language-javascript">const NAME: string = &quot;Juan&quot;;
 // Esta sentencia da error, puesto que no puedes reasignar una primitiva

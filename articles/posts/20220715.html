@@ -91,7 +91,7 @@
 </header>
 
   <main id="contenido">
-    <article class="articulo prose caja">
+    <article class="articulo prose caja" data-minutos="3">
       <h1>AbortController: cancela operaciones en JavaScript</h1><p class="fecha-articulo">15-07-2022 · 3 min de lectura</p><p>Hasta ahora, en JavaScript, cuando se lanzaba una llamada a una API con fetch, no resultaba sencillo detenerla. También se podía dar el caso de que quisiéramos detener varias operaciones que se ejecutaban de simultáneamente de forma centralizada, por lo que teníamos que implementar sistemas como el patrón observador.</p>
 <p>Pero en la actualidad, estos flujos ahora son más fáciles gracias a la clase <a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortController">AbortController</a> que viene a proporcionarnos una forma de enviar una señal de parada a todo elemento que lo utilice. Básicamente, tendremos una señal (<code>AbortSignal</code>) que se emitirá cuando queramos cancelar una operación.</p>
 <p>Veamos el uso más básico, y que está en miles de ejemplos:</p>

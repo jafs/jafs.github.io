@@ -91,7 +91,7 @@
 </header>
 
   <main id="contenido">
-    <article class="articulo prose caja">
+    <article class="articulo prose caja" data-minutos="3">
       <h1>5 cosas que haces mal en JavaScript</h1><p class="fecha-articulo">03-02-2022 · 3 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#1-anadir-saltos-de-linea-donde-no-corresponde">1. Añadir saltos de línea donde no corresponde</a></li><li class="h2"><a href="#2-usar-siempre-los-bucles-for-tradicionales-con-arrays">2. Usar siempre los bucles for tradicionales con arrays</a></li><li class="h2"><a href="#3-usar-y-en-lugar-de-y">3. Usar == y !=, en lugar de === y !==</a></li><li class="h2"><a href="#4-seguir-usando-funciones-para-definir-las-clases">4. Seguir usando funciones para definir las clases</a></li><li class="h2"><a href="#5-usar-var-en-lugar-de-let-y-const">5. Usar var en lugar de let y const</a></li></ol></details></nav><div class="cuerpo"><h2 id="1-anadir-saltos-de-linea-donde-no-corresponde"><a class="ancla" href="#1-anadir-saltos-de-linea-donde-no-corresponde" aria-label="Enlace a esta sección"></a>1. Añadir saltos de línea donde no corresponde</h2>
 <p>JavaScript en ocasiones añade el &quot;;&quot; de forma explicita cuando hay un salto de línea. Si no tenemos cuidado con esto, puede haber comportamientos no esperados en nuestra aplicación. Es por ello que se aconseja evitar, tanto partir líneas en algunos casos, como abrir las llaves en la línea siguiente. En el siguiente ejemplo podéis ver lo que ocurre:</p>
 <pre><code class="language-javascript">// Se añade &quot;;&quot; en el return, por lo que la línea `&quot;Hi &quot; + name` nunca se ejecuta.

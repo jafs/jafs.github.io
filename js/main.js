@@ -17,7 +17,9 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 
 // Barra de progreso de lectura, solo en los artículos: se llena desde que empieza el texto
-// hasta que el final del artículo llega al pie de la pantalla.
+// hasta que el final del artículo llega al pie de la pantalla. Con los minutos que pone el build
+// (data-minutos), cuenta también lo que queda: en la cabecera del índice lateral si se ve, y si no
+// en el botón de subir.
 function progresoDeLectura() {
   var articulo = document.querySelector('.articulo');
   if (!articulo || !articulo.querySelector('.fecha-articulo')) return;
@@ -26,13 +28,33 @@ function progresoDeLectura() {
   barra.setAttribute('aria-hidden', 'true');
   document.body.appendChild(barra);
 
+  var minutos = Number(articulo.getAttribute('data-minutos')) || 0;
+  var en = (document.documentElement.getAttribute('lang') || 'es').indexOf('en') === 0;
+  var resumen = document.querySelector('.indice summary');
+  var quedanIndice = null;
+  if (resumen && minutos) {
+    quedanIndice = document.createElement('span');
+    quedanIndice.className = 'quedan';
+    resumen.appendChild(quedanIndice);
+  }
+  var subir = document.querySelector('.subir');
+  var indiceLateral = window.matchMedia('(min-width: 1000px)');
+
+  function contar(p) {
+    var quedan = p < 0.98 ? Math.max(1, Math.ceil(minutos * (1 - p))) : 0;
+    var enIndice = !!quedanIndice && indiceLateral.matches;
+    if (quedanIndice) quedanIndice.textContent = enIndice && quedan ? ' · ' + (en ? quedan + ' min left' : 'quedan ' + quedan + ' min') : '';
+    if (subir) subir.textContent = !enIndice && quedan ? '[ ↑ ' + quedan + ' min ]' : '[ ↑ ]';
+  }
+
   var pendiente = false;
   function medir() {
     pendiente = false;
     var caja = articulo.getBoundingClientRect();
     var recorrido = caja.height - window.innerHeight;
-    var p = recorrido > 0 ? -caja.top / recorrido : 1;
-    barra.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p)).toFixed(4) + ')';
+    var p = Math.min(1, Math.max(0, recorrido > 0 ? -caja.top / recorrido : 1));
+    barra.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    if (minutos) contar(p);
   }
   function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(medir); } }
   window.addEventListener('scroll', pedir, { passive: true });

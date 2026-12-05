@@ -225,6 +225,37 @@ console.warn(`Stopped ${this.#name} by: ${event.currentTarget.reason}`);
       }
     });
   })();
+  // Alerta de horda: destello rojo, temblor y un aviso. La lanzan el código Konami (↑↑↓↓←→←→BA) y la
+  // orden «zombi» de la terminal de la portada. Con reducción de movimiento, solo el aviso.
+  (function () {
+    var activa = false;
+    window.alertaZombi = function () {
+      if (activa) return;
+      activa = true;
+      var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var capa = document.createElement('div');
+      capa.className = 'alerta-zombi' + (quieto ? ' quieta' : '');
+      capa.setAttribute('role', 'alert');
+      capa.innerHTML = '<p><b>&#9888; ALERTA: horda detectada en el perímetro norte</b><span>Compuertas cerradas. Todo en orden… por ahora.</span></p>';
+      document.body.appendChild(capa);
+      if (!quieto) document.documentElement.classList.add('temblor');
+      setTimeout(function () {
+        capa.remove();
+        document.documentElement.classList.remove('temblor');
+        activa = false;
+      }, quieto ? 2500 : 1800);
+    };
+    var codigo = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+    var i = 0;
+    document.addEventListener('keydown', function (ev) {
+      var k = (ev.key || '').toLowerCase();
+      // Una flecha arriba de más (↑↑↑↓↓…) no reinicia la cuenta: siguen valiendo las dos últimas.
+      if (k === codigo[i]) i++;
+      else if (k === 'arrowup') i = i === 2 ? 2 : 1;
+      else i = 0;
+      if (i === codigo.length) { i = 0; window.alertaZombi(); }
+    });
+  })();
 </script>
 
 </div></div>

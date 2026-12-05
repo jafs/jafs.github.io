@@ -116,6 +116,29 @@ h1, h2, h3 { margin: 0; font-weight: 600; color: var(--fosforo-vivo); letter-spa
 .aviso-libro:hover .ir { text-decoration: underline; }
 
 /* ---------------------------------------------------------------- inicio */
+/* Terminal del refugio (portada, main.js). */
+.terminal[hidden] { display: none; }
+.terminal-cuerpo { max-height: 340px; overflow-y: auto; padding: 10px 12px; background: var(--fondo); border: 1px solid var(--linea); border-radius: 3px; font-size: 13px; line-height: 1.55; cursor: text; }
+.terminal-salida p { margin: 0 0 2px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal-salida b { color: var(--fosforo-vivo); }
+.terminal-salida .err { color: var(--alerta); }
+.terminal-salida .amb, .terminal-salida p.amb { color: var(--ambar); }
+.terminal-salida .ok { color: var(--fosforo-vivo); }
+.terminal-salida .tenue { color: var(--fosforo-tenue); }
+.terminal .ps { color: var(--fosforo-tenue); }
+.terminal-linea { display: flex; align-items: baseline; gap: .6em; }
+.terminal-linea input { flex: 1; min-width: 0; font: inherit; color: var(--fosforo-vivo); background: none; border: 0; outline: none; padding: 0; caret-color: var(--fosforo-vivo); text-shadow: var(--brillo); }
+
+/* Alerta de horda (código Konami y orden «zombi»; _footer.html). */
+.alerta-zombi { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; pointer-events: none; background: radial-gradient(ellipse at center, rgba(224, 80, 63, .18) 30%, rgba(224, 80, 63, .5) 100%); animation: destello .3s steps(2) 4; }
+.alerta-zombi p { margin: 0; padding: 14px 20px; display: grid; gap: 6px; text-align: center; font-size: 15px; color: var(--alerta); background: var(--fondo); border: 2px solid var(--alerta); border-radius: 3px; text-shadow: 0 0 8px rgba(224, 80, 63, .6); }
+.alerta-zombi b { letter-spacing: .08em; }
+.alerta-zombi span { font-size: 13px; color: var(--ambar); text-shadow: none; }
+.alerta-zombi.quieta { animation: none; }
+@keyframes destello { 50% { opacity: .35; } }
+html.temblor .crt { animation: temblor .12s linear 8; }
+@keyframes temblor { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-3px, 1px); } 50% { transform: translate(2px, -2px); } 75% { transform: translate(-1px, 2px); } }
+
 .presentacion { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; align-items: center; }
 @media (max-width: 600px) {
   .presentacion { grid-template-columns: 1fr; }

@@ -149,6 +149,24 @@ public void insertNext(final Dominio dominio) {
   </nav>
   <span class="cursor">© 2026 José Antonio Fuentes Santiago · fin de la transmisión</span>
 </footer>
+<button type="button" class="subir" aria-label="Subir al principio" title="Subir al principio">[ &uarr; ]</button>
+<script>
+  // Botón para subir: aparece al bajar más de pantalla y media. Si hay índice del artículo, le lleva el foco.
+  (function () {
+    var b = document.querySelector('.subir');
+    if (!b) return;
+    var pendiente = false;
+    function ver() { pendiente = false; b.classList.toggle('visible', window.scrollY > window.innerHeight * 1.5); }
+    window.addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(ver); } }, { passive: true });
+    ver();
+    b.addEventListener('click', function () {
+      var suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: suave ? 'smooth' : 'auto' });
+      var indice = document.querySelector('.indice summary');
+      if (indice) indice.focus({ preventScroll: true });
+    });
+  })();
+</script>
 
 </div></div>
   <script src="/js/highlight.min.js"></script>

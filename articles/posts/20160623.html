@@ -109,11 +109,26 @@ console.log(items.sort());
 </code></pre>
 <p>El primer parámetro del constructor es el idioma a utilizar, el cual se especifica mediante una cadena con formato <a href="https://tools.ietf.org/html/bcp47">BCP 47</a>. El segundo son una serie de opciones a utilizar.</p>
 <p>Normalmente lo utilizaremos como método de ordenación en los arrays. A continuación podéis ver un ejemplo de uso.</p>
-<iframe height="300" style="width: 100%;" scrolling="no" title="Ejemplo de uso de Collator para ordenar cadenas" src="https://codepen.io/jafs-developer/embed/QWaWdNm?default-tab=js%2Cresult&theme-id=dark" frameborder="no" loading="lazy" allowtransparency="true">
-  Ver el Pen <a href="https://codepen.io/jafs-developer/pen/QWaWdNm">
-  Ejemplo de uso de Collator para ordenar cadenas</a> by José Antonio Fuentes Santiago (<a href="https://codepen.io/jafs-developer">@jafs-developer</a>)
-  on <a href="https://codepen.io">CodePen</a>.
-</iframe>
+<div class="ejemplo not-prose" data-ejemplo>
+<div class="ejemplo-barra"><span class="ejemplo-titulo">Ejemplo de uso de Collator para ordenar cadenas</span></div>
+<pre data-tipo="html"><code class="language-xml">&lt;p&gt;
+  &lt;b&gt;Ordenación estándar&lt;/b&gt;:
+  &lt;code class=&quot;linea1&quot;&gt;&lt;/code&gt;
+&lt;/p&gt;
+&lt;p&gt;
+  &lt;b&gt;Ordenación internacionalizada&lt;/b&gt;:
+  &lt;code class=&quot;linea2&quot;&gt;&lt;/code&gt;
+&lt;/p&gt;</code></pre>
+<pre data-tipo="css"><code class="language-css">body {
+  background: rgb(29, 30, 34);
+  color: white;
+}</code></pre>
+<pre data-tipo="js" data-activo><code class="language-javascript">var items = [&#39;d&#39;, &#39;n&#39;, &#39;a&#39;, &#39;z&#39;, &#39;ñ&#39;, &#39;o&#39;],
+  filter = new Intl.Collator(&#39;es&#39;);
+
+document.getElementsByClassName(&#39;linea1&#39;)[0].innerHTML = items.sort();
+document.getElementsByClassName(&#39;linea2&#39;)[0].innerHTML = items.sort(filter.compare);</code></pre>
+</div>
 <p>En <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator">MDN</a> podrás consultar más información sobre ésta útil clase.</p>
 <div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SIGUE EN EL REFUGIO</strong><p>Si estás empezando a programar, o empezando otra vez, en <a href="/books/programacion-zombi.html" data-umami-event="book-callout" data-umami-event-book="typescript"><strong>Guía de Programación en un Apocalipsis Zombi</strong></a> enseño TypeScript desde cero con problemas como los de aquí, solo que con zombis en la puerta. Hay un fragmento gratis para que pruebes antes de comprar, y si tienes Kindle Unlimited, el libro entero te sale gratis.</p></div><nav class="vecinos" aria-label="Artículos anterior y siguiente"><a class="anterior" href="/articles/posts/20130725.html" rel="prev"><span>&lt; anterior</span><b>Problemas de secuencias PostgreSQL con Hibernate</b></a><a class="siguiente" href="/articles/posts/20160702.html" rel="next"><span>siguiente &gt;</span><b>Benckmark: redondear un número a decenas en JavaScript</b></a></nav>
     </article>
@@ -199,5 +214,6 @@ console.log(items.sort());
 </div></div>
   <script src="/js/highlight.min.js"></script>
   <script src="/js/main.js"></script>
+<script src="/js/ejemplo.js"></script>
 </body>
 </html>

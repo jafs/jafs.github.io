@@ -112,11 +112,122 @@ abortController.abort();
 </code></pre>
 <p>En el código anterior podemos ver como el uso de AbortController se reduce a obtener su señal, con <code>signal</code>, y a llamar al método <code>abort()</code> para lanzar la señal.</p>
 <p>Aunque es una herramienta muy potente, no hay mucho más que explicar... bueno sí, el 99,9% de los ejemplos que podéis encontrar, son como el que he puesto en las líneas anteriores, pero, ¿y si queréis usar la clase AbortController en algo que no sea un fetch? ¿Cómo se puede escuchar el cambio en la señal? Pues a continuación he preparado un código muy sencillito. En él podéis ver como hay tres contadores avanzando, lo que haremos es detenerlos mediante una señal:</p>
-<iframe height="300" style="width: 100%;" scrolling="no" title="AbortController with event listener" src="https://codepen.io/jafs-developer/embed/poaMBbm?default-tab=js%2Cresult&theme-id=dark" frameborder="no" loading="lazy" allowtransparency="true">
-  Ver el Pen <a href="https://codepen.io/jafs-developer/pen/poaMBbm">
-  AbortController with event listener</a> by José Antonio Fuentes Santiago (<a href="https://codepen.io/jafs-developer">@jafs-developer</a>)
-  on <a href="https://codepen.io">CodePen</a>.
-</iframe>
+<div class="ejemplo not-prose" data-ejemplo>
+<div class="ejemplo-barra"><span class="ejemplo-titulo">AbortController with event listener</span></div>
+<pre data-tipo="html"><code class="language-xml">&lt;div class=&quot;timers&quot;&gt;&lt;/div&gt;
+&lt;button class=&quot;stop&quot;&gt;Stop&lt;/button&gt;
+&lt;button class=&quot;reset&quot;&gt;Reset&lt;/button&gt;</code></pre>
+<pre data-tipo="css"><code class="language-css">.timers {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14pt;
+  margin-bottom: 10pt;
+}
+
+.timer {
+  font-family: monospace;
+  padding: 8pt 0;
+  background: black;
+  color: white;
+  font-size: 32pt;
+  flex: 1;
+  text-align: center;
+}
+
+button {
+  padding: 8pt;
+  font-size: 14pt;
+}
+
+.stop {
+  background: #F78;
+}
+
+.stop:hover {
+  background: #F9A;
+}
+
+.reset {
+  background: #7F8;
+}
+
+.reset:hover {
+  background: #AFB;
+}</code></pre>
+<pre data-tipo="js" data-activo><code class="language-javascript">class Timer {
+  #signal = null;
+  #interval = -1;
+  #placeholder = null;
+  #name = &quot;&quot;;
+
+  constructor(name, signal) {
+    this.#name = name;
+
+    this.#placeholder = document.createElement(&quot;div&quot;);
+    this.#placeholder.classList.add(&quot;timer&quot;);
+    document.querySelector(&quot;.timers&quot;).appendChild(this.#placeholder);
+
+    // We listen for abort signal event.
+    this.#signal = signal;
+    this.#signal.addEventListener(&quot;abort&quot;, this.#onAbort);
+  }
+
+  start() {
+    this.#interval = setInterval(() =&gt; {
+      const date = new Date();
+      this.#placeholder.textContent = `${date.toLocaleTimeString()}.${date.getMilliseconds().toString().padStart(3, &#39;0&#39;)}`;
+    }, 10);
+  }
+
+  #onAbort = (event) =&gt; {
+    if (this.#interval !== -1) {
+      clearInterval(this.#interval);
+    }
+
+    console.warn(`Stopped ${this.#name} by: ${event.currentTarget.reason}`);
+    this.#placeholder.style.color = &quot;red&quot;;
+
+    this.#signal.removeEventListener(&quot;abort&quot;, this.#onAbort);
+  }
+}
+
+let controller = null;
+
+function startTheParty() {
+  controller = new AbortController();
+
+  const timer1 = new Timer(&quot;timer1&quot;, controller.signal);
+  const timer2 = new Timer(&quot;timer2&quot;, controller.signal);
+  const timer3 = new Timer(&quot;timer3&quot;, controller.signal);
+
+  timer1.start();
+  timer2.start();
+  timer3.start();
+};
+
+
+document.querySelector(&quot;.stop&quot;).addEventListener(&quot;click&quot;, function() {
+  if (controller) {
+    controller.abort(&quot;Stopped by user&quot;);
+    controller = null;
+  }
+});
+
+document.querySelector(&quot;.reset&quot;).addEventListener(&quot;click&quot;, function() {
+  if (controller) {
+    controller.abort(&quot;Forzando detención&quot;);
+    controller = null;
+  }
+
+  document.querySelector(&quot;.timers&quot;).innerHTML = null;
+
+  startTheParty();
+});
+
+
+startTheParty();</code></pre>
+</div>
 <p>Lo que hemos hecho es definir una clase Timer a la que pasamos la señal de abortar la operación:</p>
 <pre><code class="language-javascript">// El controler viene de: controller = new AbortController();
 const timer1 = new Timer(&quot;timer1&quot;, controller.signal);
@@ -261,5 +372,6 @@ console.warn(`Stopped ${this.#name} by: ${event.currentTarget.reason}`);
 </div></div>
   <script src="/js/highlight.min.js"></script>
   <script src="/js/main.js"></script>
+<script src="/js/ejemplo.js"></script>
 </body>
 </html>

@@ -290,6 +290,34 @@ html.temblor .crt { animation: temblor .12s linear 8; }
 .articulo .codigo pre { margin: 0; border: 0; border-radius: 0 0 4px 4px; }
 .codigo-barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 3px 12px; border-bottom: 1px solid var(--linea); font-size: 11px; line-height: 1.6; color: var(--fosforo-tenue); text-transform: lowercase; }
 .codigo-barra .enlace { font-size: 11px; text-transform: none; }
+
+/* Ejemplos ejecutables (plugin ejemplo.js y main.js): pestañas de código, consola y resultado. */
+.articulo .ejemplo { margin-block: 1.7em; border: 1px solid var(--linea-viva); border-radius: 4px; background: #010301; font-size: 13px; }
+.ejemplo-barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 12px; border-bottom: 1px solid var(--linea); color: var(--fosforo-vivo); }
+.ejemplo-titulo::before { content: "> "; color: var(--fosforo-tenue); }
+.ejemplo-acciones { display: flex; gap: 12px; }
+.ejemplo-acciones .enlace { font-size: 12px; }
+.ejemplo-run { color: var(--fosforo-vivo); }
+.articulo .ejemplo pre { margin: 0; border: 0; border-radius: 0; max-height: 360px; overflow: auto; }
+.ejemplo:not(.con-js) pre::before { content: attr(data-tipo); display: block; margin-bottom: 4px; font-size: 11px; color: var(--fosforo-tenue); }
+.ejemplo pre[hidden] { display: none; }
+.ejemplo code[contenteditable] { outline: none; caret-color: var(--fosforo-vivo); }
+.ejemplo-pestanas { display: flex; border-bottom: 1px solid var(--linea); }
+.ejemplo-pestanas button { font: inherit; font-size: 12px; padding: 3px 12px; color: var(--fosforo-tenue); background: none; border: 0; border-right: 1px solid var(--linea); cursor: pointer; }
+.ejemplo-pestanas button:hover { color: var(--fosforo); }
+.ejemplo-pestanas button[aria-selected="true"] { color: var(--fondo); background: var(--fosforo-vivo); text-shadow: none; }
+.ejemplo-consola { border-top: 1px solid var(--linea-viva); padding: 8px 12px; }
+.ejemplo-resultado { margin-bottom: 8px; }
+.ejemplo-resultado iframe { display: block; box-sizing: content-box; width: calc(100% - 2px); height: 160px; border: 1px solid var(--linea); border-radius: 3px; background: #fff; }
+.ejemplo-salida { max-height: 180px; overflow-y: auto; line-height: 1.5; }
+.ejemplo-salida p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ejemplo-salida .tenue { color: var(--fosforo-tenue); }
+.ejemplo-salida .warn { color: var(--ambar); }
+.ejemplo-salida .error { color: var(--alerta); }
+.ejemplo-salida b { color: var(--fosforo-vivo); }
+.ejemplo .ps { color: var(--fosforo-tenue); }
+.ejemplo-linea { display: flex; align-items: baseline; gap: .6em; margin-top: 2px; }
+.ejemplo-linea input { flex: 1; min-width: 0; font: inherit; color: var(--fosforo-vivo); background: none; border: 0; outline: none; padding: 0; caret-color: var(--fosforo-vivo); }
 .articulo img { border: 1px solid var(--linea); border-radius: 3px; }
 /* Las imágenes dentro de tablas son iconos o sprites (los enemigos de 20220124): sin marco. */
 .articulo td img { border: 0; border-radius: 0; }

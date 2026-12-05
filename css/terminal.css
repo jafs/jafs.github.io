@@ -212,6 +212,11 @@ h1, h2, h3 { margin: 0; font-weight: 600; color: var(--fosforo-vivo); letter-spa
 }
 .articulo :not(pre) > code { background: var(--relleno); border: 1px solid var(--linea); border-radius: 3px; padding: .1em .35em; font-weight: 500; }
 .articulo pre { border: 1px solid var(--linea); border-radius: 4px; }
+/* Bloque de código con su barra (main.js): lenguaje a la izquierda y [ copiar ] a la derecha. */
+.articulo .codigo { margin-block: 1.7em; border: 1px solid var(--linea); border-radius: 4px; background: #010301; }
+.articulo .codigo pre { margin: 0; border: 0; border-radius: 0 0 4px 4px; }
+.codigo-barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 3px 12px; border-bottom: 1px solid var(--linea); font-size: 11px; line-height: 1.6; color: var(--fosforo-tenue); text-transform: lowercase; }
+.codigo-barra .enlace { font-size: 11px; text-transform: none; }
 .articulo img { border: 1px solid var(--linea); border-radius: 3px; }
 /* Las imágenes dentro de tablas son iconos o sprites (los enemigos de 20220124): sin marco. */
 .articulo td img { border: 0; border-radius: 0; }

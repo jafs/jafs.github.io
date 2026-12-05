@@ -12,7 +12,66 @@ document.addEventListener('DOMContentLoaded', function(){
 
   visorDeImagenes();
   indiceDelArticulo();
+  barrasDeCodigo();
 });
+
+// Barra encima de cada bloque de código del artículo: el lenguaje a la izquierda y [ copiar ] a la
+// derecha. Los diagramas Mermaid (<pre class="mermaid">, sin <code>) no la llevan.
+function barrasDeCodigo() {
+  var bloques = document.querySelectorAll('.articulo pre > code');
+  if (!bloques.length) return;
+  var en = (document.documentElement.getAttribute('lang') || 'es').indexOf('en') === 0;
+  var t = en
+    ? { copiar: '[ copy ]', copiado: '[ copied ]', error: '[ error ]', aria: 'Copy code' }
+    : { copiar: '[ copiar ]', copiado: '[ copiado ]', error: '[ error ]', aria: 'Copiar el código' };
+  var nombres = { vb: 'vb.net', cpp: 'c++', csharp: 'c#', js: 'javascript', ts: 'typescript', sh: 'bash' };
+
+  function copiar(texto) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(texto);
+    return new Promise(function (ok, mal) {
+      var area = document.createElement('textarea');
+      area.value = texto;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy') ? ok() : mal(); } catch (e) { mal(e); }
+      area.remove();
+    });
+  }
+
+  Array.prototype.forEach.call(bloques, function (code) {
+    var pre = code.parentNode;
+    var lenguaje = ((code.className.match(/language-([\w+#-]+)/) || [])[1] || '').toLowerCase();
+    if (lenguaje === 'text' || lenguaje === 'plaintext') lenguaje = '';
+
+    var caja = document.createElement('div');
+    caja.className = 'codigo';
+    var barra = document.createElement('div');
+    barra.className = 'codigo-barra';
+    var etiqueta = document.createElement('span');
+    etiqueta.textContent = nombres[lenguaje] || lenguaje;
+    var boton = document.createElement('button');
+    boton.type = 'button';
+    boton.className = 'enlace';
+    boton.textContent = t.copiar;
+    boton.setAttribute('aria-label', t.aria);
+    barra.appendChild(etiqueta);
+    barra.appendChild(boton);
+
+    pre.parentNode.insertBefore(caja, pre);
+    caja.appendChild(barra);
+    caja.appendChild(pre);
+
+    var espera;
+    boton.addEventListener('click', function () {
+      copiar(code.innerText).then(function () { boton.textContent = t.copiado; }, function () { boton.textContent = t.error; });
+      clearTimeout(espera);
+      espera = setTimeout(function () { boton.textContent = t.copiar; }, 2000);
+    });
+  });
+}
 
 // Índice del artículo (scripts/build/toc.js): en pantallas anchas se queda abierto junto al texto
 // y marca la sección que se está leyendo; en las estrechas es un desplegable cerrado.

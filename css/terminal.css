@@ -20,6 +20,11 @@
   color-scheme: dark;
 }
 
+/* Fundido breve al pasar de una página a otra (Chrome y Edge; el resto lo ignora). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
 /* Barra de scroll con líneas de barrido. La dibuja el navegador fuera de la capa .crt,
    así que las líneas van en la propia barra. Chrome ignora ::-webkit-scrollbar si hay
    scrollbar-color, por eso el color estándar queda solo para quien no entiende lo otro (Firefox). */

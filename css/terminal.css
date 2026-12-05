@@ -23,6 +23,8 @@
 /* Fundido breve al pasar de una página a otra (Chrome y Edge; el resto lo ignora). */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
+  /* Los enlaces a otra parte de la misma página (índice, ## de los títulos) llevan hasta allí con un desplazamiento suave. */
+  html { scroll-behavior: smooth; }
 }
 
 /* Barra de scroll con líneas de barrido. La dibuja el navegador fuera de la capa .crt,

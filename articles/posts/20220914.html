@@ -85,7 +85,8 @@
     </nav>
     <form action="/search.html" method="get" class="buscar" role="search">
       <label for="buscar-cabecera">grep</label>
-      <input type="search" id="buscar-cabecera" name="q" placeholder="buscar..." aria-label="Buscar artículos" />
+      <input type="search" id="buscar-cabecera" name="q" placeholder="buscar..." aria-label="Buscar artículos" aria-keyshortcuts="/ Control+K Meta+K" />
+      <kbd class="atajo" aria-hidden="true">/</kbd>
     </form>
   </div>
 </header>
@@ -226,6 +227,23 @@ Error on worker {
       window.scrollTo({ top: 0, behavior: suave ? 'smooth' : 'auto' });
       var indice = document.querySelector('.indice summary');
       if (indice) indice.focus({ preventScroll: true });
+    });
+  })();
+  // Atajos de búsqueda: «/», Ctrl+K o Cmd+K llevan al buscador (en search.html, a su campo grande); Esc lo suelta.
+  (function () {
+    var campo = document.getElementById('search-input') || document.getElementById('buscar-cabecera');
+    if (!campo) return;
+    document.addEventListener('keydown', function (ev) {
+      var activo = document.activeElement;
+      var escribiendo = activo && (/^(input|textarea|select)$/i.test(activo.tagName) || activo.isContentEditable);
+      var ctrlK = (ev.ctrlKey || ev.metaKey) && !ev.altKey && (ev.key === 'k' || ev.key === 'K');
+      if (ctrlK || (ev.key === '/' && !escribiendo && !ev.ctrlKey && !ev.metaKey && !ev.altKey)) {
+        ev.preventDefault();
+        campo.focus();
+        campo.select();
+      } else if (ev.key === 'Escape' && activo === campo) {
+        campo.blur();
+      }
     });
   })();
 </script>

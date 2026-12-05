@@ -100,6 +100,10 @@ h1, h2, h3 { margin: 0; font-weight: 600; color: var(--fosforo-vivo); letter-spa
 .buscar label { padding: 3px 0 3px 8px; color: var(--fosforo-tenue); }
 .buscar input { font: inherit; color: var(--fosforo-vivo); text-shadow: inherit; background: none; border: 0; outline: 0; padding: 3px 8px 3px 6px; width: 9em; }
 .buscar input::placeholder { color: var(--fosforo-tenue); opacity: 1; }
+/* Pista del atajo «/» (script del pie): se oculta al escribir y en pantallas táctiles, sin teclado. */
+.buscar .atajo { margin-right: 6px; padding: 0 5px; font: inherit; font-size: 11px; line-height: 1.5; color: var(--fosforo-tenue); border: 1px solid var(--linea); border-radius: 3px; }
+.buscar:focus-within .atajo, .buscar input:not(:placeholder-shown) ~ .atajo { display: none; }
+@media (hover: none) { .buscar .atajo { display: none; } }
 
 .estado { display: flex; gap: 4px 18px; flex-wrap: wrap; font-size: 12px; color: var(--fosforo-tenue); }
 .estado b { color: var(--fosforo); font-weight: 500; }

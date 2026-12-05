@@ -205,6 +205,15 @@ h1, h2, h3 { margin: 0; font-weight: 600; color: var(--fosforo-vivo); letter-spa
 .indice a.activo::before { content: "> "; }
 .indice .quedan { color: var(--fosforo-tenue); }
 .cuerpo > :first-child { margin-top: 0; }
+
+/* Anterior y siguiente al final del artículo (scripts/build/articles.js). */
+.vecinos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 2.5em; padding-top: 1.4em; border-top: 1px dashed var(--linea); font-size: 13px; line-height: 1.4; }
+.vecinos a { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 4px; background: var(--panel); color: var(--fosforo); text-decoration: none; }
+.vecinos a:hover, .vecinos a:focus-visible { border-color: var(--fosforo-vivo); box-shadow: 0 0 10px rgba(124, 240, 135, .25); }
+.vecinos span { font-size: 11px; color: var(--fosforo-tenue); }
+.vecinos b { color: var(--fosforo-vivo); font-weight: 600; }
+.vecinos .siguiente { grid-column: 2; text-align: right; }
+@media (max-width: 600px) { .vecinos { grid-template-columns: 1fr; } .vecinos .siguiente { grid-column: 1; } }
 @media (min-width: 1000px) {
   .articulo:has(> .con-indice) > * { max-width: none; }
   .articulo > .con-indice { display: grid; grid-template-columns: minmax(0, 1fr) 190px; column-gap: 28px; align-items: start; }

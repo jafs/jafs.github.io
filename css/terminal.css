@@ -524,6 +524,20 @@ html[data-efectos="off"] .teletipo.en-marcha .teletipo-ventana { mask-image: non
   .reproductor-controles { flex-wrap: wrap; }
   .reproductor-barra { order: 4; flex-basis: 100%; }
 }
+/* Lector en voz alta de los artículos (js/lector.js): usa el reproductor de consola y resalta lo que lee. */
+.lector { margin-block: -1em 2em; }
+.lector-play { min-width: 13ch; }
+.lector[data-activo] { position: sticky; top: 8px; z-index: 20; box-shadow: 0 6px 18px rgba(0, 0, 0, .7); }
+.lector[data-activo] .prompt { display: none; }
+.articulo .leyendo { scroll-margin-top: 90px; }
+.articulo:has(.lector) { position: relative; }
+.lector-aqui { position: absolute; z-index: 15; width: 22px; height: 22px; padding: 4px; display: grid; place-items: center; color: var(--fosforo-vivo); background: var(--panel); border: 1px solid var(--linea-viva); border-radius: 3px; cursor: pointer; }
+.lector-aqui:hover { background: var(--relleno); border-color: var(--fosforo-vivo); }
+.lector-aqui svg { width: 12px; height: 12px; fill: currentColor; shape-rendering: crispEdges; }
+.lector-voz { display: flex; align-items: center; gap: 6px; color: var(--fosforo-tenue); white-space: nowrap; }
+.lector-voz select { max-width: 16em; font: inherit; color: var(--fosforo); background: var(--panel); border: 1px solid var(--linea); border-radius: 3px; padding: 1px 4px; }
+.articulo .leyendo { background: var(--relleno); outline: 1px dashed var(--linea-viva); outline-offset: 4px; border-radius: 2px; }
+@media (max-width: 600px) { .lector-voz { flex-basis: 100%; order: 5; } .lector-voz select { max-width: none; flex: 1; } }
 html[data-tema="claro"] .reproductor { background: #fbf9f4; }
 html[data-tema="claro"] .reproductor-lleno { box-shadow: none; }
 html[data-tema="contraste"] .reproductor-lleno { box-shadow: none; }

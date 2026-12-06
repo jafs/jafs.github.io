@@ -374,7 +374,7 @@
       var capa = document.createElement('div');
       capa.className = 'alerta-zombi' + (quieto ? ' quieta' : '');
       capa.setAttribute('role', 'alert');
-      capa.innerHTML = '<p><b>&#9888; ALERTA: horda detectada en el perímetro norte</b><span>Compuertas cerradas. Todo en orden… por ahora.</span></p>';
+      capa.innerHTML = '<p><b data-glitch="&#9888; ALERTA: horda detectada en el perímetro norte">&#9888; ALERTA: horda detectada en el perímetro norte</b><span>Compuertas cerradas. Todo en orden… por ahora.</span></p>';
       document.body.appendChild(capa);
       if (!quieto) document.documentElement.classList.add('temblor');
       setTimeout(function () {
@@ -392,6 +392,38 @@
       else if (k === 'arrowup') i = i === 2 ? 2 : 1;
       else i = 0;
       if (i === codigo.length) { i = 0; window.alertaZombi(); }
+    });
+  })();
+  // Descifrado del menú: al pasar el ratón (o llegar con el teclado) a un enlace, sus letras se cambian
+  // por caracteres al azar y se descifran de izquierda a derecha. El lector de pantalla oye el texto real
+  // (aria-label). Nada con efectos apagados ni si el sistema pide reducir el movimiento.
+  (function () {
+    var SIGNOS = '!<>-_/[]{}=+*^?#01';
+    var reducir = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    document.querySelectorAll('.menu a').forEach(function (a) {
+      var texto = a.textContent;
+      var marcha = 0;
+      a.setAttribute('aria-label', texto);
+      function descifrar() {
+        if (document.documentElement.getAttribute('data-efectos') === 'off' || (reducir && reducir.matches)) return;
+        cancelAnimationFrame(marcha);
+        var inicio = performance.now(), ultimo = 0, duracion = 380;
+        function paso(t) {
+          var p = Math.min(1, (t - inicio) / duracion);
+          if (p < 1 && t - ultimo < 40) { marcha = requestAnimationFrame(paso); return; }
+          ultimo = t;
+          var fijas = Math.floor(p * texto.length), s = '';
+          for (var i = 0; i < texto.length; i++) {
+            s += i < fijas || texto[i] === ' ' ? texto[i] : SIGNOS[Math.floor(Math.random() * SIGNOS.length)];
+          }
+          a.textContent = s;
+          if (p < 1) marcha = requestAnimationFrame(paso);
+          else a.textContent = texto;
+        }
+        marcha = requestAnimationFrame(paso);
+      }
+      a.addEventListener('pointerenter', descifrar);
+      a.addEventListener('focus', descifrar);
     });
   })();
 </script>

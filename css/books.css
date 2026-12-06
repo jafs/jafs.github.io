@@ -22,14 +22,19 @@ h3 { font-size: 13px; }
 .saga-titulo { font-size: clamp(18px, 3.4vw, 30px); line-height: 1.15; color: var(--fosforo-vivo); text-shadow: 0 0 8px rgba(124, 240, 135, .35); margin: 4px 0 6px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
 .saga-intro { margin: 0 0 16px; color: var(--fosforo); }
 .catalogo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.catalogo li { display: flex; }
-.catalogo a { width: 100%; display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; border: 1px solid var(--linea); border-radius: 5px; padding: 10px; color: inherit; }
+/* Cada ficha ocupa dos filas del catálogo (subgrid): título y sinopsis arriba, portada y datos debajo,
+   y así las portadas quedan alineadas aunque las sinopsis tengan distinto largo. */
+.catalogo li { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+.catalogo a { width: 100%; display: grid; grid-row: span 2; grid-template-columns: 90px 1fr; grid-template-rows: subgrid; gap: 12px; align-items: start; border: 1px solid var(--linea); border-radius: 5px; padding: 10px; color: inherit; }
 .catalogo a:hover { border-color: var(--linea-viva); text-decoration: none; }
-.catalogo img { width: 64px; aspect-ratio: 73 / 100; object-fit: cover; border: 1px solid var(--linea); border-radius: 2px; display: block; }
+.catalogo img { width: 90px; height: 123px; aspect-ratio: 73 / 100; object-fit: cover; border: 1px solid var(--linea); border-radius: 2px; display: block; }
 .catalogo .id { color: var(--fosforo-tenue); font-size: 12px; }
 .catalogo .nombre { color: var(--fosforo-vivo); font-weight: 600; display: block; margin: 2px 0 4px; }
 .catalogo .meta { font-size: 11px; color: var(--fosforo-tenue); display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .catalogo .tema { color: var(--fosforo-tenue); }
+.catalogo .cuerpo { grid-column: 1 / -1; }
+.catalogo .nombre { margin-top: 0; }
+.catalogo .sub { display: block; font-size: 12px; line-height: 1.5; color: var(--fosforo); }
 
 .seccion.sobre-saga { margin-top: 22px; max-width: none; }
 .sobre-saga h2 { font-size: 13px; border-bottom: 1px solid var(--linea); padding-bottom: 4px; }

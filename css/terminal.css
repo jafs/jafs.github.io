@@ -581,6 +581,14 @@ html[data-tema="contraste"] .reproductor-barra { background: repeating-linear-gr
 @media (prefers-reduced-motion: reduce) { .subir { transition: none; } }
 .pie { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--fosforo-tenue); border-top: 1px solid var(--linea); padding-top: 12px; margin-top: 16px; }
 .pie nav { display: flex; gap: 14px; flex-wrap: wrap; }
+/* Llamada a la acción del pie: invita a escribir por las redes que van justo debajo. */
+.pie-llamada { flex-basis: 100%; margin-bottom: 4px; }
+.pie-llamada p { margin: 0; }
+.pie-estado { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--fosforo-tenue); }
+.pie-estado .punto { color: var(--fosforo-vivo); animation: destello 2.4s ease-in-out infinite; }
+.pie-pregunta { margin-top: 4px !important; font-size: 15px; color: var(--fosforo-vivo); text-shadow: var(--brillo); }
+.pie-pregunta::before { content: "> "; color: var(--fosforo-tenue); }
+@media (prefers-reduced-motion: reduce) { .pie-estado .punto { animation: none; } }
 .pie a { color: var(--fosforo-tenue); }
 .pie a:hover { color: var(--fosforo-vivo); text-decoration: none; }
 .cursor::after { content: "_"; animation: parpadeo 1s steps(1) infinite; }

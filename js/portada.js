@@ -1,8 +1,68 @@
 // Portada: teletipo de temas y terminal del refugio. Solo la carga la portada
 // (template-home.js), detrás de main.js.
 
-// Terminal interactiva de la portada ([data-terminal]). Los datos (artículos, libros y temas) los deja
-// el build en #datos-terminal; no hace ninguna llamada. «zombi» lanza la alerta del pie (alertaZombi).
+// Terminal interactiva de la portada ([data-terminal]). Los datos (artículos, libros, temas y rutas del
+// idioma) los deja el build en #datos-terminal; no hace ninguna llamada. «zombi» lanza la alerta del pie
+// (alertaZombi). Los textos salen del idioma de la página (<html lang>): portada española o inglesa.
+var TEXTOS_TERMINAL = {
+  es: {
+    ayuda: 'Órdenes disponibles:\n' +
+      '  <b>whoami</b>        quién vive en este refugio\n' +
+      '  <b>ls</b>            últimos artículos\n' +
+      '  <b>open</b> &lt;n&gt;      abrir el artículo n de «ls»\n' +
+      '  <b>grep</b> &lt;texto&gt;  buscar artículos\n' +
+      '  <b>temas</b>         de qué escribo\n' +
+      '  <b>libros</b>        la saga zombi\n' +
+      '  <b>zombi</b>         …mejor no\n' +
+      '  <b>clear</b>         limpiar la pantalla',
+    whoami: 'José Antonio Fuentes Santiago: desarrollador de software y escritor.\n' +
+      'Escribe sobre programación, arquitectura e IA, y enseña a programar en mitad de un apocalipsis zombi.',
+    sobre: 'sobre mí',
+    mas: function (n) { return '… y ' + n + ' más. Usa «open 1» o «grep &lt;texto&gt;».'; },
+    openError: 'open: elige un número de «ls» (1-6)',
+    abriendo: function (t) { return 'Abriendo «' + t + '»…'; },
+    grepUso: 'uso: grep &lt;texto&gt;',
+    sinCoincidencias: function (q) { return 'grep: «' + q + '»: sin coincidencias'; },
+    masResultados: function (n, enlace) { return '(' + n + ' más: ' + enlace + ')'; },
+    verTodos: 'ver todos',
+    abrirArchivo: 'abrir el archivo',
+    estados: { published: '<span class="ok">● publicado</span>', 'in-progress': '<span class="amb">◌ en preparación</span>', translation: '<span class="amb">◌ traducción en curso</span>' },
+    alerta: '⚠ ALERTA: horda detectada en el perímetro norte.',
+    alertaOk: 'Cerrando compuertas… <span class="ok">ok</span>\nActivando generador… <span class="ok">ok</span>\nTodo en orden. Por ahora.',
+    sudo: 'Buen intento. Aquí el único root es el que cultiva patatas en el invernadero.',
+    noEncontrada: function (o) { return o + ': orden no encontrada. Escribe «help».'; },
+    visibles: ['help', 'whoami', 'ls', 'open', 'grep', 'temas', 'libros', 'zombi', 'clear'],
+  },
+  en: {
+    ayuda: 'Available commands:\n' +
+      '  <b>whoami</b>        who lives in this shelter\n' +
+      '  <b>ls</b>            latest articles\n' +
+      '  <b>open</b> &lt;n&gt;      open article n from “ls”\n' +
+      '  <b>grep</b> &lt;text&gt;   search articles\n' +
+      '  <b>topics</b>        what I write about\n' +
+      '  <b>books</b>         the zombie series\n' +
+      '  <b>zombie</b>        …better not\n' +
+      '  <b>clear</b>         clear the screen',
+    whoami: 'José Antonio Fuentes Santiago: software developer and writer.\n' +
+      'Writes about programming, architecture, and AI, and teaches people to code in the middle of a zombie apocalypse.',
+    sobre: 'about me',
+    mas: function (n) { return '… and ' + n + ' more. Try “open 1” or “grep &lt;text&gt;”.'; },
+    openError: 'open: pick a number from “ls” (1-6)',
+    abriendo: function (t) { return 'Opening “' + t + '”…'; },
+    grepUso: 'usage: grep &lt;text&gt;',
+    sinCoincidencias: function (q) { return 'grep: “' + q + '”: no matches'; },
+    masResultados: function (n, enlace) { return '(' + n + ' more: ' + enlace + ')'; },
+    verTodos: 'see all',
+    abrirArchivo: 'open the archive',
+    estados: { published: '<span class="ok">● published</span>', 'in-progress': '<span class="amb">◌ in the works</span>', translation: '<span class="amb">◌ translation in progress</span>' },
+    alerta: '⚠ ALERT: horde detected at the north perimeter.',
+    alertaOk: 'Sealing gates… <span class="ok">ok</span>\nStarting generator… <span class="ok">ok</span>\nAll clear. For now.',
+    sudo: 'Nice try. The only root around here is the one growing potatoes in the greenhouse.',
+    noEncontrada: function (o) { return o + ': command not found. Type “help”.'; },
+    visibles: ['help', 'whoami', 'ls', 'open', 'grep', 'topics', 'books', 'zombie', 'clear'],
+  },
+};
+
 function terminalDelRefugio() {
   var caja = document.querySelector('[data-terminal]');
   var fuente = document.getElementById('datos-terminal');
@@ -10,10 +70,13 @@ function terminalDelRefugio() {
   var datos;
   try { datos = JSON.parse(fuente.textContent); } catch (e) { return; }
   caja.hidden = false;
+  var tx = TEXTOS_TERMINAL[(document.documentElement.getAttribute('lang') || 'es').indexOf('en') === 0 ? 'en' : 'es'];
   var cuerpo = caja.querySelector('.terminal-cuerpo');
   var salida = caja.querySelector('.terminal-salida');
   var campo = caja.querySelector('input');
+  var ps = (caja.querySelector('.ps') || {}).textContent || '$';
   var articulos = datos.a || [], libros = datos.l || [], temas = datos.temas || {};
+  var rutas = datos.rutas || { articulos: '/articles/', libros: '/books/', sobre: '/about.html', buscar: '/search.html' };
   var historial = [], h = 0;
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var normalizar = function (s) { return String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(); };
@@ -24,85 +87,75 @@ function terminalDelRefugio() {
     p.innerHTML = html;
     salida.appendChild(p);
   }
-  var ESTADO = { published: '<span class="ok">● publicado</span>', 'in-progress': '<span class="amb">◌ en preparación</span>', translation: '<span class="amb">◌ traducción en curso</span>' };
   var ordenes = {
-    help: function () {
-      linea('Órdenes disponibles:\n' +
-        '  <b>whoami</b>        quién vive en este refugio\n' +
-        '  <b>ls</b>            últimos artículos\n' +
-        '  <b>open</b> &lt;n&gt;      abrir el artículo n de «ls»\n' +
-        '  <b>grep</b> &lt;texto&gt;  buscar artículos\n' +
-        '  <b>temas</b>         de qué escribo\n' +
-        '  <b>libros</b>        la saga zombi\n' +
-        '  <b>zombi</b>         …mejor no\n' +
-        '  <b>clear</b>         limpiar la pantalla');
-    },
-    whoami: function () {
-      linea('José Antonio Fuentes Santiago: desarrollador de software y escritor.\n' +
-        'Escribe sobre programación, arquitectura e IA, y enseña a programar en mitad de un apocalipsis zombi.\n' +
-        '→ ' + enlace('/about.html', 'sobre mí'));
-    },
+    help: function () { linea(tx.ayuda); },
+    whoami: function () { linea(tx.whoami + '\n→ ' + enlace(rutas.sobre, tx.sobre)); },
     ls: function () {
       articulos.slice(0, 6).forEach(function (a, i) {
         linea('<span class="amb">[' + (i + 1) + ']</span> ' + esc(a.f) + '  ' + enlace(a.u, a.t));
       });
-      if (articulos.length > 6) linea('<span class="tenue">… y ' + (articulos.length - 6) + ' más. Usa «open 1» o «grep &lt;texto&gt;».</span>');
+      if (articulos.length > 6) linea('<span class="tenue">' + tx.mas(articulos.length - 6) + '</span>');
     },
     open: function (arg) {
       var a = articulos[(parseInt(arg, 10) || 1) - 1];
-      if (!a || parseInt(arg, 10) > 6) return linea('open: elige un número de «ls» (1-6)', 'err');
-      linea('Abriendo «' + esc(a.t) + '»…');
+      if (!a || parseInt(arg, 10) > 6) return linea(tx.openError, 'err');
+      linea(tx.abriendo(esc(a.t)));
       setTimeout(function () { location.href = a.u; }, 400);
     },
     grep: function (arg) {
-      if (!arg) return linea('uso: grep &lt;texto&gt;', 'err');
+      if (!arg) return linea(tx.grepUso, 'err');
       var q = normalizar(arg);
       var r = articulos.filter(function (a) {
         return normalizar(a.t + ' ' + (a.c || []).map(function (c) { return temas[c] || c; }).join(' ')).indexOf(q) > -1;
       });
-      if (!r.length) return linea('grep: «' + esc(arg) + '»: sin coincidencias', 'err');
+      if (!r.length) return linea(tx.sinCoincidencias(esc(arg)), 'err');
       r.slice(0, 8).forEach(function (a) { linea('→ ' + esc(a.f) + '  ' + enlace(a.u, a.t)); });
-      if (r.length > 8) linea('<span class="tenue">(' + (r.length - 8) + ' más: ' + enlace('/search.html?q=' + encodeURIComponent(arg), 'ver todos') + ')</span>');
+      // Más de 8: al buscador (solo en español); en inglés, al índice de artículos.
+      var todos = rutas.buscar ? rutas.buscar + '?q=' + encodeURIComponent(arg) : rutas.articulos;
+      if (r.length > 8) linea('<span class="tenue">' + tx.masResultados(r.length - 8, enlace(todos, tx.verTodos)) + '</span>');
     },
     temas: function () {
       var n = {};
       articulos.forEach(function (a) { (a.c || []).forEach(function (c) { n[c] = (n[c] || 0) + 1; }); });
       linea(Object.keys(n).filter(function (c) { return n[c] >= 2; })
         .sort(function (x, y) { return n[y] - n[x]; })
-        .map(function (c) { return enlace('/articles/#tema-' + c, temas[c] || c) + ' <span class="tenue">' + n[c] + '</span>'; })
+        .map(function (c) { return enlace(rutas.articulos + '#tema-' + c, temas[c] || c) + ' <span class="tenue">' + n[c] + '</span>'; })
         .join('  ·  '));
     },
     libros: function () {
       libros.forEach(function (l, i) {
-        linea('<span class="amb">[00' + (i + 1) + ']</span> ' + enlace(l.u, l.t) + '  ' + (ESTADO[l.s] || ''));
+        linea('<span class="amb">[00' + (i + 1) + ']</span> ' + enlace(l.u, l.t) + '  ' + (tx.estados[l.s] || ''));
       });
-      linea('→ ' + enlace('/books/', 'abrir el archivo'));
+      linea('→ ' + enlace(rutas.libros, tx.abrirArchivo));
     },
     zombi: function () {
-      linea('⚠ ALERTA: horda detectada en el perímetro norte.', 'err');
-      linea('Cerrando compuertas… <span class="ok">ok</span>\nActivando generador… <span class="ok">ok</span>\nTodo en orden. Por ahora.', 'amb');
+      linea(tx.alerta, 'err');
+      linea(tx.alertaOk, 'amb');
       if (window.alertaZombi) window.alertaZombi();
     },
-    sudo: function () { linea('Buen intento. Aquí el único root es el que cultiva patatas en el invernadero.', 'err'); },
+    sudo: function () { linea(tx.sudo, 'err'); },
     clear: function () { salida.innerHTML = ''; },
   };
+  // Las órdenes valen en los dos idiomas, se enseñen o no en la ayuda.
   ordenes.ayuda = ordenes.help;
   ordenes.cls = ordenes.clear;
   ordenes.zombie = ordenes.zombi;
-  var visibles = ['help', 'whoami', 'ls', 'open', 'grep', 'temas', 'libros', 'zombi', 'clear'];
+  ordenes.topics = ordenes.temas;
+  ordenes.books = ordenes.libros;
+  var visibles = tx.visibles;
 
   campo.addEventListener('keydown', function (ev) {
     if (ev.key === 'Enter') {
       var valor = campo.value.trim();
       campo.value = '';
-      linea('<span class="ps">jafs@refugio:~$</span> ' + esc(valor));
+      linea('<span class="ps">' + esc(ps) + '</span> ' + esc(valor));
       if (valor) {
         historial.push(valor);
         h = historial.length;
         var partes = valor.split(/\s+/);
         var orden = partes.shift().toLowerCase();
         if (ordenes[orden]) ordenes[orden](partes.join(' '));
-        else linea(esc(orden) + ': orden no encontrada. Escribe «help».', 'err');
+        else linea(tx.noEncontrada(esc(orden)), 'err');
       }
       cuerpo.scrollTop = cuerpo.scrollHeight;
     } else if (ev.key === 'ArrowUp' && historial.length) {

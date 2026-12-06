@@ -87,9 +87,19 @@ h1, h2, h3 { margin: 0; font-weight: 600; color: var(--fosforo-vivo); letter-spa
 .marca { display: flex; align-items: center; gap: 10px; color: inherit; }
 .marca:hover { text-decoration: none; }
 .marca img { width: 40px; height: 40px; border: 1px solid var(--linea-viva); border-radius: 3px; image-rendering: pixelated; box-shadow: 0 0 8px rgba(47, 143, 58, .3); }
-.marca span { display: flex; flex-direction: column; line-height: 1.3; }
 .marca-nombre { color: var(--fosforo-vivo); font-weight: 600; letter-spacing: .12em; }
-.marca-sub { color: var(--fosforo-tenue); font-size: 12px; }
+/* Conmutador de idioma: [ es | en ]. El actual va marcado; el otro lleva a la traducción o, si no la hay,
+   a la otra portada (subrayado discontinuo y title que lo avisa). */
+.idioma-cabecera { color: var(--fosforo-tenue); white-space: nowrap; }
+.idioma-cabecera a { color: var(--fosforo); padding: 0 2px; }
+.idioma-cabecera a:hover { color: var(--fosforo-vivo); }
+.idioma-cabecera a.sin-traducir { text-decoration: underline dashed; text-underline-offset: 3px; }
+.idioma-cabecera [aria-current] { color: var(--fosforo-vivo); padding: 0 2px; text-shadow: var(--brillo); }
+/* En estrecho, cuando la cabecera se parte en filas, el conmutador sube a la derecha del logo. */
+@media (max-width: 600px) {
+  .cabecera { position: relative; }
+  .idioma-cabecera { position: absolute; top: 22px; right: 0; font-size: 13px; }
+}
 .controles { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; }
 .menu { display: flex; gap: 2px; flex-wrap: wrap; }
 .menu a { padding: 3px 8px; border: 1px solid transparent; border-radius: 4px; color: var(--fosforo); }
@@ -315,8 +325,9 @@ html[data-efectos="off"] .teletipo.en-marcha .teletipo-ventana { mask-image: non
 .articulo .otro-idioma { font-size: 12px; color: var(--fosforo-tenue); text-decoration: none; }
 .articulo .otro-idioma:hover { color: var(--fosforo-vivo); }
 /* Ficha inglesa de un relato: avisa de que el relato está en español. */
-.aviso-relato { margin: -.4em 0 1.4em; padding: 8px 12px; font-size: 13px; line-height: 1.5; color: var(--ambar); border: 1px solid var(--ambar); border-left-width: 4px; border-radius: 3px; background: var(--ambar-fondo, rgba(214, 162, 60, .06)); text-shadow: none; }
-.aviso-relato b { color: var(--ambar); }
+.aviso-relato, .aviso-traduccion { margin: -.4em 0 1.4em; padding: 8px 12px; font-size: 13px; line-height: 1.5; color: var(--ambar); border: 1px solid var(--ambar); border-left-width: 4px; border-radius: 3px; background: var(--ambar-fondo, rgba(214, 162, 60, .06)); text-shadow: none; }
+.aviso-relato b, .aviso-traduccion b, .aviso-traduccion a { color: var(--ambar); }
+.aviso-traduccion { margin: 0 0 14px; }
 .sello-relato .sello { display: inline-block; padding: 1px 8px; border: 1px dashed; border-radius: 3px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 .estanteria .sello + .sub { display: block; }
 .estanteria .formatos { display: block; margin-top: 6px; font-size: 11px; color: var(--fosforo-tenue); text-transform: uppercase; letter-spacing: .04em; }

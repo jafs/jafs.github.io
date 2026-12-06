@@ -24,6 +24,9 @@
 
   <!-- Canonical & RSS -->
   <link rel="canonical" href="https://jafs.es/about.html" />
+  <link rel="alternate" hreflang="es" href="https://jafs.es/about.html" />
+  <link rel="alternate" hreflang="en" href="https://jafs.es/en/about.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jafs.es/about.html" />
   <link rel="alternate" type="application/rss+xml" title="JAFS" href="/feed.xml" />
 
   <!-- Favicons -->
@@ -72,7 +75,7 @@
 <header class="cabecera">
   <a href="/" class="marca" title="José Antonio Fuentes Santiago" aria-label="José Antonio Fuentes Santiago, inicio">
     <img src="/images/logo-mini.webp" alt="" width="40" height="40" />
-    <span><span class="marca-nombre">JAFS</span><span class="marca-sub">José Antonio Fuentes Santiago</span></span>
+    <span class="marca-nombre">JAFS</span>
   </a>
   <div class="controles">
     <nav class="menu" aria-label="Principal">
@@ -97,9 +100,18 @@
         <button type="button" class="enlace pantalla-reset">[ restablecer ]</button>
       </div>
     </div>
+    <nav class="idioma-cabecera" aria-label="Idioma">[ <span aria-current="true">es</span> | <a href="/en/about.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">en</a> ]</nav>
   </div>
 </header>
 
+  
+  <section id="aviso-idioma" class="aviso-idioma" role="status" hidden>
+    <p><b>EN:</b> This terminal is showing the Spanish version, but your browser prefers English. Switch to the English version? This device will remember your choice.</p>
+    <div class="acciones">
+      <a class="boton-ambar principal" id="aviso-si" href="/en/about.html" hreflang="en">Switch to English</a>
+      <button class="boton-ambar" type="button" id="aviso-no">Stay in Spanish</button>
+    </div>
+  </section>
   <main id="contenido">
     <article class="articulo prose caja">
       <p class="prompt not-prose">cat sobre-mi.txt</p>
@@ -287,5 +299,6 @@ que hago en <a href="https://www.youtube.com/@jafsdeveloper">YouTube</a> y en
 
 </div></div>
   <script src="/js/main.js"></script>
+<script src="/js/lang.js"></script>
 </body>
 </html>

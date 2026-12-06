@@ -4,15 +4,6 @@
 button { font: inherit; color: inherit; text-shadow: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 
 /* ---------------------------------------------------------------- barra de la sección */
-.barra-seccion { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; border: 1px solid var(--linea); border-radius: 6px; background: var(--panel); padding: 8px 14px; }
-.barra-marca { display: flex; flex-direction: column; }
-.barra-nombre { color: var(--fosforo-vivo); font-weight: 600; letter-spacing: .12em; }
-.barra-sub { color: var(--fosforo-tenue); font-size: 12px; }
-.idioma { display: inline-flex; border: 1px solid var(--linea); border-radius: 4px; overflow: hidden; font-size: 12px; }
-.idioma span { padding: 3px 8px; color: var(--fosforo-tenue); }
-.idioma a { padding: 3px 10px; border-left: 1px solid var(--linea); color: var(--fosforo); }
-.idioma a:hover { text-decoration: none; color: var(--fosforo-vivo); }
-.idioma a[aria-current="true"] { background: var(--relleno); color: var(--fosforo-vivo); }
 
 /* ---------------------------------------------------------------- títulos de la ficha */
 h2 { font-size: 15px; }

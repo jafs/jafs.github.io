@@ -157,7 +157,6 @@ html[data-tema="claro"] .articulo :is(.hljs-title, .hljs-title.function_, .hljs-
 html[data-tema="claro"] .articulo :is(.hljs-number, .hljs-literal, .hljs-variable.language_, .hljs-attr, .hljs-attribute, .hljs-property) { color: #7a3e9d; }
 html[data-tema="claro"] .articulo .hljs-deletion { background: #fbe4e1; }
 html[data-tema="claro"] .articulo pre.mermaid { background: var(--panel); }
-html[data-tema="claro"] .aviso-libro { background: var(--ambar-fondo); }
 html[data-tema="claro"] .articulo .bg-gray-700 { border-top-color: var(--fosforo-vivo); }
 html[data-tema="claro"] .compra, html[data-tema="claro"] .compra:hover { color: var(--panel); box-shadow: none; }
 html[data-tema="claro"] .compra span { color: #d7ead9; }
@@ -171,7 +170,7 @@ html[data-letra="2"] .envoltorio { zoom: 1.3; }
 /* Tipo legible: el texto corrido pasa a la letra de sistema sin serifa; código, títulos y terminales
    siguen en monoespaciada. */
 html[data-tipo="legible"] main :is(p, li, dd, dt, blockquote, td, th, figcaption, cite) { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; letter-spacing: .01em; }
-html[data-tipo="legible"] main :is(code, pre, kbd, samp, .prompt, .meta-entrada, .terminal-salida p, .ejemplo-salida p, .escribiendo) { font-family: var(--mono); }
+html[data-tipo="legible"] main :is(code, pre, kbd, samp, .prompt, .meta-entrada, .terminal-salida p, .ejemplo-salida p) { font-family: var(--mono); }
 
 /* Sin efectos: fuera el tubo, el brillo, las animaciones y las transiciones. */
 html[data-efectos="off"] .crt::before, html[data-efectos="off"] .crt::after { display: none; }
@@ -180,13 +179,6 @@ html[data-efectos="off"] { scroll-behavior: auto; }
 
 .estado { display: flex; gap: 4px 18px; flex-wrap: wrap; font-size: 12px; color: var(--fosforo-tenue); }
 .estado b { color: var(--fosforo); font-weight: 500; }
-.aviso-libro { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 7px 12px; font-size: 13px; color: var(--ambar); border: 1px solid var(--ambar); border-left-width: 4px; border-radius: 3px; background: rgba(214, 162, 60, .06); text-decoration: none; text-shadow: 0 0 6px rgba(214, 162, 60, .35); }
-.aviso-libro:hover { background: rgba(214, 162, 60, .14); text-decoration: none; }
-.aviso-libro .sello { font-weight: 700; letter-spacing: .08em; }
-.aviso-libro .titulo { color: var(--ambar); }
-.aviso-libro .vol { font-size: 12px; opacity: .75; }
-.aviso-libro .ir { margin-left: auto; }
-.aviso-libro:hover .ir { text-decoration: underline; }
 
 /* ---------------------------------------------------------------- inicio */
 /* Terminal del refugio (portada, main.js). */
@@ -200,7 +192,7 @@ html[data-efectos="off"] { scroll-behavior: auto; }
 .terminal-salida .tenue { color: var(--fosforo-tenue); }
 .terminal .ps { color: var(--fosforo-tenue); }
 .terminal-linea { display: flex; align-items: baseline; gap: .6em; }
-.terminal-linea input { flex: 1; min-width: 0; font: inherit; color: var(--fosforo-vivo); background: none; border: 0; outline: none; padding: 0; caret-color: var(--fosforo-vivo); text-shadow: var(--brillo); }
+.terminal-linea input { flex: 1; min-width: 0; width: 0; font: inherit; color: var(--fosforo-vivo); background: none; border: 0; outline: none; padding: 0; caret-color: var(--fosforo-vivo); text-shadow: var(--brillo); }
 
 /* Alerta de horda (código Konami y orden «zombi»; _footer.html). */
 .alerta-zombi { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; pointer-events: none; background: radial-gradient(ellipse at center, rgba(224, 80, 63, .18) 30%, rgba(224, 80, 63, .5) 100%); animation: destello .3s steps(2) 4; }
@@ -220,8 +212,6 @@ html.temblor .crt { animation: temblor .12s linear 8; }
 .retrato { display: block; width: 100%; height: auto; border: 1px solid var(--linea-viva); border-radius: 3px; box-shadow: 0 0 14px rgba(47, 143, 58, .25); image-rendering: pixelated; }
 .presentacion h1 { font-size: clamp(18px, 3.2vw, 26px); line-height: 1.2; text-transform: uppercase; letter-spacing: .06em; text-shadow: 0 0 8px rgba(124, 240, 135, .35); margin: 4px 0 10px; }
 .presentacion p { margin: 0 0 8px; max-width: 64ch; }
-.presentacion .escribiendo { margin: -4px 0 12px; min-height: 1.5em; color: var(--fosforo-vivo); }
-.escribiendo .ps { color: var(--fosforo-tenue); }
 .solo-lector { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .presentacion .accesos { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; margin-top: 12px; }
 
@@ -233,8 +223,61 @@ html.temblor .crt { animation: temblor .12s linear 8; }
 .estanteria .nombre { color: var(--fosforo-vivo); font-weight: 600; display: block; margin-bottom: 4px; }
 .estanteria .sub { font-size: 12px; color: var(--fosforo-tenue); }
 .estanteria .sello { display: inline-block; margin-bottom: 4px; border: 1px dashed var(--ambar-tenue); border-radius: 3px; padding: 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ambar); text-shadow: none; }
+/* Piezas de las fichas de libro, compartidas por /books/ y el destacado de la portada (antes en books.css). */
+.sello { display: inline-block; border: 1px solid var(--linea); border-radius: 3px; padding: 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.sello.ok { border-color: var(--linea-viva); color: var(--fosforo-vivo); }
+.sello.progreso { border-color: var(--ambar-tenue); color: var(--ambar); text-shadow: none; border-style: dashed; }
+/* Nivel de amenaza: barra de tres segmentos. Nada de caracteres de bloque, se ensucian con el CRT. */
+.amenaza { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: var(--fosforo-tenue); text-transform: uppercase; letter-spacing: .06em; }
+.amenaza i { display: inline-grid; grid-template-columns: repeat(3, 14px); gap: 2px; border: 1px solid var(--linea); border-radius: 2px; padding: 2px; }
+.amenaza i b { display: block; height: 8px; background: var(--relleno); }
+.amenaza i b.on { background: var(--fosforo); box-shadow: 0 0 4px rgba(70, 197, 83, .6); }
+/* Botones de compra: lo más visible de la ficha. */
+.compras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px; }
+.compra { border: 1px solid var(--fosforo-vivo); border-radius: 5px; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr; grid-auto-rows: min-content; align-items: center; column-gap: 12px; row-gap: 1px; background: var(--fosforo-vivo); color: #041007; text-shadow: none; box-shadow: 0 0 12px rgba(124, 240, 135, .45); transition: transform .12s ease, box-shadow .12s ease; }
+.compra:hover { color: #041007; text-decoration: none; transform: translateY(-2px); box-shadow: 0 0 20px rgba(124, 240, 135, .7); }
+.compra svg { grid-row: 1 / span 2; width: 2em; height: 2em; shape-rendering: crispEdges; fill: currentColor; }
+.compra b { font-weight: 700; font-size: 15px; letter-spacing: .02em; }
+.compra b::after { content: " →"; }
+.compra span { font-size: 12px; color: #0b3a14; }
+.compra.gratis { background: none; color: var(--fosforo); text-shadow: var(--brillo); border-style: dashed; border-color: var(--linea-viva); box-shadow: none; }
+.compra.gratis svg { color: var(--fosforo-vivo); }
+.compra.gratis b { color: var(--fosforo-vivo); font-weight: 600; font-size: 14px; }
+.compra.gratis span { color: var(--fosforo-tenue); }
+
+@media (prefers-reduced-motion: reduce) {
+  .compra { transition: none; }
+  .compra:hover { transform: none; }
+}
+
+/* La caja de libros y relatos de la portada va en ámbar, para que destaque entre las verdes. */
+.caja.libros { border-color: var(--ambar); box-shadow: 0 0 8px rgba(214, 162, 60, .18), inset 0 0 12px rgba(214, 162, 60, .05); }
+html[data-tema="claro"] .caja.libros, html[data-tema="contraste"] .caja.libros { box-shadow: none; }
+.caja.libros > .cabecera-caja :is(h2, .prompt, .pista) { color: var(--ambar); text-shadow: 0 0 6px rgba(214, 162, 60, .35); }
+html:is([data-tema="claro"], [data-tema="contraste"]) .caja.libros > .cabecera-caja :is(h2, .prompt, .pista) { text-shadow: none; }
+.caja.libros > .cabecera-caja .pista:hover { color: var(--ambar); text-decoration: underline; }
+
+/* Libro destacado de la portada (template-home.js): el último publicado de la saga, en grande. */
+.destacado { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: start; padding: 16px; margin-bottom: 12px; border: 1px solid var(--linea-viva); border-radius: 5px; }
+.destacado-portada img { width: 150px; height: auto; display: block; border: 1px solid var(--linea); border-radius: 3px; box-shadow: 0 0 18px rgba(124, 240, 135, .18); }
+.destacado-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 12px; color: var(--fosforo-tenue); }
+.sello.nuevo { border-color: var(--ambar); background: var(--ambar); color: var(--fondo); font-weight: 700; }
+.destacado h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; }
+.destacado h3 a { color: var(--fosforo-vivo); }
+.destacado-texto { min-width: 0; }
+.destacado-sinopsis { margin: 0 0 10px; }
+.destacado-ficha { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 14px; font-size: 11px; color: var(--fosforo-tenue); text-transform: uppercase; letter-spacing: .06em; }
+.destacado .compras { margin-bottom: 10px; }
+.destacado .pista { font-size: 12px; }
+.estanteria.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 620px) {
+  .destacado { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .destacado-portada img { width: 120px; }
+  .estanteria.dos { grid-template-columns: 1fr; }
+}
+
 /* Teletipo de temas de la portada (template-home.js, portada.js). */
-.teletipo { display: flex; align-items: center; gap: 12px; border: 1px solid var(--linea); border-radius: 5px; padding: 7px 12px; font-size: 12px; }
+.teletipo { display: flex; align-items: center; gap: 12px; min-width: 0; overflow: hidden; contain: inline-size; border: 1px solid var(--linea); border-radius: 5px; padding: 7px 12px; font-size: 12px; }
 .teletipo-rotulo { color: var(--ambar); white-space: nowrap; text-transform: uppercase; letter-spacing: .06em; text-shadow: none; }
 .teletipo-ventana { flex: 1; min-width: 0; overflow: hidden; }
 .teletipo-pista { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; row-gap: 4px; }

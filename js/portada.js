@@ -1,31 +1,5 @@
-// Portada: máquina de escribir bajo el nombre y terminal del refugio. Solo la carga la portada
+// Portada: teletipo de temas y terminal del refugio. Solo la carga la portada
 // (template-home.js), detrás de main.js.
-
-// Máquina de escribir de la portada ([data-frases], de src/index.md): deja la primera frase un rato,
-// la borra y escribe la siguiente, en bucle, a un ritmo algo irregular. Con reducción de movimiento,
-// o con una sola frase, se queda la primera fija.
-function maquinaDeEscribir() {
-  var el = document.querySelector('[data-frases]');
-  if (!el || document.documentElement.getAttribute('data-efectos') === 'off') return;
-  var frases;
-  try { frases = JSON.parse(el.getAttribute('data-frases')); } catch (e) { return; }
-  if (!frases || frases.length < 2) return;
-  var i = 0, n = frases[0].length, borrando = true;
-  function paso() {
-    if (borrando) {
-      el.textContent = frases[i].slice(0, --n);
-      if (n > 0) return setTimeout(paso, 30);
-      borrando = false;
-      i = (i + 1) % frases.length;
-      return setTimeout(paso, 400);
-    }
-    el.textContent = frases[i].slice(0, ++n);
-    if (n < frases[i].length) return setTimeout(paso, 50 + Math.random() * 80);
-    borrando = true;
-    setTimeout(paso, 2200);
-  }
-  setTimeout(paso, 2200);
-}
 
 // Terminal interactiva de la portada ([data-terminal]). Los datos (artículos, libros y temas) los deja
 // el build en #datos-terminal; no hace ninguna llamada. «zombi» lanza la alerta del pie (alertaZombi).
@@ -168,6 +142,5 @@ function teletipo() {
 
 document.addEventListener('DOMContentLoaded', function () {
   teletipo();
-  maquinaDeEscribir();
   terminalDelRefugio();
 });

@@ -234,11 +234,11 @@ html.temblor .crt { animation: temblor .12s linear 8; }
 .amenaza i b.on { background: var(--fosforo); box-shadow: 0 0 4px rgba(70, 197, 83, .6); }
 /* Botones de compra: lo más visible de la ficha. */
 .compras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px; }
-.compra { border: 1px solid var(--fosforo-vivo); border-radius: 5px; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr; grid-auto-rows: min-content; align-items: center; column-gap: 12px; row-gap: 1px; background: var(--fosforo-vivo); color: #041007; text-shadow: none; box-shadow: 0 0 12px rgba(124, 240, 135, .45); transition: transform .12s ease, box-shadow .12s ease; }
+.compra { border: 1px solid var(--fosforo-vivo); border-radius: 5px; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr; grid-auto-rows: min-content; align-items: center; align-content: center; column-gap: 12px; row-gap: 1px; background: var(--fosforo-vivo); color: #041007; text-shadow: none; box-shadow: 0 0 12px rgba(124, 240, 135, .45); transition: transform .12s ease, box-shadow .12s ease; }
 .compra:hover { color: #041007; text-decoration: none; transform: translateY(-2px); box-shadow: 0 0 20px rgba(124, 240, 135, .7); }
 .compra svg { grid-row: 1 / span 2; width: 2em; height: 2em; shape-rendering: crispEdges; fill: currentColor; }
 .compra b { font-weight: 700; font-size: 15px; letter-spacing: .02em; }
-.compra b::after { content: " →"; }
+.compra b::after { content: "\00a0→"; }
 .compra span { font-size: 12px; color: #0b3a14; }
 .compra.gratis { background: none; color: var(--fosforo); text-shadow: var(--brillo); border-style: dashed; border-color: var(--linea-viva); box-shadow: none; }
 .compra.gratis svg { color: var(--fosforo-vivo); }
@@ -267,13 +267,16 @@ html:is([data-tema="claro"], [data-tema="contraste"]) .caja.libros > .cabecera-c
 .destacado-texto { min-width: 0; }
 .destacado-sinopsis { margin: 0 0 10px; }
 .destacado-ficha { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 14px; font-size: 11px; color: var(--fosforo-tenue); text-transform: uppercase; letter-spacing: .06em; }
-.destacado .compras { margin-bottom: 10px; }
+.destacado .compras { margin-bottom: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* En el destacado, el fragmento gratis va en su propia fila, debajo de los dos botones de compra. */
+.destacado .compra.gratis { grid-column: 1 / -1; }
 .destacado .pista { font-size: 12px; }
 .estanteria.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 620px) {
   .destacado { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
   .destacado-portada img { width: 120px; }
   .estanteria.dos { grid-template-columns: 1fr; }
+  .destacado .compras { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Teletipo de temas de la portada (template-home.js, portada.js). */

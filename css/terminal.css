@@ -302,7 +302,15 @@ html[data-efectos="off"] .teletipo.en-marcha .teletipo-ventana { mask-image: non
 @media (max-width: 520px) { .teletipo-rotulo { display: none; } }
 
 /* Relatos sueltos (build/stories.js): la misma ficha en la portada, en /books/ y al final de cada relato. */
-.estanteria .sello.relato { border-color: var(--linea-viva); color: var(--fosforo-vivo); }
+.estanteria .sello.relato, .sello-relato .sello.relato { border-color: var(--linea-viva); color: var(--fosforo-vivo); }
+.sello.relato svg { display: inline-block; width: 1.15em; height: 1.15em; margin-right: 5px; vertical-align: -.2em; fill: currentColor; shape-rendering: crispEdges; }
+.sello-relato { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: -.4em 0 1.2em; }
+.articulo .otro-idioma { font-size: 12px; color: var(--fosforo-tenue); text-decoration: none; }
+.articulo .otro-idioma:hover { color: var(--fosforo-vivo); }
+/* Ficha inglesa de un relato: avisa de que el relato está en español. */
+.aviso-relato { margin: -.4em 0 1.4em; padding: 8px 12px; font-size: 13px; line-height: 1.5; color: var(--ambar); border: 1px solid var(--ambar); border-left-width: 4px; border-radius: 3px; background: var(--ambar-fondo, rgba(214, 162, 60, .06)); text-shadow: none; }
+.aviso-relato b { color: var(--ambar); }
+.sello-relato .sello { display: inline-block; padding: 1px 8px; border: 1px dashed; border-radius: 3px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 .estanteria .sello + .sub { display: block; }
 .estanteria .formatos { display: block; margin-top: 6px; font-size: 11px; color: var(--fosforo-tenue); text-transform: uppercase; letter-spacing: .04em; }
 .relatos .saga-titulo { font-size: 18px; }

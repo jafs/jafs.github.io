@@ -25,6 +25,9 @@
 
   <!-- Canonical & RSS -->
   <link rel="canonical" href="https://jafs.es/books/tokens.html" />
+  <link rel="alternate" hreflang="es" href="https://jafs.es/books/tokens.html" />
+  <link rel="alternate" hreflang="en" href="https://jafs.es/books/en/tokens.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jafs.es/books/tokens.html" />
   <link rel="alternate" type="application/rss+xml" title="JAFS" href="/feed.xml" />
 
   <!-- Favicons -->
@@ -104,11 +107,19 @@
   </div>
 </header>
 
+  
+  <section id="aviso-idioma" class="aviso-idioma" role="status" hidden>
+    <p><b>EN:</b> This terminal is showing the Spanish version, but your browser prefers English. Switch to the English version? This device will remember your choice.</p>
+    <div class="acciones">
+      <a class="boton-ambar principal" id="aviso-si" href="/books/en/tokens.html" hreflang="en">Switch to English</a>
+      <button class="boton-ambar" type="button" id="aviso-no">Stay in Spanish</button>
+    </div>
+  </section>
   <main id="contenido">
     <article class="articulo prose caja">
       <p class="prompt ruta-relato not-prose">cd <a href="/books/">~/libros</a>/<a href="/books/#relatos">relatos</a>/tokens</p><div class="flex flex-col md:flex-row gap-6 mb-8">
-  <img src="/images/books/tokens.webp" alt="Portada del libro" class="shadow-lg rounded not-prose" style="width: 292px; height: auto; align-self: flex-start" />
-  <div class="flex-1"><h1>Tokens</h1><p><em>Una historia de ciencia ficción sobre la dependencia de la Inteligencia Artificial.</em></p>
+  <img src="/images/books/tokens.webp" alt="Portada del relato" class="shadow-lg rounded not-prose" style="width: 292px; height: auto; align-self: flex-start" />
+  <div class="flex-1"><h1>Tokens</h1><p class="sello-relato not-prose"><span class="sello relato"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="5" y="0" width="2" height="1"/><rect x="4" y="1" width="4" height="1"/><rect x="3" y="2" width="6" height="1"/><rect x="3" y="3" width="2" height="2"/><rect x="7" y="3" width="2" height="2"/><rect x="3" y="5" width="6" height="4"/><rect x="1" y="6" width="2" height="4"/><rect x="9" y="6" width="2" height="4"/><rect x="4" y="9" width="4" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="7" y="10" width="1" height="1"/><rect x="5" y="10" width="2" height="2"/></svg>relato · ciencia ficción</span> <a class="otro-idioma" href="/books/en/tokens.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch">[ in English ]</a></p><p><em>Una historia de ciencia ficción sobre la dependencia de la Inteligencia Artificial.</em></p>
 <p>¿Y si el mundo hubiera perdido su humanidad y sus pensamientos para delegarlos a la Inteligencia Artificial? En un futuro no tan lejano, la sociedad se ha vuelto completamente dependiente de los sistemas inteligentes, entregando su autonomía a cambio de comodidad.</p>
 <p>A través de los ojos de Marta, una chica que pertenece al grupo de los que llaman «sincronizados», exploramos un mundo donde las emociones y la creatividad tienen un coste computacional. Y donde el pensamiento crítico es una quimera del pasado.</p>
 </div>
@@ -125,7 +136,7 @@
 <ul class="estanteria relatos-lista">
         <li><a href="/books/el-ojo.html">
           <img src="/images/books/el-ojo.webp" alt="" loading="lazy" width="64" height="88">
-          <span><span class="nombre">El ojo</span><span class="sello relato">relato</span><span class="sub">Un relato corto de terror sobre lo que hay al otro lado de la pared.</span><span class="formatos">gratis · EPUB · PDF</span></span>
+          <span><span class="nombre">El ojo</span><span class="sello relato"><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="4" y="0" width="4" height="1"/><rect x="2" y="1" width="8" height="1"/><rect x="1" y="2" width="10" height="1"/><rect x="1" y="3" width="2" height="2"/><rect x="5" y="3" width="2" height="2"/><rect x="9" y="3" width="2" height="2"/><rect x="1" y="5" width="10" height="5"/><rect x="1" y="10" width="2" height="1"/><rect x="5" y="10" width="2" height="1"/><rect x="9" y="10" width="2" height="1"/><rect x="1" y="11" width="1" height="1"/><rect x="5" y="11" width="2" height="1"/><rect x="10" y="11" width="1" height="1"/></svg>relato · terror</span><span class="sub">Un relato corto de terror sobre lo que hay al otro lado de la pared.</span><span class="formatos">gratis · EPUB · PDF</span></span>
         </a></li>
       </ul>
 <p><a href="/books/#relatos">[ volver al archivo ]</a></p>
@@ -256,6 +267,7 @@
 </div></div>
   <script src="/js/highlight.min.js"></script>
   <script src="/js/main.js"></script>
+<script src="/js/lang.js"></script>
 <script src="/js/reproductor.js"></script>
 </body>
 </html>

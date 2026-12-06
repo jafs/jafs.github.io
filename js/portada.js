@@ -150,7 +150,24 @@ function terminalDelRefugio() {
   });
 }
 
+// Teletipo de temas: duplica la lista (copia oculta y sin foco) para que la cinta dé la vuelta sin saltos.
+// Con efectos apagados no arranca; si se apagan después, el CSS lo vuelve a dejar quieto.
+function teletipo() {
+  const caja = document.querySelector('[data-teletipo]');
+  if (!caja || document.documentElement.getAttribute('data-efectos') === 'off') return;
+  const cinta = caja.querySelector('.teletipo-cinta');
+  const pista = cinta.querySelector('.teletipo-pista');
+  const copia = pista.cloneNode(true);
+  copia.setAttribute('aria-hidden', 'true');
+  copia.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+  cinta.appendChild(copia);
+  caja.classList.add('en-marcha');
+  // Velocidad constante sea cual sea el número de temas: unos 30 px por segundo.
+  cinta.style.setProperty('--duracion', Math.max(20, Math.round(pista.offsetWidth / 30)) + 's');
+}
+
 document.addEventListener('DOMContentLoaded', function () {
+  teletipo();
   maquinaDeEscribir();
   terminalDelRefugio();
 });

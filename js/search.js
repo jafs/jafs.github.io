@@ -1,3 +1,4 @@
+// Generado desde jafs-web-generator/src/js/search.js: no editar aquí, el build lo sobrescribe.
 (function() {
   'use strict';
 

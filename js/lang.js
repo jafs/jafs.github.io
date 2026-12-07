@@ -1,3 +1,4 @@
+// Generado desde jafs-web-generator/src/js/lang.js: no editar aquí, el build lo sobrescribe.
 // Preferencia de idioma, común a libros y artículos.
 // La web vive en español. En una página española que tiene versión inglesa (hreflang="en"), si el
 // navegador prefiere otro idioma y no hay preferencia guardada, se muestra el aviso ámbar. La elección

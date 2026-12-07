@@ -1,3 +1,4 @@
+// Generado desde jafs-web-generator/src/js/lector.js: no editar aquí, el build lo sobrescribe.
 // Lector en voz alta de los artículos («say articulo.txt»): lee el texto con las voces del dispositivo
 // (Web Speech API, speechSynthesis), sin servidor. Lo cargan solo los artículos (template-post.js).
 //   > say articulo.txt

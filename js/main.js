@@ -1,3 +1,4 @@
+// Generado desde jafs-web-generator/src/js/main.js: no editar aquí, el build lo sobrescribe.
 document.addEventListener('DOMContentLoaded', function(){
   try{
     var links = document.querySelectorAll('nav a');

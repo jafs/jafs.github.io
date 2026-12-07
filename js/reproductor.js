@@ -1,3 +1,4 @@
+// Generado desde jafs-web-generator/src/js/reproductor.js: no editar aquí, el build lo sobrescribe.
 // Reproductor de audio de consola (relatos con audio). Solo lo cargan las páginas que tienen alguno.
 // Usa el <audio> nativo por debajo y lo oculta: sin JS se queda el del navegador.
 //   > play tokens.mp3

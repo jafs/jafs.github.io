@@ -1,3 +1,4 @@
+// Generado desde jafs-web-generator/src/js/ejemplo.js: no editar aquí, el build lo sobrescribe.
 // Ejemplos ejecutables. Solo lo cargan los artículos que tienen alguno (lo añade el plugin
 // scripts/plugins/ejemplo.js), detrás de main.js: así arranca después del resaltado de código.
 

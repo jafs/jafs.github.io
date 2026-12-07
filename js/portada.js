@@ -1,3 +1,4 @@
+// Generado desde jafs-web-generator/src/js/portada.js: no editar aquí, el build lo sobrescribe.
 // Portada: teletipo de temas y terminal del refugio. Solo la carga la portada
 // (template-home.js), detrás de main.js.
 

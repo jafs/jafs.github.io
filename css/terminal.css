@@ -166,7 +166,6 @@ html[data-tema="claro"] .articulo :is(.codigo, .ejemplo, .hljs) { background: #f
 html[data-tema="claro"] .articulo :is(.hljs-title, .hljs-title.function_, .hljs-title.class_, .hljs-section) { color: #1f5d8c; }
 html[data-tema="claro"] .articulo :is(.hljs-number, .hljs-literal, .hljs-variable.language_, .hljs-attr, .hljs-attribute, .hljs-property) { color: #7a3e9d; }
 html[data-tema="claro"] .articulo .hljs-deletion { background: #fbe4e1; }
-html[data-tema="claro"] .articulo pre.mermaid { background: var(--panel); }
 html[data-tema="claro"] .articulo .bg-gray-700 { border-top-color: var(--fosforo-vivo); }
 html[data-tema="claro"] .compra, html[data-tema="claro"] .compra:hover { color: var(--panel); box-shadow: none; }
 html[data-tema="claro"] .compra span { color: #d7ead9; }

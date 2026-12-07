@@ -6,7 +6,7 @@
     <description>Articles on programming, software architecture, and AI-assisted development.</description>
     <language>en</language>
     <managingEditor>contact@jafs.es (José Antonio Fuentes Santiago)</managingEditor>
-    <lastBuildDate>Mon, 07 Dec 2026 19:23:36 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 19:56:31 GMT</lastBuildDate>
     <atom:link href="https://jafs.es/articles/en/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://jafs.es/favicon-96x96.png</url>
@@ -106,6 +106,16 @@
       <category>Programming</category>
       <category>DDD</category>
       <media:content url="https://jafs.es/images/ddd.webp" medium="image" />
+    </item>
+    <item>
+      <title>Decorator for Beginners</title>
+      <link>https://jafs.es/articles/en/posts/20220807.html</link>
+      <guid isPermaLink="true">https://jafs.es/articles/en/posts/20220807.html</guid>
+      <description>If there's one design pattern that tends to raise questions, it's Decorator. Put simply, it lets you add responsibilities to objects dynamically, so you can adjust how an object behaves while the app is running and add or remove those changes on the fly. You can't do that with inheritance, because it's static and you can't change it at runtime. Inheritance also won't give you several parent classes (in most languages), so you can't &quot;combine&quot; several of those behavior changes.</description>
+      <pubDate>Sun, 07 Aug 2022 15:07:19 GMT</pubDate>
+      <category>Programming</category>
+      <category>Design Patterns</category>
+      <media:content url="https://jafs.es/images/decorator-mini.webp" medium="image" />
     </item>
   </channel>
 </rss>

@@ -316,6 +316,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://jafs.es/articles/en/posts/20220807.html</loc>
+    <lastmod>2022-08-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://jafs.es/articles/posts/20220715.html</loc>
     <lastmod>2022-07-15</lastmod>
     <changefreq>monthly</changefreq>

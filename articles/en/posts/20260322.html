@@ -73,16 +73,6 @@
 }
   </script>
 
-
-  <!-- Mermaid.js para renderizar diagramas -->
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    // Con el tema claro del panel de pantalla, diagramas claros (se decide al cargar la página).
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: document.documentElement.getAttribute('data-tema') === 'claro' ? 'neutral' : 'dark'
-    });
-  </script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="56549d62-265c-4a48-886d-5538b68e16ed"></script>
 </head>
 <body>
@@ -374,39 +364,7 @@ export class InitiateTransferHandler {
   });
 });
 </code></pre>
-<pre class="mermaid">
-sequenceDiagram
-    actor G as Guard
-    participant O as Source shelter
-    participant DB as Database
-    participant W as OutboxWorker
-    participant D as Destination shelter
-
-    G-&gt;&gt;O: InitiateTransferCommand
-    rect rgb(20, 40, 20)
-        note over O,DB: Transaction 1: source only
-        O-&gt;&gt;O: transferOut(survivorId)
-        O-&gt;&gt;DB: save(fromShelter)
-        O-&gt;&gt;DB: outbox ← SurvivorTransferInitiated
-    end
-
-    W-&gt;&gt;DB: reads pending events
-    W-&gt;&gt;D: publishes SurvivorTransferInitiated
-
-    alt Destination has capacity
-        rect rgb(20, 20, 40)
-            note over D,DB: Transaction 2: destination only
-            D-&gt;&gt;D: admit(survivor)
-            D-&gt;&gt;DB: save(toShelter)
-            D-&gt;&gt;DB: outbox ← SurvivorTransferCompleted
-        end
-    else Destination is full
-        rect rgb(40, 20, 20)
-            note over D,DB: Transaction 2: compensation
-            D-&gt;&gt;DB: outbox ← SurvivorAdmissionRejected
-        end
-    end
-</pre>
+<p><img src="/resources/20260322/en/transferencia-outbox.svg" alt="Sequence diagram of the transfer with an outbox: in transaction 1 the source shelter transfers the survivor out and leaves the event in the outbox; the OutboxWorker publishes it to the destination, which in transaction 2 admits the survivor or, if full, leaves the rejection as compensation"></p>
 <h3 id="the-case-we-can-t-ignore-the-nomad"><a class="ancla" href="#the-case-we-can-t-ignore-the-nomad" aria-label="Link to this section"></a>The case we can&#39;t ignore: the nomad</h3>
 <p>Eventual consistency opens a can of worms the design has to face: what happens if the survivor walks all the way to the destination shelter and they tell him there&#39;s no room? It&#39;s not a hypothetical. It happens when a simultaneous evacuation from another shelter filled up the destination while he was on the road. He&#39;s been walking for hours and the door won&#39;t open.</p>
 <p>The source shelter already took him off its roster. If we just try to send him back, we put him in danger, because there are zombies on the way back. Compensation isn&#39;t always possible, and the system has to model this state explicitly.</p>

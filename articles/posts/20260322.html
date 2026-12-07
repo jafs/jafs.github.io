@@ -73,16 +73,6 @@
 }
   </script>
 
-
-  <!-- Mermaid.js para renderizar diagramas -->
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    // Con el tema claro del panel de pantalla, diagramas claros (se decide al cargar la página).
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: document.documentElement.getAttribute('data-tema') === 'claro' ? 'neutral' : 'dark'
-    });
-  </script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="56549d62-265c-4a48-886d-5538b68e16ed"></script>
 </head>
 <body>
@@ -381,39 +371,7 @@ export class InitiateTransferHandler {
   });
 });
 </code></pre>
-<pre class="mermaid">
-sequenceDiagram
-    actor G as Guardia
-    participant O as Refugio origen
-    participant DB as Base de datos
-    participant W as OutboxWorker
-    participant D as Refugio destino
-
-    G-&gt;&gt;O: InitiateTransferCommand
-    rect rgb(20, 40, 20)
-        note over O,DB: Transacción 1 — solo el origen
-        O-&gt;&gt;O: transferOut(survivorId)
-        O-&gt;&gt;DB: save(refugioOrigen)
-        O-&gt;&gt;DB: outbox ← SurvivorTransferInitiated
-    end
-
-    W-&gt;&gt;DB: lee eventos pendientes
-    W-&gt;&gt;D: publica SurvivorTransferInitiated
-
-    alt El destino tiene capacidad
-        rect rgb(20, 20, 40)
-            note over D,DB: Transacción 2 — solo el destino
-            D-&gt;&gt;D: admit(survivor)
-            D-&gt;&gt;DB: save(refugioDestino)
-            D-&gt;&gt;DB: outbox ← SurvivorTransferCompleted
-        end
-    else El destino está lleno
-        rect rgb(40, 20, 20)
-            note over D,DB: Transacción 2 — compensación
-            D-&gt;&gt;DB: outbox ← SurvivorAdmissionRejected
-        end
-    end
-</pre>
+<p><img src="/resources/20260322/transferencia-outbox.svg" alt="Diagrama de secuencia de la transferencia con outbox: en la transacción 1 el refugio de origen saca al superviviente y deja el evento en la outbox; el OutboxWorker lo publica al destino, que en la transacción 2 lo admite o, si está lleno, deja el rechazo como compensación"></p>
 <h3 id="el-caso-que-no-podemos-ignorar-el-nomada"><a class="ancla" href="#el-caso-que-no-podemos-ignorar-el-nomada" aria-label="Enlace a esta sección"></a>El caso que no podemos ignorar: el nómada</h3>
 <p>La consistencia eventual abre una caja de Pandora que el diseño debe afrontar: ¿qué pasa si el superviviente camina hasta el refugio de destino y le dicen que no hay sitio? No es una pregunta teórica. Ocurre cuando una evacuación simultánea de otro refugio llenó el destino mientras el superviviente estaba en camino. El superviviente lleva horas caminando y la puerta no se abre.</p>
 <p>El refugio de origen ya lo sacó de su inventario. Si intentamos simplemente devolverlo, se pondrá en peligro ya que hay zombis en el camino de vuelta. La compensación no siempre es posible, y el sistema tiene que modelar este estado de forma explícita.</p>

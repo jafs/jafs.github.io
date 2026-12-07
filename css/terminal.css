@@ -477,11 +477,17 @@ html[data-efectos="off"] .teletipo.en-marcha .teletipo-ventana { mask-image: non
 .articulo .ejemplo { margin-block: 1.7em; border: 1px solid var(--ambar); border-radius: 4px; background: #010301; font-size: 13px; box-shadow: 0 0 8px rgba(214, 162, 60, .18); }
 .ejemplo-barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 12px; border-bottom: 1px solid var(--ambar-tenue); color: var(--ambar); text-shadow: 0 0 6px rgba(214, 162, 60, .35); }
 .articulo .ejemplo::before { content: ""; display: block; height: 5px; border-radius: 3px 3px 0 0; background: repeating-linear-gradient(-45deg, var(--ambar) 0 7px, transparent 7px 14px); opacity: .85; }
-.ejemplo-titulo { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+.ejemplo-titulo { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; flex: 1 1 auto; min-width: 0; }
 .ejemplo-icono { flex: none; width: 15px; height: 15px; fill: var(--ambar); shape-rendering: crispEdges; filter: drop-shadow(0 0 2px rgba(214, 162, 60, .5)); }
 .ejemplo-sinjs { margin: 0; padding: 6px 12px; border-bottom: 1px solid var(--ambar-tenue); background: var(--ambar-fondo); color: var(--ambar); font-size: 12px; text-shadow: none; }
 .ejemplo-sello { padding: 0 6px; border-radius: 2px; background: var(--ambar); color: var(--fondo); font-size: 10px; font-weight: 700; line-height: 1.6; text-transform: uppercase; letter-spacing: .08em; text-shadow: none; white-space: nowrap; }
-.ejemplo-acciones { display: flex; gap: 12px; }
+/* Los botones no se parten nunca. */
+.ejemplo-acciones { display: flex; flex: none; gap: 12px; white-space: nowrap; }
+/* Con JS, la barra son dos líneas: valla, sello y botones arriba, y el título abajo con todo el ancho. */
+.ejemplo.con-js .ejemplo-barra { display: grid; grid-template-columns: auto auto 1fr auto; gap: 2px 8px; }
+.ejemplo.con-js .ejemplo-titulo { display: contents; }
+.ejemplo.con-js .ejemplo-acciones { grid-column: 4; grid-row: 1; }
+.ejemplo.con-js .ejemplo-nombre { grid-column: 1 / -1; grid-row: 2; }
 .ejemplo-acciones .enlace { font-size: 12px; color: var(--ambar-tenue); }
 .ejemplo-acciones .enlace:hover, .ejemplo-acciones .ejemplo-run { color: var(--ambar); }
 .ejemplo-acciones .ejemplo-run:hover { text-decoration: underline; }

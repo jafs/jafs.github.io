@@ -73,16 +73,6 @@
 }
   </script>
 
-
-  <!-- Mermaid.js para renderizar diagramas -->
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    // Con el tema claro del panel de pantalla, diagramas claros (se decide al cargar la página).
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: document.documentElement.getAttribute('data-tema') === 'claro' ? 'neutral' : 'dark'
-    });
-  </script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="56549d62-265c-4a48-886d-5538b68e16ed"></script>
 </head>
 <body>
@@ -191,36 +181,7 @@
 <li>Transfer critical supplies</li>
 <li>Mark Shelter A as &quot;evacuated&quot; → emits <code>ShelterEvacuated</code></li>
 </ol>
-<pre class="mermaid">
-sequenceDiagram
-    participant A as Shelter A
-    participant Saga as Saga / Process Manager
-    participant B as Shelter B
-
-    A-&gt;&gt;Saga: EvacuationStarted
-
-    Note over A,B: Survivor 1, transfer succeeds
-    Saga-&gt;&gt;B: ReserveSlot
-    B-&gt;&gt;Saga: SlotReserved ✅
-    Saga-&gt;&gt;A: RemoveSurvivor
-    A-&gt;&gt;Saga: SurvivorRemoved
-    Saga-&gt;&gt;B: AdmitSurvivor
-    B-&gt;&gt;Saga: SurvivorAdmitted ✅
-
-    Note over A,B: Survivor 2, transfer succeeds
-    Saga-&gt;&gt;B: ReserveSlot
-    B-&gt;&gt;Saga: SlotReserved ✅
-    Saga-&gt;&gt;A: RemoveSurvivor
-    A-&gt;&gt;Saga: SurvivorRemoved
-    Saga-&gt;&gt;B: AdmitSurvivor
-    B-&gt;&gt;Saga: SurvivorAdmitted ✅
-
-    Note over A,B: Survivor 3, Shelter B is full
-    Saga-&gt;&gt;B: ReserveSlot
-    B-&gt;&gt;Saga: SlotUnavailable ❌
-    Saga-&gt;&gt;A: Compensation: CancelEvacuation
-    Note over A,B: Evacuation canceled. Survivors 1 and 2 are already in B.
-</pre>
+<p><img src="/resources/20260306/en/saga-evacuacion.svg" alt="Sequence diagram of the evacuation saga: the saga reserves a slot in Shelter B, removes the survivor from A and admits them into B; with the third one, B is full and the saga cancels the evacuation"></p>
 <p>Each step is a local transaction on a single aggregate. The Saga usually keeps its own state (which survivors have been moved, what phase the evacuation is in) so it can decide the next step. It listens for events and reacts with the matching command. When Shelter B can&#39;t reserve any more slots, the evacuation is canceled: the survivors already moved stay in B and the rest stay in A. There&#39;s no going back for the ones who already crossed the wasteland, but the system ends up in a consistent, known state.</p>
 <p><img src="/images/20260306/ddd-parte3-saga.webp" alt="Tactical map showing two shelters connected by an evacuation route (labels in Spanish)"></p>
 <h3 id="when-to-use-which"><a class="ancla" href="#when-to-use-which" aria-label="Link to this section"></a>When to use which?</h3>

@@ -73,16 +73,6 @@
 }
   </script>
 
-
-  <!-- Mermaid.js para renderizar diagramas -->
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    // Con el tema claro del panel de pantalla, diagramas claros (se decide al cargar la página).
-    mermaid.initialize({
-      startOnLoad: true,
-      theme: document.documentElement.getAttribute('data-tema') === 'claro' ? 'neutral' : 'dark'
-    });
-  </script>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="56549d62-265c-4a48-886d-5538b68e16ed"></script>
 </head>
 <body>
@@ -198,36 +188,7 @@
 <li>Transferir suministros críticos</li>
 <li>Marcar Refugio A como &quot;evacuado&quot; → emite <code>RefugioEvacuado</code></li>
 </ol>
-<pre class="mermaid">
-sequenceDiagram
-    participant A as Refugio A
-    participant Saga as Saga / Process Manager
-    participant B as Refugio B
-
-    A-&gt;&gt;Saga: EvacuacionIniciada
-
-    Note over A,B: Superviviente 1 — transferencia exitosa
-    Saga-&gt;&gt;B: ReservarPlaza
-    B-&gt;&gt;Saga: PlazaReservada ✅
-    Saga-&gt;&gt;A: RetirarSuperviviente
-    A-&gt;&gt;Saga: SupervivienteRetirado
-    Saga-&gt;&gt;B: AdmitirSuperviviente
-    B-&gt;&gt;Saga: SupervivienteAdmitido ✅
-
-    Note over A,B: Superviviente 2 — transferencia exitosa
-    Saga-&gt;&gt;B: ReservarPlaza
-    B-&gt;&gt;Saga: PlazaReservada ✅
-    Saga-&gt;&gt;A: RetirarSuperviviente
-    A-&gt;&gt;Saga: SupervivienteRetirado
-    Saga-&gt;&gt;B: AdmitirSuperviviente
-    B-&gt;&gt;Saga: SupervivienteAdmitido ✅
-
-    Note over A,B: Superviviente 3 — Refugio B lleno
-    Saga-&gt;&gt;B: ReservarPlaza
-    B-&gt;&gt;Saga: PlazaNoDisponible ❌
-    Saga-&gt;&gt;A: Compensación: CancelarEvacuacion
-    Note over A,B: Evacuación cancelada. Supervivientes 1 y 2 ya están en B.
-</pre>
+<p><img src="/resources/20260306/saga-evacuacion.svg" alt="Diagrama de secuencia de la saga de la evacuación: la saga reserva plaza en el Refugio B, retira al superviviente del A y lo admite en B; con el tercero, B está lleno y la saga cancela la evacuación"></p>
 <p>Cada paso es una transacción local en un único agregado. La Saga suele mantener su propio estado —qué supervivientes se han transferido, en qué fase está la evacuación— para poder decidir el siguiente paso del proceso. Escucha los eventos y reacciona con el comando correspondiente. Cuando el Refugio B no puede reservar más plaza, la evacuación se cancela: los supervivientes ya transferidos se quedan en B y el resto permanece en A. No hay vuelta atrás para los que ya cruzaron el páramo, pero el sistema queda en un estado coherente y conocido.</p>
 <p><img src="/images/20260306/ddd-parte3-saga.webp" alt="Mapa táctico mostrando dos refugios conectados por una ruta de evacuación"></p>
 <h3 id="cuando-usar-cada-opcion"><a class="ancla" href="#cuando-usar-cada-opcion" aria-label="Enlace a esta sección"></a>¿Cuándo usar cada opción?</h3>

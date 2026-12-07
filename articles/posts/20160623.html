@@ -136,7 +136,8 @@ console.log(items.sort());
 <p>El primer parámetro del constructor es el idioma a utilizar, el cual se especifica mediante una cadena con formato <a href="https://tools.ietf.org/html/bcp47">BCP 47</a>. El segundo son una serie de opciones a utilizar.</p>
 <p>Normalmente lo utilizaremos como método de ordenación en los arrays. A continuación podéis ver un ejemplo de uso.</p>
 <div class="ejemplo not-prose" data-ejemplo>
-<div class="ejemplo-barra"><span class="ejemplo-titulo">Ejemplo de uso de Collator para ordenar cadenas</span></div>
+<div class="ejemplo-barra"><span class="ejemplo-titulo"><svg class="ejemplo-icono" viewBox="0 0 12 12" aria-hidden="true"><rect x="0" y="1" width="12" height="1"/><rect x="0" y="2" width="3" height="1"/><rect x="5" y="2" width="3" height="1"/><rect x="10" y="2" width="2" height="1"/><rect x="0" y="3" width="2" height="1"/><rect x="4" y="3" width="3" height="1"/><rect x="9" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="3" height="1"/><rect x="8" y="4" width="4" height="1"/><rect x="0" y="5" width="12" height="1"/><rect x="2" y="6" width="1" height="5"/><rect x="9" y="6" width="1" height="5"/><rect x="1" y="11" width="3" height="1"/><rect x="8" y="11" width="3" height="1"/></svg><span class="ejemplo-nombre">Ejemplo de uso de Collator para ordenar cadenas</span></span></div>
+<noscript><p class="ejemplo-sinjs">La zona de pruebas necesita JavaScript para ejecutar y editar el código. Sin él solo puedes leerlo.</p></noscript>
 <pre data-tipo="html"><code class="language-xml">&lt;p&gt;
   &lt;b&gt;Ordenación estándar&lt;/b&gt;:
   &lt;code class=&quot;linea1&quot;&gt;&lt;/code&gt;
@@ -145,10 +146,6 @@ console.log(items.sort());
   &lt;b&gt;Ordenación internacionalizada&lt;/b&gt;:
   &lt;code class=&quot;linea2&quot;&gt;&lt;/code&gt;
 &lt;/p&gt;</code></pre>
-<pre data-tipo="css"><code class="language-css">body {
-  background: rgb(29, 30, 34);
-  color: white;
-}</code></pre>
 <pre data-tipo="js" data-activo><code class="language-javascript">var items = [&#39;d&#39;, &#39;n&#39;, &#39;a&#39;, &#39;z&#39;, &#39;ñ&#39;, &#39;o&#39;],
   filter = new Intl.Collator(&#39;es&#39;);
 

@@ -10,11 +10,11 @@ function ejemplosEjecutables() {
   if (!cajas.length) return;
   var en = (document.documentElement.getAttribute('lang') || 'es').indexOf('en') === 0;
   var t = en
-    ? { run: '[ ▶ run ]', reset: '[ reset ]', orden: 'Command for the example', resultado: 'Result of the example',
+    ? { sello: 'sandbox', run: '[ ▶ run ]', reset: '[ reset ]', orden: 'Command for the example', resultado: 'Result of the example',
         pista: 'Type <b>run</b> or press the button. You can edit the code; <b>reset</b> puts it back.',
         ayuda: 'commands: <b>run</b> runs the code · <b>reset</b> restores it · <b>clear</b> clears this console',
         restaurado: 'Code restored.', noEncontrada: ': command not found. Try «help».', ejecutando: 'running…' }
-    : { run: '[ ▶ run ]', reset: '[ reset ]', orden: 'Orden para el ejemplo', resultado: 'Resultado del ejemplo',
+    : { sello: 'zona de pruebas', run: '[ ▶ run ]', reset: '[ reset ]', orden: 'Orden para el ejemplo', resultado: 'Resultado del ejemplo',
         pista: 'Escribe <b>run</b> o pulsa el botón. Puedes tocar el código; <b>reset</b> lo deja como estaba.',
         ayuda: 'órdenes: <b>run</b> ejecuta el código · <b>reset</b> lo restaura · <b>clear</b> limpia esta consola',
         restaurado: 'Código restaurado.', noEncontrada: ': orden no encontrada. Prueba «help».', ejecutando: 'ejecutando…' };
@@ -32,6 +32,29 @@ function ejemplosEjecutables() {
     'function alto(){parent.postMessage({ejemplo:1,alto:document.documentElement.scrollHeight},"*")}' +
     'addEventListener("load",function(){alto();if(window.ResizeObserver)new ResizeObserver(alto).observe(document.body)});' +
     '})();<\/script>';
+
+  // Estilo base del resultado, para que se parezca a la web sin que cada ejemplo cargue con sus
+  // fondos y colores. Va antes del CSS del ejemplo y con :where() (especificidad cero), así que
+  // cualquier regla del ejemplo gana. Las variables se leen al ejecutar: siguen el tema y el tipo
+  // de letra elegidos en [ aA ], y el ejemplo puede usarlas (var(--fosforo), var(--relleno)…).
+  var VARIABLES = ['fondo', 'panel', 'relleno', 'fosforo', 'fosforo-vivo', 'fosforo-tenue', 'linea', 'linea-viva', 'ambar', 'alerta', 'mono'];
+  function estiloBase() {
+    var raiz = getComputedStyle(document.documentElement);
+    var parrafo = document.querySelector('.articulo p');
+    var letra = parrafo ? getComputedStyle(parrafo).fontFamily : 'var(--mono)';
+    var vars = VARIABLES.map(function (v) { return '--' + v + ':' + raiz.getPropertyValue('--' + v).trim(); }).join(';');
+    return '<style>:root{' + vars + ';color-scheme:' + (raiz.colorScheme || 'dark') + '}' +
+      ':where(html){color:var(--fosforo);font-family:' + letra + ';font-size:15px;line-height:1.5;accent-color:var(--fosforo-vivo)}' +
+      ':where(body){margin:12px;background:var(--panel)}' +
+      ':where(a,b,strong,h1,h2,h3,h4,h5,h6,code,kbd){color:var(--fosforo-vivo)}' +
+      ':where(code,kbd,pre,samp){font-family:var(--mono)}' +
+      ':where(hr){border:0;border-top:1px solid var(--linea)}' +
+      ':where(button,input,select,textarea){font:inherit;color:var(--fosforo-vivo);background:var(--fondo);border:1px solid var(--linea-viva);border-radius:3px;padding:3px 8px}' +
+      ':where(button){background:var(--relleno);padding:4px 12px;cursor:pointer}' +
+      ':where(button:hover){border-color:var(--fosforo);background:var(--linea)}' +
+      ':where(input[type=checkbox],input[type=radio],input[type=range]){padding:0;border:0;background:none}' +
+      '</style>';
+  }
 
   window.addEventListener('message', function (ev) {
     var d = ev.data;
@@ -87,6 +110,11 @@ function ejemplosEjecutables() {
     acciones.appendChild(botonReset);
     acciones.appendChild(botonRun);
     barra.appendChild(acciones);
+    var sello = document.createElement('span');
+    sello.className = 'ejemplo-sello';
+    sello.textContent = t.sello;
+    var nombre = barra.querySelector('.ejemplo-nombre');
+    if (nombre) nombre.parentNode.insertBefore(sello, nombre);
     barra.insertAdjacentElement('afterend', pestanas);
 
     // Consola y resultado
@@ -114,7 +142,7 @@ function ejemplosEjecutables() {
     function ejecutar() {
       estado.linea(t.ejecutando, 'tenue');
       var js = codigo('js').replace(/<\/script/gi, '<\\/script');
-      var doc = '<!doctype html><html><head><meta charset="utf-8">' + PUENTE + '<style>' + codigo('css') + '</style></head><body>' +
+      var doc = '<!doctype html><html><head><meta charset="utf-8">' + PUENTE + estiloBase() + '<style>' + codigo('css') + '</style></head><body>' +
         codigo('html') + '<script>' + js + '<\/script></body></html>';
       if (estado.marco) estado.marco.remove();
       var marco = document.createElement('iframe');

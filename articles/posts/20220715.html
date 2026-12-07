@@ -139,7 +139,8 @@ abortController.abort();
 <p>En el código anterior podemos ver como el uso de AbortController se reduce a obtener su señal, con <code>signal</code>, y a llamar al método <code>abort()</code> para lanzar la señal.</p>
 <p>Aunque es una herramienta muy potente, no hay mucho más que explicar... bueno sí, el 99,9% de los ejemplos que podéis encontrar, son como el que he puesto en las líneas anteriores, pero, ¿y si queréis usar la clase AbortController en algo que no sea un fetch? ¿Cómo se puede escuchar el cambio en la señal? Pues a continuación he preparado un código muy sencillito. En él podéis ver como hay tres contadores avanzando, lo que haremos es detenerlos mediante una señal:</p>
 <div class="ejemplo not-prose" data-ejemplo>
-<div class="ejemplo-barra"><span class="ejemplo-titulo">AbortController with event listener</span></div>
+<div class="ejemplo-barra"><span class="ejemplo-titulo"><svg class="ejemplo-icono" viewBox="0 0 12 12" aria-hidden="true"><rect x="0" y="1" width="12" height="1"/><rect x="0" y="2" width="3" height="1"/><rect x="5" y="2" width="3" height="1"/><rect x="10" y="2" width="2" height="1"/><rect x="0" y="3" width="2" height="1"/><rect x="4" y="3" width="3" height="1"/><rect x="9" y="3" width="3" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="3" y="4" width="3" height="1"/><rect x="8" y="4" width="4" height="1"/><rect x="0" y="5" width="12" height="1"/><rect x="2" y="6" width="1" height="5"/><rect x="9" y="6" width="1" height="5"/><rect x="1" y="11" width="3" height="1"/><rect x="8" y="11" width="3" height="1"/></svg><span class="ejemplo-nombre">AbortController with event listener</span></span></div>
+<noscript><p class="ejemplo-sinjs">La zona de pruebas necesita JavaScript para ejecutar y editar el código. Sin él solo puedes leerlo.</p></noscript>
 <pre data-tipo="html"><code class="language-xml">&lt;div class=&quot;timers&quot;&gt;&lt;/div&gt;
 &lt;button class=&quot;stop&quot;&gt;Stop&lt;/button&gt;
 &lt;button class=&quot;reset&quot;&gt;Reset&lt;/button&gt;</code></pre>
@@ -152,34 +153,14 @@ abortController.abort();
 }
 
 .timer {
-  font-family: monospace;
   padding: 8pt 0;
-  background: black;
-  color: white;
+  border: 1px solid var(--linea);
   font-size: 32pt;
-  flex: 1;
   text-align: center;
 }
 
-button {
-  padding: 8pt;
-  font-size: 14pt;
-}
-
 .stop {
-  background: #F78;
-}
-
-.stop:hover {
-  background: #F9A;
-}
-
-.reset {
-  background: #7F8;
-}
-
-.reset:hover {
-  background: #AFB;
+  color: var(--alerta);
 }</code></pre>
 <pre data-tipo="js" data-activo><code class="language-javascript">class Timer {
   #signal = null;

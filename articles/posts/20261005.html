@@ -32,6 +32,9 @@
 
   <!-- Canonical & RSS -->
   <link rel="canonical" href="https://jafs.es/articles/posts/20261005.html" />
+  <link rel="alternate" hreflang="es" href="https://jafs.es/articles/posts/20261005.html" />
+  <link rel="alternate" hreflang="en" href="https://jafs.es/articles/en/posts/20261005.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jafs.es/articles/posts/20261005.html" />
   <link rel="alternate" type="application/rss+xml" title="JAFS" href="/feed.xml" />
 
   <!-- Favicons -->
@@ -61,6 +64,10 @@
   "description": "Cómo calibramos y entrenamos con LoRA a Laya en un PC con una gráfica de hace años, cuánto mejoró y en qué nos estuvo engañando por el camino.",
   "url": "https://jafs.es/articles/posts/20261005.html",
   "inLanguage": "es",
+  "workTranslation": {
+    "@type": "Article",
+    "@id": "https://jafs.es/articles/en/posts/20261005.html"
+  },
   "datePublished": "2026-10-05T00:00:00.000Z",
   "image": "https://jafs.es/resources/20261005/laya-entrenamiento.webp"
 }
@@ -113,13 +120,20 @@
         <button type="button" class="enlace pantalla-reset">[ restablecer ]</button>
       </div>
     </div>
-    <nav class="idioma-cabecera" aria-label="Idioma">[ <span aria-current="true">es</span> | <a href="/en/" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en" title="Esta página aún no está en inglés: te lleva a la portada en inglés" class="sin-traducir">en</a> ]</nav>
+    <nav class="idioma-cabecera" aria-label="Idioma">[ <span aria-current="true">es</span> | <a href="/articles/en/posts/20261005.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">en</a> ]</nav>
   </div>
 </header>
 
+  <section id="aviso-idioma" class="aviso-idioma" role="status" hidden>
+    <p><b>EN:</b> This terminal is showing the Spanish version, but your browser prefers English. Switch to the English version? This device will remember your choice.</p>
+    <div class="acciones">
+      <a class="boton-ambar principal" id="aviso-si" href="/articles/en/posts/20261005.html" hreflang="en">Switch to English</a>
+      <button class="boton-ambar" type="button" id="aviso-no">Stay in Spanish</button>
+    </div>
+  </section>
   <main id="contenido">
     <article class="articulo prose caja" data-minutos="20">
-      <h1>Entrenando modelos de decisión: caso práctico con Laya</h1><p class="fecha-articulo">05-10-2026 · 20 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#un-dado-muy-caro">Un dado muy caro</a></li><li class="h2"><a href="#de-donde-sacar-los-datos">De dónde sacar los datos</a></li><li class="h2"><a href="#lora-entrenar-sin-desmontar-el-modelo">LoRA, entrenar sin desmontar el modelo</a></li><li class="h3"><a href="#que-es-entrenar">Qué es entrenar</a></li><li class="h3"><a href="#y-que-es-el-fine-tuning">Y qué es el fine-tuning</a></li><li class="h3"><a href="#la-idea-de-lora">La idea de LoRA</a></li><li class="h3"><a href="#entrenando">Entrenando</a></li><li class="h2"><a href="#el-examen-de-verdad">El examen de verdad</a></li><li class="h2"><a href="#calibrando-la-situacion">Calibrando la situación</a></li><li class="h3"><a href="#el-dia-que-calibre-con-lo-que-no-tocaba">El día que calibré con lo que no tocaba</a></li><li class="h2"><a href="#el-cerebro-nuevo-de-guardia">El cerebro nuevo, de guardia</a></li><li class="h3"><a href="#cuando-decide-solo">Cuándo decide solo</a></li><li class="h3"><a href="#los-ejemplos-del-articulo-anterior">Los ejemplos del artículo anterior</a></li><li class="h2"><a href="#probarlo-en-tu-refugio">Probarlo en tu refugio</a></li><li class="h2"><a href="#esa-noche">Esa noche</a></li></ol></details></nav><div class="cuerpo"><h2 id="un-dado-muy-caro"><a class="ancla" href="#un-dado-muy-caro" aria-label="Enlace a esta sección"></a>Un dado muy caro</h2>
+      <h1>Entrenando modelos de decisión: caso práctico con Laya</h1><p class="fecha-articulo">05-10-2026 · 20 min de lectura · <a href="/articles/en/posts/20261005.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">[ read in English ]</a></p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#un-dado-muy-caro">Un dado muy caro</a></li><li class="h2"><a href="#de-donde-sacar-los-datos">De dónde sacar los datos</a></li><li class="h2"><a href="#lora-entrenar-sin-desmontar-el-modelo">LoRA, entrenar sin desmontar el modelo</a></li><li class="h3"><a href="#que-es-entrenar">Qué es entrenar</a></li><li class="h3"><a href="#y-que-es-el-fine-tuning">Y qué es el fine-tuning</a></li><li class="h3"><a href="#la-idea-de-lora">La idea de LoRA</a></li><li class="h3"><a href="#entrenando">Entrenando</a></li><li class="h2"><a href="#el-examen-de-verdad">El examen de verdad</a></li><li class="h2"><a href="#calibrando-la-situacion">Calibrando la situación</a></li><li class="h3"><a href="#el-dia-que-calibre-con-lo-que-no-tocaba">El día que calibré con lo que no tocaba</a></li><li class="h2"><a href="#el-cerebro-nuevo-de-guardia">El cerebro nuevo, de guardia</a></li><li class="h3"><a href="#cuando-decide-solo">Cuándo decide solo</a></li><li class="h3"><a href="#los-ejemplos-del-articulo-anterior">Los ejemplos del artículo anterior</a></li><li class="h2"><a href="#probarlo-en-tu-refugio">Probarlo en tu refugio</a></li><li class="h2"><a href="#esa-noche">Esa noche</a></li></ol></details></nav><div class="cuerpo"><h2 id="un-dado-muy-caro"><a class="ancla" href="#un-dado-muy-caro" aria-label="Enlace a esta sección"></a>Un dado muy caro</h2>
 <p>Julia dejó el bloc encima de la mesa de la sala de control con bastante más fuerza de la necesaria.</p>
 <p>—¡Un mísero veintiséis por ciento! —dijo. <br>—¿Cómo? —le pregunté sobresaltado. <br>—Que le he pasado trescientas situaciones del parking —suspiró —, y sólo acierta un veintiséis por ciento de los casos.</p>
 <p>Ese era el porcentaje de veces que nuestro cerebro de zombi, el que montamos con <a href="/articles/posts/20260926.html">Laya</a> hace unos días, acertaba qué iba a hacer el infectado: atacar, seguir, ignorar o vagar. Y eso con solo cuatro opciones. Tirando un dado de cuatro caras habríamos sacado un 25%. Vamos, que teníamos un dado virtual que ocupaba 650 MB y encima tardaba un rato en arrancar.</p>
@@ -165,7 +179,7 @@
 <p>LoRA, siglas de <em>Low-Rank Adaptation</em> (lo de <em>low-rank</em> lo explico enseguida, ansias), es otra forma de hacer fine-tuning. La idea es no tocar ni uno solo de los 322 millones de parámetros y, en lugar de eso, añadir unos pocos nuevos que corrijan lo que hace falta.</p>
 <p>En el refugio teníamos un manual de supervivencia que alguien imprimió antes de que se fuera la luz, con capítulos enteros que ya no servían de mucho. Reescribirlo era impensable, así que la gente fue pegando pósits en los márgenes: «no hace falta hervir el agua diez minutos, con cinco minutos sobra y ahorras leña», o «este atajo está bloqueado desde el 4 de octubre de 2026». El manual seguía siendo el mismo, pero quien lo leía con los pósits hacía las cosas mejor siguiendo estas indicaciones específicas tras nuestra experiencia sobreviviendo en el refugio. LoRA hace lo mismo con el modelo, que se queda congelado mientras se entrenan solo esas anotaciones.</p>
 <p>Esos pósits no van en cualquier sitio. Por dentro, el modelo está hecho de capas, y muchas de ellas son una tabla grande de números (una matriz) por la que pasan los datos y salen transformados. Junto a cada una de esas tablas, LoRA añade un pequeño desvío formado por dos tablas muy estrechas, que en el código se llaman <code>A</code> y <code>B</code>. Lo que sale de la capa pasa a ser lo de siempre más lo que aporte el desvío, y al entrenar solo se giran los mandos de <code>A</code> y <code>B</code>.</p>
-<p><img src="/resources/20261005/diagrama-lora.webp" alt="Diagrama de una capa con LoRA: la matriz original congelada y el desvío B·A al lado"></p>
+<p><img src="/resources/20261005/diagrama-lora.svg" alt="Diagrama de una capa con LoRA: la matriz original congelada y el desvío B·A al lado"></p>
 <p>Una de las capas de Laya es una tabla de 768 × 768, casi 590.000 números. Con LoRA, <code>A</code> y <code>B</code> tienen 8 filas o columnas en lugar de 768, y entre las dos suman 12.288 valores. Ese 8 es el <strong>rango</strong> (el <em>rank</em> de <em>low-rank</em>) y viene a ser cuánto se puede escribir en cada pósit. Con un rango más grande caben correcciones más detalladas, pero también hay más parámetros que ajustar. En nuestro caso, sumando todas las capas se entrenan 1,7 millones de parámetros en vez de 322, así que la memoria deja de ser un problema.</p>
 <p>La tabla <code>B</code> comienza con todo lleno de ceros. O lo que es lo mismo, al principio el desvío no aporta nada de nada y el modelo es el original. Volviendo a nuestro símil, se pegan pósits en blanco y el entrenamiento solo tiene que aprender qué escribir en ellos.</p>
 <p>Además, la ventaja de esto es que como los pósits ocupan poquísimo, podrías tener un juego para la puerta norte y otro para el parking. De forma que podrías ir cambiándolos sobre el mismo modelo según el caso que necesites.</p>
@@ -433,5 +447,6 @@
   <script src="/js/highlight.min.js"></script>
   <script src="/js/main.js"></script>
   <script src="/js/lector.js"></script>
+  <script src="/js/lang.js"></script>
 </body>
 </html>

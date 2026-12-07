@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Training Decision Models: A Hands-On Case with Laya — JAFS</title>
+  <meta name="description" content="How we calibrated Laya and trained it with LoRA on a PC with a years-old graphics card, how much better it got, and where it was fooling us along the way." />
+  <meta name="author" content="José Antonio Fuentes Santiago" />
+  <meta name="keywords" content="José Antonio Fuentes Santiago, JAFS, Programming, AI, Laya, decision models, LoRA, calibration, temperature, fine-tuning, local AI, GTX 1660" />
+  <meta name="article:published_time" content="2026-10-05T00:00:00.000Z" />
+  
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://jafs.es/articles/en/posts/20261005.html" />
+  <meta property="og:title" content="Training Decision Models: A Hands-On Case with Laya" />
+  <meta property="og:description" content="How we calibrated Laya and trained it with LoRA on a PC with a years-old graphics card, how much better it got, and where it was fooling us along the way." />
+  <meta property="og:site_name" content="JAFS" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://jafs.es/resources/20261005/laya-entrenamiento.webp" />
+  
+  <meta property="article:published_time" content="2026-10-05T00:00:00.000Z" />
+  
+  <meta property="article:author" content="José Antonio Fuentes Santiago" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Training Decision Models: A Hands-On Case with Laya" />
+  <meta name="twitter:description" content="How we calibrated Laya and trained it with LoRA on a PC with a years-old graphics card, how much better it got, and where it was fooling us along the way." />
+  <meta name="twitter:image" content="https://jafs.es/resources/20261005/laya-entrenamiento.webp" />
+  
+
+  <!-- Canonical & RSS -->
+  <link rel="canonical" href="https://jafs.es/articles/en/posts/20261005.html" />
+  <link rel="alternate" hreflang="es" href="https://jafs.es/articles/posts/20261005.html" />
+  <link rel="alternate" hreflang="en" href="https://jafs.es/articles/en/posts/20261005.html" />
+  <link rel="alternate" hreflang="x-default" href="https://jafs.es/articles/posts/20261005.html" />
+  <link rel="alternate" type="application/rss+xml" title="JAFS" href="/articles/en/feed.xml" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="stylesheet" href="/css/dist.css">
+  <link rel="stylesheet" href="/css/github-dark.min.css">
+  <link rel="stylesheet" href="/css/terminal.css">
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Training Decision Models: A Hands-On Case with Laya",
+  "author": {
+    "@type": "Person",
+    "name": "José Antonio Fuentes Santiago"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "José Antonio Fuentes Santiago"
+  },
+  "description": "How we calibrated Laya and trained it with LoRA on a PC with a years-old graphics card, how much better it got, and where it was fooling us along the way.",
+  "url": "https://jafs.es/articles/en/posts/20261005.html",
+  "inLanguage": "en",
+  "translationOfWork": {
+    "@type": "Article",
+    "@id": "https://jafs.es/articles/posts/20261005.html"
+  },
+  "datePublished": "2026-10-05T00:00:00.000Z",
+  "image": "https://jafs.es/resources/20261005/laya-entrenamiento.webp"
+}
+  </script>
+
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="56549d62-265c-4a48-886d-5538b68e16ed"></script>
+</head>
+<body>
+<div class="crt"><div class="envoltorio">
+  <script>
+  // Opciones de pantalla (panel [ aA ] de la cabecera; lógica en _footer.html): se aplican aquí, antes
+  // de pintar, para que no se vea la web un instante con el aspecto por defecto. Sin elección guardada,
+  // manda el sistema: «más contraste» y «reducir movimiento».
+  (function () {
+    var d = document.documentElement, p = {};
+    try { p = JSON.parse(localStorage.getItem('pantalla')) || {}; } catch (e) { /* sin memoria */ }
+    function sistema(q) { return !!(window.matchMedia && window.matchMedia(q).matches); }
+    d.setAttribute('data-tema', p.tema || (sistema('(prefers-contrast: more)') ? 'contraste' : 'fosforo'));
+    d.setAttribute('data-letra', p.letra || '0');
+    d.setAttribute('data-tipo', p.tipo || 'mono');
+    d.setAttribute('data-efectos', p.efectos || (sistema('(prefers-reduced-motion: reduce)') ? 'off' : 'on'));
+  })();
+</script>
+<a href="#contenido" class="saltar">[ skip to content ]</a>
+<header class="cabecera">
+  <a href="/en/" class="marca" title="José Antonio Fuentes Santiago" aria-label="José Antonio Fuentes Santiago, home">
+    <img src="/images/logo-mini.webp" alt="" width="40" height="40" />
+    <span class="marca-nombre">JAFS</span>
+  </a>
+  <div class="controles">
+    <nav class="menu" aria-label="Main">
+      <a href="/en/" class="">home</a>
+      <a href="/articles/en/" class="activo">articles</a>
+      <a href="/books/en/" class="">books</a>
+      <a href="/en/about.html" class="">about</a>
+    </nav>
+    <form action="/search.html" method="get" class="buscar" role="search">
+      <label for="buscar-cabecera">grep</label>
+      <input type="search" id="buscar-cabecera" name="q" placeholder="search..." aria-label="Search articles (Spanish)" aria-keyshortcuts="/ Control+K Meta+K" />
+      <kbd class="atajo" aria-hidden="true">/</kbd>
+    </form>
+    <div class="pantalla">
+      <button type="button" class="pantalla-boton" aria-expanded="false" aria-controls="pantalla-panel" aria-label="Display options" title="Display options">[ aA ]</button>
+      <div class="pantalla-panel" id="pantalla-panel" role="group" aria-label="Display options" hidden>
+        <p class="prompt">display</p>
+        <fieldset><legend>theme</legend><label><input type="radio" name="pantalla-tema" value="fosforo"><span>phosphor</span></label><label><input type="radio" name="pantalla-tema" value="contraste"><span>contrast</span></label><label><input type="radio" name="pantalla-tema" value="claro"><span>light</span></label></fieldset>
+        <fieldset><legend>size</legend><label><input type="radio" name="pantalla-letra" value="0"><span>A</span></label><label><input type="radio" name="pantalla-letra" value="1"><span>A+</span></label><label><input type="radio" name="pantalla-letra" value="2"><span>A++</span></label></fieldset>
+        <fieldset><legend>font</legend><label><input type="radio" name="pantalla-tipo" value="mono"><span>mono</span></label><label><input type="radio" name="pantalla-tipo" value="legible"><span>readable</span></label></fieldset>
+        <fieldset><legend>effects</legend><label><input type="radio" name="pantalla-efectos" value="on"><span>on</span></label><label><input type="radio" name="pantalla-efectos" value="off"><span>off</span></label></fieldset>
+        <button type="button" class="enlace pantalla-reset">[ reset ]</button>
+      </div>
+    </div>
+    <nav class="idioma-cabecera" aria-label="Language">[ <a href="/articles/posts/20261005.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">es</a> | <span aria-current="true">en</span> ]</nav>
+  </div>
+</header>
+
+  <main id="contenido">
+    <article class="articulo prose caja" data-minutos="19">
+      <h1>Training Decision Models: A Hands-On Case with Laya</h1><p class="fecha-articulo">2026-10-05 · 19 min read · <a href="/articles/posts/20261005.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><div class="con-indice"><nav class="indice" aria-label="Table of contents"><details><summary>contents</summary><ol><li class="h2"><a href="#a-very-expensive-die">A very expensive die</a></li><li class="h2"><a href="#where-to-get-the-data">Where to get the data</a></li><li class="h2"><a href="#lora-training-without-taking-the-model-apart">LoRA, training without taking the model apart</a></li><li class="h3"><a href="#what-training-is">What training is</a></li><li class="h3"><a href="#and-what-fine-tuning-is">And what fine-tuning is</a></li><li class="h3"><a href="#the-idea-behind-lora">The idea behind LoRA</a></li><li class="h3"><a href="#training">Training</a></li><li class="h2"><a href="#the-real-test">The real test</a></li><li class="h2"><a href="#calibrating-the-situation">Calibrating the situation</a></li><li class="h3"><a href="#the-day-i-calibrated-with-the-wrong-data">The day I calibrated with the wrong data</a></li><li class="h2"><a href="#the-new-brain-on-watch">The new brain on watch</a></li><li class="h3"><a href="#when-it-decides-on-its-own">When it decides on its own</a></li><li class="h3"><a href="#the-examples-from-the-last-article">The examples from the last article</a></li><li class="h2"><a href="#try-it-in-your-shelter">Try it in your shelter</a></li><li class="h2"><a href="#that-night">That night</a></li></ol></details></nav><div class="cuerpo"><h2 id="a-very-expensive-die"><a class="ancla" href="#a-very-expensive-die" aria-label="Link to this section"></a>A very expensive die</h2>
+<p>Julia dropped her notepad on the control room table a lot harder than she needed to.</p>
+<p>&quot;A measly twenty-six percent!&quot; she said. <br>&quot;What?&quot; I jumped. <br>&quot;I ran three hundred parking garage situations through it,&quot; she sighed, &quot;and it only gets twenty-six percent of them right.&quot;</p>
+<p>That was how often our zombie brain, the one we built with <a href="/articles/posts/20260926.html">Laya</a> (in Spanish for now) a few days ago, guessed what the infected would do: attack, follow, ignore or wander. With only four options. A four-sided die would&#39;ve gotten 25%. So basically we had a virtual die that took up 650 MB and took a while to boot.</p>
+<p>It didn&#39;t exactly catch us off guard. The model card itself warns that Laya is a base you start from and specialize, not the Oracle of Delphi ready to download and use (I mentioned this last time). What we didn&#39;t know was whether specializing it was within reach with what we had in the shelter: an old desktop with a 9th-gen i5, 16 GB of RAM and a modest 6 GB nVidia GTX 1660.</p>
+<p>Luckily, after a few tries, we found out the answer was yes, with enough power left over to play Skyrim in the meantime (don&#39;t get any ideas, it&#39;s not a 5090).</p>
+<p><img src="/resources/20261005/julia-bloc.webp" alt="Julia jotting percentages on her notepad in the power plant's control room"></p>
+<p>First, we split what was going on into two problems. One, the base model picks wrong. Two, when it picks wrong, it does so with total swagger. The second one can be fixed without touching the model, with something called <strong>calibration</strong>. For the first one there&#39;s no way around training it, and that&#39;s where <strong>LoRA</strong> comes in: a technique for training a model without retraining the whole thing (yes, I know how that sounds). We needed it because full training didn&#39;t fit on our card. Training first, since that&#39;s what we needed most.</p>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTE FROM THE CABIN</strong><p>All the code is in the <a href="https://github.com/jafs/laya-refugio/tree/main/entrenamiento"><code>entrenamiento/</code></a> folder of <a href="https://github.com/jafs/laya-refugio">Laya&#39;s Shelter</a>, the same repo as last time. The repo is in Spanish, so <code>entrenamiento</code> means training and <code>calibrar</code> means calibrate.</p></div></p>
+<h2 id="where-to-get-the-data"><a class="ancla" href="#where-to-get-the-data" aria-label="Link to this section"></a>Where to get the data</h2>
+<p>To calibrate or to train, you need situations where you already know the answer. Last time Julia and I labeled about 150 by hand and got pretty sick of it. Training needs a lot more, so we had to find another way.</p>
+<p>Julia already had her notepad full of observations, so she just wrote down the rules she&#39;d worked out. If the human smell is strong and the prey is less than ten meters away, the zombie attacks. If there&#39;s a human trail but it&#39;s far or faint, it follows. If there&#39;s only noise, it ignores it, and if there&#39;s nothing, it wanders around. She did the same for the north gate: anyone with a bite or who growls stays out; anyone who talks normally but has wounds they can&#39;t explain goes to quarantine; everyone else gets in.</p>
+<p>With those rules, <code>generar_datos.py</code> does things backwards from what you&#39;d expect. It picks the right answer first and then writes a situation that fits it, pulling phrases from a few lists. The shelter&#39;s data is in Spanish, so here&#39;s one as it comes out (<em>ruido</em> is noise, <em>olor</em> smell, <em>luz</em> light, and the answer is <em>atacar</em>, attack):</p>
+<pre><code class="language-json">{
+  &quot;state&quot;: {
+    &quot;ruido&quot;: &quot;una botella rueda por la acera a unos 10 metros, cerca de la rampa&quot;,
+    &quot;olor&quot;: &quot;sudor de miedo, fresco y fuerte&quot;,
+    &quot;luz&quot;: &quot;farolas rotas, casi a oscuras&quot;,
+    &quot;distancia_presa&quot;: &quot;pegado al coche, a 2 metros&quot;
+  },
+  &quot;questions&quot;: { &quot;...&quot;: &quot;las mismas del ejemplo del parking&quot; },
+  &quot;respuestas&quot;: { &quot;accion&quot;: &quot;atacar&quot;, &quot;hambre&quot;: 2, &quot;humano_cerca&quot;: true }
+}
+</code></pre>
+<p>The phrase lists are split in half, one half for training and one for testing. That split matters a lot. If you test the model with the same phrases it trained on, it&#39;ll probably ace everything because it memorized that &quot;fresh, strong fear sweat&quot; always ends in &quot;attack&quot;, without understanding a thing.</p>
+<p>The training phrases give us 1,100 situations: 800 for the model to learn from and 300 to check, while it trains, that it&#39;s on the right track. The test phrases, which the model never sees during training, give us another 600: 300 for calibration and 300 for the final test. We also kept the six terminal situations from the last article, labeled by hand, so we could see with our own eyes at the end whether the zombie with the can and the girl with the scratch had gotten any better.</p>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTE FROM THE CABIN</strong><p>Data generated from rules has a catch: the model ends up learning your rules, not the real world. If the rules are wrong, it&#39;ll learn to be wrong, and it&#39;ll be very confident about it. In a real shelter I&#39;d mix these situations with real cases labeled by hand, and I&#39;d run the final test on real cases only.</p></div></p>
+<h2 id="lora-training-without-taking-the-model-apart"><a class="ancla" href="#lora-training-without-taking-the-model-apart" aria-label="Link to this section"></a>LoRA, training without taking the model apart</h2>
+<h3 id="what-training-is"><a class="ancla" href="#what-training-is" aria-label="Link to this section"></a>What training is</h3>
+<p>Deep down, a model like Laya is a huge pile of numbers. The multilingual one has 322 million, and they&#39;re called <strong>weights</strong> or <strong>parameters</strong>. When you feed it a situation, the text turns into numbers, gets multiplied and added with those weights over and over, and at the end out comes a score for each option. Change the weights and the scores change, and so does the answer.</p>
+<p>Picture the control panel of a Star Wars ship, covered in knobs and dials. Training means turning those knobs little by little until it sounds right. Simplified, it goes like this:</p>
+<ol>
+<li>You give the model a situation where you know the answer, say one where the zombie should attack.</li>
+<li>The model answers with, let&#39;s say, 30% for &quot;attack&quot;.</li>
+<li>You measure how wrong it was. That number is called the <strong>loss</strong>: the higher, the worse. If it had said &quot;attack&quot; with 100%, the loss would be zero.</li>
+<li>You work out which way to turn each knob so the loss would be a bit lower next time, and you turn each one a tiny bit that way.</li>
+</ol>
+<p>All of that repeats thousands of times. To avoid going one by one, situations go in small groups called <strong>batches</strong> (eight at a time in our code), and each full pass through all the training situations is called an <strong>epoch</strong>.</p>
+<p>If this sounds familiar, it&#39;s what we did in JavaScript with <a href="/articles/posts/20250622.html">a single neuron</a> (in Spanish for now) to teach it how AND works, and then with <a href="/articles/posts/20250720.html">a small network</a> (also in Spanish for now). Laya works the same way, it just has a few million more parameters.</p>
+<h3 id="and-what-fine-tuning-is"><a class="ancla" href="#and-what-fine-tuning-is" aria-label="Link to this section"></a>And what fine-tuning is</h3>
+<p>Laya came to us already trained to understand language. That&#39;s called pretraining, and it takes powerful GPUs and an enormous amount of text over a long time. What comes after is taking that model and adapting it to what you need with your own data. Since it already has a base, you don&#39;t need nearly as many resources. We got by with a few hundred examples and a handful of minutes. That&#39;s <strong>fine-tuning</strong>.</p>
+<h3 id="the-idea-behind-lora"><a class="ancla" href="#the-idea-behind-lora" aria-label="Link to this section"></a>The idea behind LoRA</h3>
+<p>Laya&#39;s official notebook does that fine-tuning on the whole model. That is, it turns all 322 million knobs, and it uses two Kaggle T4 cards to do it. It needs them: turning a knob means storing several numbers besides its value, and that alone eats more than 5 GB before you&#39;ve fed it a single situation. It fits in our GTX 1660&#39;s 6 GB so tightly that there&#39;d be no room left to work.</p>
+<p>LoRA, short for <em>Low-Rank Adaptation</em> (I&#39;ll get to the <em>low-rank</em> part in a second, hold your horses), is another way to fine-tune. The idea is to leave every single one of the 322 million parameters alone and add a few new ones that correct whatever needs correcting.</p>
+<p>In the shelter we had a survival manual someone printed before the power went out, with whole chapters that weren&#39;t much use anymore. Rewriting it was out of the question, so people started sticking notes in the margins: &quot;you don&#39;t need to boil water for ten minutes, five is plenty and you save firewood,&quot; or &quot;this shortcut&#39;s been blocked since October 4, 2026.&quot; The manual was the same, but anyone who read it with the sticky notes did better, because they followed advice that came from our experience surviving in the shelter. LoRA does the same with the model: it stays frozen and only those notes get trained.</p>
+<p>Those sticky notes don&#39;t go just anywhere. Inside, the model is made of layers, and many of them are a big table of numbers (a matrix) that the data passes through and comes out transformed. Next to each of those tables, LoRA adds a small bypass made of two very narrow tables, called <code>A</code> and <code>B</code> in the code. What comes out of the layer becomes the usual output plus whatever the bypass adds, and training only turns the knobs on <code>A</code> and <code>B</code>.</p>
+<p><img src="/resources/20261005/en/diagrama-lora.svg" alt="Diagram of a layer with LoRA: the original frozen matrix and the B·A bypass next to it"></p>
+<p>One of Laya&#39;s layers is a 768 × 768 table, almost 590,000 numbers. With LoRA, <code>A</code> and <code>B</code> have 8 rows or columns instead of 768, and together they add up to 12,288 values. That 8 is the <strong>rank</strong> (the <em>rank</em> in <em>low-rank</em>), and it&#39;s roughly how much you can write on each sticky note. A bigger rank fits more detailed corrections, but there are also more parameters to tune. In our case, adding up all the layers, we train 1.7 million parameters instead of 322 million, so memory stops being a problem.</p>
+<p>Table <code>B</code> starts out all zeros. In other words, at first the bypass adds absolutely nothing and the model is the original. Back to our analogy: you stick on blank notes, and training only has to learn what to write on them.</p>
+<p>There&#39;s another perk. Since the notes take up next to no space, you could have one set for the north gate and another for the parking garage, and swap them on the same model depending on what you need.</p>
+<p>If you&#39;re curious, the code for this part is in <a href="https://github.com/jafs/laya-refugio/blob/main/entrenamiento/lora.py"><code>lora.py</code></a>. The script puts one of these bypasses on 88 layers in the part of Laya that reads and understands the text, and leaves the final part, the one that makes the decisions, as it is.</p>
+<p>While it trains, the script also shuffles the order of the options in the <code>choice</code> questions every time it goes through a situation. If &quot;attack&quot; shows up first sometimes and third other times, the model can&#39;t learn to pick by position. That&#39;s our attempt to shake off the problem I spotted in the last article with Albacete and Puertollano.</p>
+<h3 id="training"><a class="ancla" href="#training" aria-label="Link to this section"></a>Training</h3>
+<p>For this article I added a training section to the shelter terminal repo (<code>&gt; entrenar()</code> in the menu, <em>entrenar</em> being Spanish for train). From there you can kick it off and watch the progress in a nicer way, which beats staring at a sad console (OK, the website looks like a console too, touché). This is what was on screen when it finished:</p>
+<p><img src="/resources/20261005/terminal-lora-terminado.webp" alt="The shelter terminal after training the LoRA (labels in Spanish)"></p>
+<p>Julia peeked in halfway through training and asked if that line stumbling its way down was a good sign. Weird as it looks, it is. It&#39;s the loss curve, that number measuring how wrong the model is, plotted batch by batch, and if training works it has to keep going down. The stumbles are normal: each batch brings different situations, and some are harder than others.</p>
+<p>The three epochs took 5.7 minutes and never went past 2.8 GB of the card&#39;s 6, with the terminal taking up its share with the brain loaded.</p>
+<p>At the end of each epoch the script gives it a test with the 300 validation situations, and on the last one it scores 99.9%. Here&#39;s the thing, though. It looks great on screen, but that test uses the same phrases as training, so for now all we know is that it memorized them.</p>
+<p>When it&#39;s done, the script copies the sticky notes out clean and leaves a trained Laya in <code>modelos/lora-refugio/</code>. From the outside it&#39;s a plain old model: it loads just like the one you download from Hugging Face.</p>
+<h2 id="the-real-test"><a class="ancla" href="#the-real-test" aria-label="Link to this section"></a>The real test</h2>
+<p>After training, it was time to run the 300 test situations:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Correct</th>
+<th>Average confidence</th>
+<th>Changes with order</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Laya as is</td>
+<td>44.8%</td>
+<td>72.2%</td>
+<td>40.3%</td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td>82.4%</td>
+<td>97.2%</td>
+<td>14.7%</td>
+</tr>
+</tbody></table>
+<p>On correct answers we went from 44.8% to 82.4% with phrases it had never seen. That&#39;s really good, though it&#39;s a long way from that 99.9% in validation. The gap between the two is called <strong>overfitting</strong>. The model learns what it saw so well that as soon as you change the words, it only gets halfway there (we saw this in the <a href="/articles/posts/20250622.html">neuron article</a>, in Spanish for now, when we trained too much).</p>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTE FROM THE CABIN</strong><p>You only catch overfitting by testing the model on something it&#39;s never seen. If you train something of your own, lock part of the data away where the model can&#39;t see it, and don&#39;t touch it until the end.</p></div></p>
+<p>By the way, the original model&#39;s 44.8% doesn&#39;t contradict the 26% in Julia&#39;s notepad. She was only looking at what the zombie does, and the table counts every question. Broken down by question, the one about whether there&#39;s a human nearby hits 96% and the hunger one 87%. Where it struggles most is the north gate decision, which stays at 57%.</p>
+<p>Shuffling the options pays off too. The last column counts the <code>choice</code> questions where the answer changes when you flip the order. The original model changed its mind in eight out of twenty, and now only in three.</p>
+<p>The gate mistakes all look a lot alike. Of the 59 people who should&#39;ve gone to quarantine, 35 ended up turned away. Someone with blood on their sleeve they won&#39;t explain, a bandage they won&#39;t show... With the phrases it knew, it told one case from the other just fine, but with new ones, when in doubt, it plays it safe.</p>
+<p>Average confidence, which is how sure the model says it is of its answers, is still a problem: it says 97% but only gets 82% right. Can we fix that? Yes, with calibration.</p>
+<h2 id="calibrating-the-situation"><a class="ancla" href="#calibrating-the-situation" aria-label="Link to this section"></a>Calibrating the situation</h2>
+<p>Training fixed the first problem, but the second one (the model&#39;s false confidence) is still there. If we&#39;re going to let the model decide on its own only when it&#39;s very sure, we need &quot;very sure&quot; to actually mean that.</p>
+<p>Inside, Laya doesn&#39;t think in percentages directly. First it gives each option a score, then it turns those scores into probabilities. Right before that conversion, it divides all the scores by the same number, called the <strong>temperature</strong>.</p>
+<p>At temperature 1 nothing changes. Raise it and the scores get closer together, so the model gets more cautious: where it used to say 95%, now it says, say, 80%. Lower it and the opposite happens: it gets more blunt.</p>
+<p>The nice part is that the winning option stays the same, because if you divide every score by the same number, the highest one is still the highest. The answers don&#39;t change, only how sure it says it is. Calibrating means finding the temperature at which, when the model says &quot;90%&quot;, it really is right nine times out of ten.</p>
+<p>With the sticky-note manual, it&#39;d be like leaving the text alone and writing on the first page something like &quot;the author exaggerates here; where it says <em>certainly</em>, read <em>probably</em>.&quot; The manual still says the same thing, but now you know how much to trust it. Calibrating doesn&#39;t turn a single knob, which is why it&#39;s so cheap.</p>
+<p>Laya is already set up for this: each model stores a temperature per question type in its <code>rl_agent_config.json</code> file. Out of the box they&#39;re all 1, meaning uncalibrated. <code>calibrar.py</code> runs the calibration situations through the model, tries out temperatures and keeps the one that gives the lowest loss, since the loss mostly punishes mistakes made with a lot of confidence. On CPU this only takes a few minutes:</p>
+<pre><code class="language-bash">python -m entrenamiento.calibrar --modelo modelos/lora-refugio
+</code></pre>
+<p><img src="/resources/20261005/terminal-calibrar.webp" alt="Calibrating the LoRA in the shelter terminal (labels in Spanish)"></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Correct</th>
+<th>Average confidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Laya as is</td>
+<td>44.8%</td>
+<td>72.2%</td>
+</tr>
+<tr>
+<td>Laya calibrated</td>
+<td>44.8%</td>
+<td>50.7%</td>
+</tr>
+<tr>
+<td>LoRA</td>
+<td>82.4%</td>
+<td>97.2%</td>
+</tr>
+<tr>
+<td>LoRA calibrated</td>
+<td>82.4%</td>
+<td>83.7%</td>
+</tr>
+</tbody></table>
+<p>You can see the correct answers don&#39;t budge a tenth of a point. What did change is confidence, which for the LoRA went from 97.2% to 83.7%, really close to the 82.4% it actually gets right.</p>
+<p>Just out of curiosity, I also calibrated the original model to see what came out. Remember there&#39;s one temperature per question type, and almost all of them came out at 5, the highest value Laya allows. That&#39;s calibration&#39;s way of telling us the model brags about way more confidence than it deserves. So much that 5 isn&#39;t enough: if Laya let it go higher, it would&#39;ve kept climbing.</p>
+<h3 id="the-day-i-calibrated-with-the-wrong-data"><a class="ancla" href="#the-day-i-calibrated-with-the-wrong-data" aria-label="Link to this section"></a>The day I calibrated with the wrong data</h3>
+<p>Before getting to those numbers I messed up. The first time I trained the LoRA, I calibrated it with situations written with the training phrases. Since the model got almost all of them right, calibration reached the conclusion the data was asking for: the model was too cautious and could afford to be even more sure of itself. It dropped the temperature to 0.5, the minimum Laya allows, so on new phrases the model came out worse calibrated than if I&#39;d done nothing at all.</p>
+<p>The second time around I calibrated it with phrases from the second half, the ones it hadn&#39;t seen during training, which look more like what it&#39;ll run into in the real world. In different situations from the test ones, though, or it&#39;d be cheating.</p>
+<h2 id="the-new-brain-on-watch"><a class="ancla" href="#the-new-brain-on-watch" aria-label="Link to this section"></a>The new brain on watch</h2>
+<h3 id="when-it-decides-on-its-own"><a class="ancla" href="#when-it-decides-on-its-own" aria-label="Link to this section"></a>When it decides on its own</h3>
+<p>So what&#39;s the point of a confidence you can trust? You can set a threshold. If the model goes over 85%, you let it decide on its own, and if not, you take over the decision, whether that&#39;s a human review, sending the case down a different code path, or whatever. In cold, hard numbers, with that threshold the calibrated LoRA decides on its own in 58% of cases, and in those it&#39;s right 90% of the time.</p>
+<p>For comparison, the original Laya, also calibrated, only went over that 85% in 3% of cases. It got almost all of those right, to be fair, but a lookout that sends you down to the gate 97 times out of 100 isn&#39;t much use. Our Laya trained with LoRA, on the other hand, handles more than half on its own. So Julia, who pulls the most watch shifts, was the first one jumping for joy at all the work it saved her.</p>
+<h3 id="the-examples-from-the-last-article"><a class="ancla" href="#the-examples-from-the-last-article" aria-label="Link to this section"></a>The examples from the last article</h3>
+<p>The six terminal situations add up to 14 answers. The original model got 10 of them right and the LoRA gets 13, including the two that bugged me most. The parking garage zombie finally stops smelling humans that aren&#39;t there (it says there&#39;s no human smell with 97%). And the girl with the scratch, who used to get through the gate with 97% confidence, now goes to quarantine with 70%. Julia approves.</p>
+<p><img src="/resources/20261005/terminal-evaluar.webp" alt="The calibrated LoRA on the examples from the last article: 13 out of 14 right (labels in Spanish)"></p>
+<p>There are still cases that aren&#39;t quite right, though. The woman with the dried-blood bandage should go to quarantine, but she ends up turned away. It&#39;s the same mistake as before, but at least it makes it with less confidence (59%), and with any sensible threshold someone on watch would go down and talk to her. The man who growls does get turned away, with 94%, but when asked whether he has a bite it says yes with a measly 54%, even though the state says &quot;tooth marks on the neck.&quot; That one&#39;s on me. When I put the lists together I took that phrase out on purpose, so the article&#39;s text wouldn&#39;t sneak into training, and the ones left had bites and chomps but no &quot;tooth marks.&quot;</p>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTE FROM THE CABIN</strong><p>I trained this LoRA twice, with the same data and the same seed, and didn&#39;t get two identical brains. Both get 82.4% on the test, but on the article&#39;s examples the first one missed the growling man&#39;s bite and the second one misses the decision on the bandaged woman. On a GPU, some operations don&#39;t give exactly the same result every time, and in training those tiny differences add up. So trust the numbers across hundreds of cases, not what happens with a single one.</p></div></p>
+<h2 id="try-it-in-your-shelter"><a class="ancla" href="#try-it-in-your-shelter" aria-label="Link to this section"></a>Try it in your shelter</h2>
+<p>If you already installed the terminal from the last article, you don&#39;t need anything else (just a pull). The easiest way is to start it and go into <code>&gt; entrenar()</code>. From there you can calibrate, train, evaluate and swap brains without restarting anything. If you&#39;re more of a command-line person, the <a href="https://github.com/jafs/laya-refugio/tree/main/entrenamiento"><code>entrenamiento/</code> README</a> has every command, plus how to make the terminal start straight up with the trained brain.</p>
+<p>If you want to train it for your own decisions, write the situations in the same format (the state, the questions and the right answer to each) and pass them to the scripts with <code>--datos</code>. Keep in mind this LoRA specialized in parking garage zombies and north gate access control, so for new questions you&#39;ll want to train with them.</p>
+<h2 id="that-night"><a class="ancla" href="#that-night" aria-label="Link to this section"></a>That night</h2>
+<p>When I showed Julia the results, she spent a good while staring at the north gate mistakes.</p>
+<p>&quot;Well, it gets a lot more right now, and when it&#39;s not sure it says so. That&#39;s something.&quot; <br>&quot;Sort of. When it&#39;s torn between quarantine and keeping them out, it keeps them out.&quot; <br>&quot;Even better,&quot; she said, flipping a page in her notepad. &quot;I&#39;d rather have a survivor outside than an infected in here.&quot;</p>
+<p>Moral of the story: don&#39;t fake being sick in front of Julia, not even as a joke, because first chance she gets, you&#39;re out.</p>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>FURTHER READING</strong><p>LoRA comes from the paper <a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a> (Hu et al., 2021). It&#39;s meant for huge LLMs, but as you&#39;ve seen, it holds up fine with a small model like Laya. On temperature calibration, the go-to text is <a href="https://arxiv.org/abs/1706.04599">On Calibration of Modern Neural Networks</a> (Guo et al., 2017), which showed that modern neural networks come out very overconfident and that a single temperature fixes a good chunk of the problem.</p></div></p>
+<div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>THIS ONE IS STILL BEING WRITTEN</strong><p>All of this is turning into a book: <a href="/books/en/ai-zombie.html" data-umami-event="book-callout" data-umami-event-book="ia" data-umami-event-lang="en"><strong>AI-Assisted Development in a Zombie Apocalypse</strong></a>, the third in the series. I'm still writing the Spanish edition, and the English one comes after it. If you want to hear when it ships, <a href="https://www.amazon.es/stores/author/B0HHVXPHC5" data-umami-event="follow-author" data-umami-event-from="callout"><strong>follow the author on Amazon</strong></a>: the shelter doesn't send email, but Amazon does.</p></div></div></div><nav class="vecinos" aria-label="Previous and next articles"><a class="anterior" href="/articles/en/posts/20260809.html" rel="prev"><span>&lt; previous</span><b>The Brains, the Good, the Bad and the Ugly: When SRP Meets GBU</b></a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+  <div class="pie-llamada">
+    <p class="pie-estado"><span class="punto" aria-hidden="true">●</span> channel open</p>
+    <p class="pie-pregunta">Want to talk code, books, or how to survive Mondays?</p>
+  </div>
+  <nav aria-label="Social">
+    <a href="https://www.linkedin.com/in/joseafs/" target="_blank" rel="noopener noreferrer">[ linkedin ]</a>
+    <a href="https://www.youtube.com/@jafsdeveloper" target="_blank" rel="noopener noreferrer">[ youtube ]</a>
+    <a href="https://www.instagram.com/jafs_developer/" target="_blank" rel="noopener noreferrer">[ instagram ]</a>
+    <a href="https://github.com/jafs" target="_blank" rel="noopener noreferrer">[ github ]</a>
+    <a href="https://ko-fi.com/joseafs" target="_blank" rel="noopener noreferrer" data-umami-event="kofi" data-umami-event-from="pie">[ ko-fi ]</a>
+    <a href="/articles/en/feed.xml">[ rss ]</a>
+  </nav>
+  <span class="cursor">© 2026 José Antonio Fuentes Santiago · end of transmission</span>
+</footer>
+<button type="button" class="subir" aria-label="Back to top" title="Back to top">[ &uarr; ]</button>
+<script>
+  // Botón para subir: aparece al bajar más de pantalla y media. Si hay índice del artículo, le lleva el foco.
+  (function () {
+    var b = document.querySelector('.subir');
+    if (!b) return;
+    var pendiente = false;
+    function ver() { pendiente = false; b.classList.toggle('visible', window.scrollY > window.innerHeight * 1.5); }
+    window.addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(ver); } }, { passive: true });
+    ver();
+    b.addEventListener('click', function () {
+      var suave = document.documentElement.getAttribute('data-efectos') !== 'off';
+      window.scrollTo({ top: 0, behavior: suave ? 'smooth' : 'auto' });
+      var indice = document.querySelector('.indice summary');
+      if (indice) indice.focus({ preventScroll: true });
+    });
+  })();
+  // Atajos de búsqueda: «/», Ctrl+K o Cmd+K llevan al buscador (en search.html, a su campo grande); Esc lo suelta.
+  (function () {
+    var campo = document.getElementById('search-input') || document.getElementById('buscar-cabecera');
+    if (!campo) return;
+    document.addEventListener('keydown', function (ev) {
+      var activo = document.activeElement;
+      var escribiendo = activo && (/^(input|textarea|select)$/i.test(activo.tagName) || activo.isContentEditable);
+      var ctrlK = (ev.ctrlKey || ev.metaKey) && !ev.altKey && (ev.key === 'k' || ev.key === 'K');
+      if (ctrlK || (ev.key === '/' && !escribiendo && !ev.ctrlKey && !ev.metaKey && !ev.altKey)) {
+        ev.preventDefault();
+        campo.focus();
+        campo.select();
+      } else if (ev.key === 'Escape' && activo === campo) {
+        campo.blur();
+      }
+    });
+  })();
+  // Panel de opciones de pantalla ([ aA ] de la cabecera). El script de _header.html ya ha puesto los
+  // atributos en <html>; aquí se marcan en el panel y se guarda lo que elige el visitante.
+  (function () {
+    var boton = document.querySelector('.pantalla-boton');
+    var panel = document.getElementById('pantalla-panel');
+    if (!boton || !panel) return;
+    var d = document.documentElement;
+    var OPCIONES = ['tema', 'letra', 'tipo', 'efectos'];
+    function marcar() {
+      OPCIONES.forEach(function (o) {
+        var r = panel.querySelector('input[name="pantalla-' + o + '"][value="' + d.getAttribute('data-' + o) + '"]');
+        if (r) r.checked = true;
+      });
+    }
+    function abrir(si) {
+      panel.hidden = !si;
+      boton.setAttribute('aria-expanded', String(si));
+      if (si) { marcar(); var r = panel.querySelector('input:checked'); if (r) r.focus(); }
+    }
+    boton.addEventListener('click', function () { abrir(panel.hidden); });
+    panel.addEventListener('change', function (ev) {
+      var o = ev.target.name.replace('pantalla-', '');
+      d.setAttribute('data-' + o, ev.target.value);
+      var p = {};
+      OPCIONES.forEach(function (k) { p[k] = d.getAttribute('data-' + k); });
+      try { localStorage.setItem('pantalla', JSON.stringify(p)); } catch (e) { /* sin memoria */ }
+    });
+    panel.querySelector('.pantalla-reset').addEventListener('click', function () {
+      try { localStorage.removeItem('pantalla'); } catch (e) { /* sin memoria */ }
+      var sistema = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+      d.setAttribute('data-tema', sistema('(prefers-contrast: more)') ? 'contraste' : 'fosforo');
+      d.setAttribute('data-letra', '0');
+      d.setAttribute('data-tipo', 'mono');
+      d.setAttribute('data-efectos', sistema('(prefers-reduced-motion: reduce)') ? 'off' : 'on');
+      marcar();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !panel.hidden) { abrir(false); boton.focus(); }
+    });
+    document.addEventListener('click', function (ev) {
+      if (!panel.hidden && !ev.target.closest('.pantalla')) abrir(false);
+    });
+  })();
+  // Alerta de horda: destello rojo, temblor y un aviso. La lanzan el código Konami (↑↑↓↓←→←→BA) y la
+  // orden «zombi» de la terminal de la portada. Con reducción de movimiento, solo el aviso.
+  (function () {
+    var activa = false;
+    window.alertaZombi = function () {
+      if (activa) return;
+      activa = true;
+      var quieto = document.documentElement.getAttribute('data-efectos') === 'off';
+      var capa = document.createElement('div');
+      capa.className = 'alerta-zombi' + (quieto ? ' quieta' : '');
+      capa.setAttribute('role', 'alert');
+      capa.innerHTML = '<p><b data-glitch="&#9888; ALERT: horde detected at the north perimeter">&#9888; ALERT: horde detected at the north perimeter</b><span>Gates sealed. All clear… for now.</span></p>';
+      document.body.appendChild(capa);
+      if (!quieto) document.documentElement.classList.add('temblor');
+      setTimeout(function () {
+        capa.remove();
+        document.documentElement.classList.remove('temblor');
+        activa = false;
+      }, quieto ? 2500 : 1800);
+    };
+    var codigo = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+    var i = 0;
+    document.addEventListener('keydown', function (ev) {
+      var k = (ev.key || '').toLowerCase();
+      // Una flecha arriba de más (↑↑↑↓↓…) no reinicia la cuenta: siguen valiendo las dos últimas.
+      if (k === codigo[i]) i++;
+      else if (k === 'arrowup') i = i === 2 ? 2 : 1;
+      else i = 0;
+      if (i === codigo.length) { i = 0; window.alertaZombi(); }
+    });
+  })();
+  // Descifrado del menú: al pasar el ratón (o llegar con el teclado) a un enlace, sus letras se cambian
+  // por caracteres al azar y se descifran de izquierda a derecha. El lector de pantalla oye el texto real
+  // (aria-label). Nada con efectos apagados ni si el sistema pide reducir el movimiento.
+  (function () {
+    var SIGNOS = '!<>-_/[]{}=+*^?#01';
+    var reducir = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    document.querySelectorAll('.menu a').forEach(function (a) {
+      var texto = a.textContent;
+      var marcha = 0;
+      a.setAttribute('aria-label', texto);
+      function descifrar() {
+        if (document.documentElement.getAttribute('data-efectos') === 'off' || (reducir && reducir.matches)) return;
+        cancelAnimationFrame(marcha);
+        var inicio = performance.now(), ultimo = 0, duracion = 380;
+        function paso(t) {
+          var p = Math.min(1, (t - inicio) / duracion);
+          if (p < 1 && t - ultimo < 40) { marcha = requestAnimationFrame(paso); return; }
+          ultimo = t;
+          var fijas = Math.floor(p * texto.length), s = '';
+          for (var i = 0; i < texto.length; i++) {
+            s += i < fijas || texto[i] === ' ' ? texto[i] : SIGNOS[Math.floor(Math.random() * SIGNOS.length)];
+          }
+          a.textContent = s;
+          if (p < 1) marcha = requestAnimationFrame(paso);
+          else a.textContent = texto;
+        }
+        marcha = requestAnimationFrame(paso);
+      }
+      a.addEventListener('pointerenter', descifrar);
+      a.addEventListener('focus', descifrar);
+    });
+  })();
+</script>
+
+</div></div>
+  <script src="/js/highlight.min.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/lector.js"></script>
+  <script src="/js/lang.js"></script>
+</body>
+</html>

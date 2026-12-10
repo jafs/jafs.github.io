@@ -73,3 +73,10 @@ h3 { font-size: 13px; }
 .navegacion { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; }
 .navegacion a { color: var(--fosforo-tenue); }
 .navegacion a:hover { color: var(--fosforo-vivo); text-decoration: none; }
+
+/* Escena de los protagonistas bajo el título del índice (/books/, /books/en/): pantalla con el marco de las portadas. */
+.saga-banner { margin: 6px 0 16px; }
+.saga-banner a { display: block; border: 1px solid var(--linea-viva); border-radius: 4px; overflow: hidden; box-shadow: 0 0 18px rgba(47, 143, 58, .25); line-height: 0; }
+.saga-banner img { display: block; width: 100%; height: auto; }
+.saga-banner a:hover, .saga-banner a:focus-visible { box-shadow: 0 0 24px rgba(124, 240, 135, .45); }
+#visor-escena .visor-marco img { max-width: min(94vw, 1983px); }

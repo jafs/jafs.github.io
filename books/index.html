@@ -15,13 +15,13 @@
   <meta property="og:description" content="Programación en un Apocalipsis Zombi: la saga de libros de José Antonio Fuentes Santiago para aprender TypeScript, Domain-Driven Design y desarrollo con IA s..." />
   <meta property="og:site_name" content="JAFS" />
   <meta property="og:locale" content="es_ES" />
-  <meta property="og:image" content="https://jafs.es/images/survive-zombi.webp" />
+  <meta property="og:image" content="https://jafs.es/images/books/supervivientes-og.jpg" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Programación en un Apocalipsis Zombi — JAFS" />
   <meta name="twitter:description" content="Programación en un Apocalipsis Zombi: la saga de libros de José Antonio Fuentes Santiago para aprender TypeScript, Domain-Driven Design y desarrollo con IA s..." />
-  <meta name="twitter:image" content="https://jafs.es/images/survive-zombi.webp" />
+  <meta name="twitter:image" content="https://jafs.es/images/books/supervivientes-og.jpg" />
 
   <!-- Canonical, idiomas y RSS -->
   <link rel="canonical" href="https://jafs.es/books/" />
@@ -151,6 +151,9 @@
   <main id="contenido" class="caja">
     <p class="prompt">access saga --id=zombie</p>
     <h1 class="saga-titulo">Programación en un Apocalipsis Zombi</h1>
+    <figure class="saga-banner">
+      <a class="ampliar" href="/images/books/supervivientes-large.webp" data-visor="visor-escena" title="Ver la imagen en grande"><img src="/images/books/supervivientes.webp" alt="Los cinco protagonistas de la saga defienden el refugio de noche, tras una empalizada de madera, mientras una horda de zombis avanza bajo la luna llena." width="1200" height="480"></a>
+    </figure>
     <p class="saga-intro">Una serie de libros para aprender a programar mientras el mundo se viene abajo. Cada volumen es independiente: elige tu nivel de amenaza y empieza por donde quieras.</p>
     <ul class="catalogo">
         <li><a href="/books/programacion-zombi.html">
@@ -190,6 +193,16 @@
         </a></li>
       </ul>
   </section>
+  <dialog id="visor-escena" class="visor" aria-label="Los cinco protagonistas de la saga defienden el refugio de noche, tras una empalizada de madera, mientras una horda de zombis avanza bajo la luna llena.">
+    <form method="dialog" class="visor-marco">
+      <div class="cabecera-caja">
+        <p class="prompt">view_image supervivientes</p>
+        <button class="enlace" type="submit" autofocus>[ cerrar ]</button>
+      </div>
+      <img src="/images/books/supervivientes-large.webp" alt="Los cinco protagonistas de la saga defienden el refugio de noche, tras una empalizada de madera, mientras una horda de zombis avanza bajo la luna llena." loading="lazy">
+      <p class="pista">Esc o clic fuera para cerrar</p>
+    </form>
+  </dialog>
 
   <footer class="pie">
   <div class="pie-llamada">

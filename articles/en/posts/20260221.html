@@ -215,7 +215,7 @@ survivor.quarantine();
 <li><strong>Anti-corruption layers</strong>: layers that translate between the models of different contexts, shielding each one from changes in the other</li>
 </ul>
 <p>For example, when Medical publishes the <code>OutbreakDetected</code> event, Command doesn&#39;t need the internal medical details. It only gets what it cares about: which shelter is affected and how many people are at risk.</p>
-<p><img src="/images/ddd-context-communications.webp" alt="Communication diagram between Medical, Logistics and Command (labels in Spanish)"></p>
+<p><img src="/resources/20260221/en/contextos-comunicacion.svg" alt="Communication diagram between Medical, Logistics and Command: each context has its own Survivor and they notify each other with the OutbreakDetected, CriticalStock and EvacuationOrdered events"></p>
 <p><em>Communication diagram between Medical, Logistics and Command</em></p>
 <h2 id="3-entities-and-value-objects"><a class="ancla" href="#3-entities-and-value-objects" aria-label="Link to this section"></a>3. Entities and value objects</h2>
 <p>One of the most important distinctions in DDD is the difference between something that &quot;is&quot; and something that &quot;has&quot;. Sounds philosophical, but it has very practical consequences for how we design our code.</p>
@@ -456,7 +456,7 @@ console.log(electricShelter.getSupplies());
 </li>
 </ol>
 <p>The next image sums up the aggregate&#39;s structure: <code>Shelter</code> is the root, the survivors and supplies live inside it, and access always goes through the root&#39;s public methods:</p>
-<p><img src="/images/ddd-aggregate-root.webp" alt="Class diagram of the aggregate (labels in Spanish)"></p>
+<p><img src="/resources/20260221/en/agregado-clases.svg" alt="Class diagram of the aggregate: Shelter is the root, controls the Survivors (entity) and manages the Supplies (value object)"></p>
 <p><em>Class diagram of the aggregate: <code>Shelter</code> as the root, <code>Survivor</code> as an entity and <code>Supply</code> as a value object.</em></p>
 <p>And if we bring it into the physical world of the apocalypse, the analogy fits perfectly:</p>
 <p><img src="/images/ddd-agregado.webp" alt="The shelter as an aggregate: the guard decides who gets in (labels in Spanish)"></p>

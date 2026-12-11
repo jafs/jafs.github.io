@@ -252,7 +252,7 @@ console.log(riesgo3);
 </code></pre>
 <p>La clave está en el comentario: <strong>los agregados llegan ya cargados</strong>. Este servicio no sabe ni le importa si los datos vienen de PostgreSQL, de una caché o de un archivador mugroso. Solo aplica las reglas del dominio sobre objetos del dominio.</p>
 <p>Aunque SurvivorTransferService coordine el movimiento entre dos refugios, la última palabra la tienen los agregados. El servicio no hace <code>shelter.count++</code> manualmente (lo cual rompería la encapsulación), sino que llama a <code>toShelter.admit()</code>. Es el agregado quien se asegura de que su invariante (por ejemplo: &quot;nunca superar la capacidad máxima&quot;) se cumpla. Si el servicio intentara forzar algo ilegal, el agregado lanzaría un error y protegería la integridad del refugio.</p>
-<p><img src="/images/20260228/ddd-parte2-diagrama-servicio.png" alt="Diagrama de clases"></p>
+<p><img src="/resources/20260228/servicios-dominio.svg" alt="Diagrama de clases de los servicios de dominio: InfectionSpreadService calcula el riesgo de un Survivor y SurvivorTransferService valida al Survivor y modifica los dos Shelter"></p>
 <h2 id="2-repositorios-repositories"><a class="ancla" href="#2-repositorios-repositories" aria-label="Enlace a esta sección"></a>2. Repositorios (Repositories)</h2>
 <p>Tenemos agregados con reglas de negocio bien protegidas y Servicios de Dominio que calculan cosas importantes. Pero falta una pieza crucial: ¿cómo guardamos y recuperamos estos agregados de la base de datos?</p>
 <h3 id="el-problema-de-la-persistencia"><a class="ancla" href="#el-problema-de-la-persistencia" aria-label="Enlace a esta sección"></a>El problema de la persistencia</h3>

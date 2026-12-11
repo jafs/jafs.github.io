@@ -244,7 +244,7 @@ console.log(risk3);
 </code></pre>
 <p>The key is in the comment: <strong>the aggregates arrive already loaded</strong>. This service doesn&#39;t know or care whether the data came from PostgreSQL, a cache or a grimy filing cabinet. It just applies domain rules to domain objects.</p>
 <p>Even though <code>SurvivorTransferService</code> coordinates the move between two shelters, the aggregates still have the final say. The service doesn&#39;t do <code>shelter.count++</code> by hand (that would break encapsulation). It calls <code>toShelter.admit()</code>, and the aggregate makes sure its invariant (&quot;never go over maximum capacity&quot;, for example) holds. If the service tried to force something illegal, the aggregate would throw and protect the shelter&#39;s integrity.</p>
-<p><img src="/images/20260228/ddd-parte2-diagrama-servicio.png" alt="Class diagram (labels in Spanish)"></p>
+<p><img src="/resources/20260228/en/servicios-dominio.svg" alt="Class diagram of the domain services: InfectionSpreadService works out the risk for a Survivor and SurvivorTransferService checks the Survivor and updates both Shelters"></p>
 <h2 id="2-repositories"><a class="ancla" href="#2-repositories" aria-label="Link to this section"></a>2. Repositories</h2>
 <p>We have aggregates with well-guarded business rules and domain services that calculate important things. One piece is still missing, and it&#39;s a big one: how do we save these aggregates to the database and get them back?</p>
 <h3 id="the-persistence-problem"><a class="ancla" href="#the-persistence-problem" aria-label="Link to this section"></a>The persistence problem</h3>

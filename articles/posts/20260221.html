@@ -223,7 +223,7 @@ superviviente.ponerEnCuarentena();
 <li><strong>Anti-corruption layers</strong>: capas que traducen entre los modelos de diferentes contextos, protegiendo a cada uno de los cambios del otro</li>
 </ul>
 <p>Por ejemplo, cuando Sanidad emite el evento <code>BroteDetectado</code>, Comando no necesita conocer los detalles médicos internos. Solo recibe la información que le importa: qué refugio está afectado y cuántas personas están en riesgo.</p>
-<p><img src="/images/ddd-context-communications.webp" alt="Diagrama de comunicación entre Sanidad, Logística y Comando"></p>
+<p><img src="/resources/20260221/contextos-comunicacion.svg" alt="Diagrama de comunicación entre Sanidad, Logística y Comando: cada contexto tiene su propio Superviviente y se avisan con los eventos BroteDetectado, StockCritico y EvacuacionOrdenada"></p>
 <p><em>Diagrama de comunicación entre Sanidad, Logística y Comando</em></p>
 <h2 id="3-entidades-y-objetos-de-valor"><a class="ancla" href="#3-entidades-y-objetos-de-valor" aria-label="Enlace a esta sección"></a>3. Entidades y Objetos de Valor</h2>
 <p>Una de las distinciones más importantes en DDD es entender la diferencia entre algo que &quot;es&quot; y algo que &quot;tiene&quot;. Suena filosófico, pero tiene implicaciones muy prácticas en cómo diseñamos nuestro código.</p>
@@ -464,7 +464,7 @@ console.log(electricShelter.getSupplies());
 </li>
 </ol>
 <p>La siguiente imagen resume la estructura del agregado: <code>Shelter</code> es la raíz, los supervivientes y suministros son internos, y el acceso siempre pasa por los métodos públicos de la raíz:</p>
-<p><img src="/images/ddd-aggregate-root.webp" alt="Diagrama de clases del agregado"></p>
+<p><img src="/resources/20260221/agregado-clases.svg" alt="Diagrama de clases del agregado: Shelter es la raíz y controla a los Survivor (entidad) y gestiona los Supply (value object)"></p>
 <p><em>Diagrama de clases del agregado: <code>Shelter</code> como raíz, <code>Survivor</code> como Entidad y <code>Supply</code> como Value Object.</em></p>
 <p>Y si lo llevamos al mundo físico del apocalipsis, la analogía es perfecta:</p>
 <p><img src="/images/ddd-agregado.webp" alt="El Refugio como Agregado: el guardián controla quién entra"></p>

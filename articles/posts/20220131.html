@@ -165,7 +165,7 @@
 }
 </code></pre>
 <p>Esto quedaría con un esquema del tipo:</p>
-<p><img src="/images/diagrama_solid_d.jpg" alt="Diagrama"></p>
+<p><img src="/resources/20220131/inversion-dependencias.svg" alt="Diagrama de clases: ShareAction recibe una IConnection, que implementan FtpConnectionAdapter y BluetoothConnectionAdapter, cada uno con su conexión concreta"></p>
 <p>¿Y al final en qué se traduce todo esto? Pues que en nuestro ejemplo, hemos hecho que la clase ShareAction, al recibir sus dependencias del exterior deje de depender de la implementación de dichas clases. Permitiéndonos poder cambiar de un tipo de conexión a otra sin que ShareAction se vea modificada. Si el día de mañana se añade otro tipo de conexión, sólo hay que pasar en el constructor la referencia al nuevo adaptador y listo.</p>
 <p>Por otro lado, no necesitamos las clases &quot;reales&quot; para testear, podemos usar mocks que pasaremos a la clase ShareAction, de forma que si hay un fallo en un test sabremos que es de la clase ShareAction y no de la dependencia que le hemos pasamdo.</p>
 <p>Finalmente, cabe aclarar que la inyección de dependencias no es lo mismo que la inversión de dependencias. La primera es una herramienta con la que conseguir la segunda.</p>

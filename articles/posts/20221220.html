@@ -156,7 +156,7 @@ Por lo que [resultado esperado]
 </li>
 </ul>
 <p>El conjunto de pasos de cada escenario, se pueden relacionar con el sistema de <a href="http://xunitpatterns.com/Four%20Phase%20Test.html">tests en cuatro fases</a> de la forma siguiente:</p>
-<p><img src="/images/bdd-four-phase.webp" alt="BDD and Four Phase Testing"></p>
+<p><img src="/resources/20221220/bdd-cuatro-fases.svg" alt="Correspondencia entre el test en cuatro fases y BDD: Setup con los requisitos, Exercise con las operaciones y Verify con el resultado; Tear down no tiene pareja en BDD"></p>
 <p>Se puede observar como la fase &quot;Tear down&quot;, no existe de base en BDD, lo que no quita que frameworks como Cucumber permitan tener esta fase en BDD.</p>
 <h2 id="ventajas-de-bdd"><a class="ancla" href="#ventajas-de-bdd" aria-label="Enlace a esta sección"></a>Ventajas de BDD</h2>
 <p>Tras haber visto un poco la introducción a BDD, lo siguiente que podéis pensar es ¿qué ventajas puede acarear el definir así las pruebas?</p>
@@ -177,7 +177,7 @@ Por lo que [resultado esperado]
 </ul>
 <h2 id="bdd-tdd"><a class="ancla" href="#bdd-tdd" aria-label="Enlace a esta sección"></a>BDD + TDD</h2>
 <p>Recapitulando, hemos visto hasta ahora que, con BDD tenemos una forma estándar de poder definir casos de prueba, así como de llevarlos a cabo. Pero ¿cómo encaja esto en un flujo de desarrollo habitual? Pues bien, BDD, se basa en los mismos principios que TDD, es decir, se escribe un caso que falle, se desarrolla y/o se refactoriza hasta hacer que funcione.</p>
-<p><img src="/images/BDDyTDD.webp" alt="BDD y TDD"></p>
+<p><img src="/resources/20221220/bdd-tdd.svg" alt="El ciclo de BDD (escribir un escenario que falle, arreglarlo y refactorizar) con el ciclo de TDD dentro"></p>
 <p>Como podéis ver en la imagen anterior:</p>
 <ul>
 <li>Escribimos un escenario que falle.</li>
@@ -186,7 +186,7 @@ Por lo que [resultado esperado]
 </ul>
 <h2 id="bdd-en-la-piramide-de-tests"><a class="ancla" href="#bdd-en-la-piramide-de-tests" aria-label="Enlace a esta sección"></a>BDD en la pirámide de tests</h2>
 <p>No hemos mandado a BDD de viaje por Egipto como si fuera una historia de Astérix, sino que vamos a ver como se integraría BDD en la famosa pirámide introducida por <a href="https://www.mountaingoatsoftware.com/">Mike Cohn</a> en su libro <a href="https://www.amazon.es/Succeeding-Agile-Software-Development-Signature/dp/0321579364">Succeeding with Agile</a>.</p>
-<p><img src="/images/piramidetests.webp" alt="Pirámide de tests"></p>
+<p><img src="/resources/20221220/piramide-tests.svg" alt="Pirámide de tests de cinco escalones, de los unitarios abajo a los manuales arriba, con BDD abarcando componentes, integración y sistema"></p>
 <p>Para aquellas personas que no conozcáis la pirámide de test, básicamente nos indica que peso en la aplicación debe tener cada tipo de test. De forma que, de forma resumida, debe haber más tests unitarios y menos tests manuales. La pirámide de la imagen tiene algunos cambios respecto a la original, basado en mi experiencia, así que la podríamos llamar la pirámide V2.</p>
 <p>Paso a comentaros que es cada escalón:</p>
 <ul>

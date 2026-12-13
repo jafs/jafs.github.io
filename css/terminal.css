@@ -295,6 +295,29 @@ html:is([data-tema="claro"], [data-tema="contraste"]) .caja.libros > .cabecera-c
   .destacado .compras { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Caja de Tinta en la portada (build/app-tinta.js), bajo los libros: en el magenta de la aplicación. */
+.caja.tinta { --tinta: #d977b9; --tinta-boton: #a94989; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: center; border-color: var(--tinta-boton); box-shadow: 0 0 8px rgba(169, 73, 137, .3), inset 0 0 12px rgba(169, 73, 137, .08); }
+.caja.tinta :is(h2, .prompt) { color: var(--tinta); text-shadow: 0 0 6px rgba(217, 119, 185, .35); }
+.caja.tinta h2 { margin: 0 0 8px; font-size: 18px; line-height: 1.3; }
+.caja.tinta p:not(.prompt) { margin: 0 0 10px; }
+.tinta-logo { display: grid; place-items: center; color: var(--tinta); }
+main .tinta-logo, main .tinta-logo:hover { color: var(--tinta); }
+.tinta-logo svg { display: block; width: 130px; height: 130px; filter: drop-shadow(0 0 10px rgba(169, 73, 137, .5)); }
+.caja.tinta .compras { margin-top: 14px; }
+main .caja.tinta .compra:not(.gratis) { background: var(--tinta-boton); border-color: var(--tinta-boton); color: #fff; box-shadow: 0 0 12px rgba(169, 73, 137, .45); }
+main .caja.tinta .compra:not(.gratis):hover { box-shadow: 0 0 20px rgba(169, 73, 137, .7); }
+.caja.tinta .compra:not(.gratis) span { color: #fff; }
+html[data-tema="claro"] .caja.tinta { --tinta: #8f3672; }
+html[data-tema="contraste"] .caja.tinta { --tinta: #ffb3e2; }
+html:is([data-tema="claro"], [data-tema="contraste"]) .caja.tinta { box-shadow: none; }
+html:is([data-tema="claro"], [data-tema="contraste"]) main .caja.tinta .compra:not(.gratis) { box-shadow: none; }
+html:is([data-tema="claro"], [data-tema="contraste"], [data-efectos="off"]) .tinta-logo svg { filter: none; }
+@media (max-width: 620px) {
+  .caja.tinta { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .tinta-logo { justify-self: start; }
+  .tinta-logo svg { width: 72px; height: 72px; margin-left: -12px; }
+}
+
 /* Teletipo de temas de la portada (template-home.js, portada.js). */
 .teletipo { display: flex; align-items: center; gap: 12px; min-width: 0; overflow: hidden; contain: inline-size; border: 1px solid var(--linea); border-radius: 5px; padding: 7px 12px; font-size: 12px; }
 .teletipo-rotulo { color: var(--ambar); white-space: nowrap; text-transform: uppercase; letter-spacing: .06em; text-shadow: none; }

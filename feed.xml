@@ -6,7 +6,7 @@
     <description>Artículos sobre programación, TypeScript, arquitectura de software y desarrollo web.</description>
     <language>es</language>
     <managingEditor>contact@jafs.es (José Antonio Fuentes Santiago)</managingEditor>
-    <lastBuildDate>Tue, 08 Dec 2026 22:40:11 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 10:57:02 GMT</lastBuildDate>
     <atom:link href="https://jafs.es/feed.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://jafs.es/favicon-96x96.png</url>
@@ -15,6 +15,16 @@
       <width>96</width>
       <height>96</height>
     </image>
+    <item>
+      <title>Tinta: un sitio para escribir tu obra literaria gratis</title>
+      <link>https://jafs.es/articles/posts/20261213.html</link>
+      <guid isPermaLink="true">https://jafs.es/articles/posts/20261213.html</guid>
+      <description>Tinta es un estudio de escritura gratuito que funciona en el navegador, sin cuenta y sin servidor. Qué puedes hacer con él, cómo es por dentro y por qué nadie puede leer lo que escribes.</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Proyectos</category>
+      <category>Web</category>
+      <media:content url="https://jafs.es/resources/20261213/tinta.webp" medium="image" />
+    </item>
     <item>
       <title>Entrenando modelos de decisión: caso práctico con Laya</title>
       <link>https://jafs.es/articles/posts/20261005.html</link>
@@ -204,16 +214,6 @@
       <category>TypeScript</category>
       <category>plantilla</category>
       <media:content url="https://jafs.es/images/tsvitejest-mini.webp" medium="image" />
-    </item>
-    <item>
-      <title>Testing y TDD</title>
-      <link>https://jafs.es/articles/posts/20221211.html</link>
-      <guid isPermaLink="true">https://jafs.es/articles/posts/20221211.html</guid>
-      <description>A día de hoy, muchas veces el software falla porque lo programan personas, por lo que es factible que tenga errores. Así que como desarrolladores y desarrolladoras, debemos siempre intentar minimizar esos fallos. Para ello disponemos de varias herramientas, y una de las más útiles son los tests. Estos pueden ser automáticos o manuales.</description>
-      <pubDate>Sun, 11 Dec 2022 17:59:11 GMT</pubDate>
-      <category>testing</category>
-      <category>TDD</category>
-      <media:content url="https://jafs.es/images/tdd-mini.webp" medium="image" />
     </item>
   </channel>
 </rss>

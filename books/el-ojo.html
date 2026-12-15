@@ -117,6 +117,7 @@
       <button class="boton-ambar" type="button" id="aviso-no">Stay in Spanish</button>
     </div>
   </section>
+  <script>(function(){if((document.documentElement.getAttribute("lang")||"es")==="es"){var r=document.querySelector('link[rel="alternate"][hreflang="en"]');if(r){var e;try{e=new URL(r.getAttribute("href"),location.href).pathname}catch{return}var t=null;try{t=localStorage.getItem("books-lang")}catch{}if(t==="en"){location.replace(e);return}if(t!=="es"&&(navigator.language||"es").toLowerCase().indexOf("es")!==0){var n=document.getElementById("aviso-idioma");if(n){var a=document.getElementById("aviso-si");a&&a.setAttribute("href",e),n.hidden=!1}}}}})();</script>
   <main id="contenido">
     <article class="articulo prose caja">
       <p class="prompt ruta-relato not-prose">cd <a href="/books/">~/libros</a>/<a href="/books/#relatos">relatos</a>/el-ojo</p><div class="flex flex-col md:flex-row gap-6 mb-8">

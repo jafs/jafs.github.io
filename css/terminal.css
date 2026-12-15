@@ -8,7 +8,7 @@
   --relleno: #0b1f0d;
   --fosforo: #46c553;
   --fosforo-vivo: #7cf087;
-  --fosforo-tenue: #2a7a33;
+  --fosforo-tenue: #349540; /* 4,5:1 o más sobre fondo, panel y relleno (WCAG AA); antes #2a7a33, 3,8:1 */
   --linea: #1d5a24;
   --linea-viva: #2f8f3a;
   --ambar: #d6a23c;

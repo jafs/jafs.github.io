@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Patrón observer — JAFS</title>
-  <meta name="description" content="Para hablar del patrón Observer, antes deberíamos "empezar por el principio" (me encanta cuando la gente utiliza esa expresión redudante). En la teoría del s..." />
+  <meta name="description" content="Para hablar del patrón Observer, antes deberíamos "empezar por el principio" (me encanta cuando la gente utiliza esa expresión redundante). En la teoría del ..." />
   <meta name="author" content="José Antonio Fuentes Santiago" />
   <meta name="keywords" content="José Antonio Fuentes Santiago, JAFS, patrón observer, diseño y arquitectura, patrones de diseño, programación" />
   <meta name="article:published_time" content="2022-04-14T10:23:53.000Z" />
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://jafs.es/articles/posts/20220414.html" />
   <meta property="og:title" content="Patrón observer" />
-  <meta property="og:description" content="Para hablar del patrón Observer, antes deberíamos "empezar por el principio" (me encanta cuando la gente utiliza esa expresión redudante). En la teoría del s..." />
+  <meta property="og:description" content="Para hablar del patrón Observer, antes deberíamos "empezar por el principio" (me encanta cuando la gente utiliza esa expresión redundante). En la teoría del ..." />
   <meta property="og:site_name" content="JAFS" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:image" content="https://jafs.es/images/patron-observer.webp" />
@@ -26,7 +26,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Patrón observer" />
-  <meta name="twitter:description" content="Para hablar del patrón Observer, antes deberíamos "empezar por el principio" (me encanta cuando la gente utiliza esa expresión redudante). En la teoría del s..." />
+  <meta name="twitter:description" content="Para hablar del patrón Observer, antes deberíamos "empezar por el principio" (me encanta cuando la gente utiliza esa expresión redundante). En la teoría del ..." />
   <meta name="twitter:image" content="https://jafs.es/images/patron-observer.webp" />
   
 
@@ -58,7 +58,7 @@
     "@type": "Person",
     "name": "José Antonio Fuentes Santiago"
   },
-  "description": "Para hablar del patrón Observer, antes deberíamos \"empezar por el principio\" (me encanta cuando la gente utiliza esa expresión redudante). En la teoría del s...",
+  "description": "Para hablar del patrón Observer, antes deberíamos \"empezar por el principio\" (me encanta cuando la gente utiliza esa expresión redundante). En la teoría del ...",
   "url": "https://jafs.es/articles/posts/20220414.html",
   "inLanguage": "es",
   "datePublished": "2022-04-14T10:23:53.000Z",
@@ -120,7 +120,7 @@
 
   <main id="contenido">
     <article class="articulo prose caja" data-minutos="6">
-      <h1>Patrón observer</h1><p class="fecha-articulo">14-04-2022 · 6 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#teoria-del-patron-observer">Teoría del patrón Observer</a></li><li class="h2"><a href="#un-ejemplo-practico">Un ejemplo práctico</a></li><li class="h2"><a href="#un-ejemplo-del-mundo-real">Un ejemplo del mundo real</a></li><li class="h2"><a href="#cosillas-a-tener-en-cuenta">Cosillas a tener en cuenta</a></li></ol></details></nav><div class="cuerpo"><p>Para hablar del patrón Observer, antes deberíamos &quot;empezar por el principio&quot; (me encanta cuando la gente utiliza esa expresión redudante). En la teoría del software, los patrones de diseño nos ayudan a resolver los problemas más comunes a los que nos enfrentamos con una serie de soluciones a éstos. Podríamos hacer un poco de historia, pero no es el objetivo de este artículo contaros batallitas &#x1f61b;. De forma resumida, hace muchos años ya se conocían bastantes patrones pero dicho conocimiento estaba disperso, de forma que la conocida como &quot;Banda de los Cuatro&quot; (Erich Gamma, Richard Helm, Ralph Johnson y John Vlissides) decidieron escribir un libro que recogiera la definición de cada uno de los 23 patrones que se conocían en su momento. Dicho libro se llama <a href="https://amzn.to/3jEL8Gt">Patrones de Diseño</a>, por lo que es un buen punto de partida para quienes queráis ahondar más en este tema.</p>
+      <h1>Patrón observer</h1><p class="fecha-articulo">14-04-2022 · 6 min de lectura</p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#teoria-del-patron-observer">Teoría del patrón Observer</a></li><li class="h2"><a href="#un-ejemplo-practico">Un ejemplo práctico</a></li><li class="h2"><a href="#un-ejemplo-del-mundo-real">Un ejemplo del mundo real</a></li><li class="h2"><a href="#cosillas-a-tener-en-cuenta">Cosillas a tener en cuenta</a></li></ol></details></nav><div class="cuerpo"><p>Para hablar del patrón Observer, antes deberíamos &quot;empezar por el principio&quot; (me encanta cuando la gente utiliza esa expresión redundante). En la teoría del software, los patrones de diseño nos ayudan a resolver los problemas más comunes a los que nos enfrentamos con una serie de soluciones a éstos. Podríamos hacer un poco de historia, pero no es el objetivo de este artículo contaros batallitas &#x1f61b;. De forma resumida, hace muchos años ya se conocían bastantes patrones pero dicho conocimiento estaba disperso, de forma que la conocida como &quot;Banda de los Cuatro&quot; (Erich Gamma, Richard Helm, Ralph Johnson y John Vlissides) decidieron escribir un libro que recogiera la definición de cada uno de los 23 patrones que se conocían en su momento. Dicho libro se llama <a href="https://amzn.to/3jEL8Gt">Patrones de Diseño</a>, por lo que es un buen punto de partida para quienes queráis ahondar más en este tema.</p>
 <p>Estos patrones se clasificaron en tres categorías:</p>
 <ul>
 <li>Patrones creacionales: como su nombre indica, permiten ayudar en la instanciación de clases.</li>
@@ -247,7 +247,7 @@ sujeto.setName(&quot;Pepito&quot;);
     <a href="https://buymeacoffee.com/jafsdevelop" target="_blank" rel="noopener noreferrer" data-umami-event="cafe" data-umami-event-from="pie">[ buy me a coffee ]</a>
     <a href="/feed.xml">[ rss ]</a>
   </nav>
-  <span class="cursor">© 2026 José Antonio Fuentes Santiago · fin de la transmisión</span>
+  <span class="cursor">© 2027 José Antonio Fuentes Santiago · fin de la transmisión</span>
 </footer>
 <button type="button" class="subir" aria-label="Subir al principio" title="Subir al principio">[ &uarr; ]</button>
 <script>

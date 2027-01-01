@@ -170,7 +170,7 @@
 <p>Cuando tenemos una promesa, en lugar de que tener que usar callbacks como hasta ahora, podemos utilizar la palabra clave <code>await</code> delante de la promesa. Esto hará que el código quede esperando a que termine la promesa, siempre se suele decir que permite tener código asíncrono, definido como código síncrono.</p>
 <p>Si la promesa se resuelve y además, lo hace con un valor, podremos asignarlo (como en las líneas 7, 8 y 9 del código anterior).</p>
 <p>Si la promesa es rechazada, se lanzará como excepción. De forma que tendremos que envolver la o las sentencias que usen <code>await</code>, con un bloque <code>try...catch</code> si queremos controlar las excepciones rechazadas. Puede que nos interese que estas excepciones se controlen en un bloque superior, por lo que no es obligatorio poner el <code>try...catch</code> junto al <code>await</code>. Pero eso sí, recuerda que si la promesa puede ser rechazada, en alguna parte del código deberías capturarla.</p>
-<p>Recapitulando, tenemos <code>await</code> que se espera a que termine una promesa, y los bloques <code>try...catch</code> para capturar las promesas rechazadas. Entonces, ¿para que sirve <code>async</code>? Pues bien, <code>await</code> sólo se puede utilizar en funciones que haya declarado como asíncronas (obsérverse la primera línea del código anterior). Es decir, no se puede utilizar <code>await</code> fuera de una función que no sea asíncrona.</p>
+<p>Recapitulando, tenemos <code>await</code> que se espera a que termine una promesa, y los bloques <code>try...catch</code> para capturar las promesas rechazadas. Entonces, ¿para qué sirve <code>async</code>? Pues bien, <code>await</code> sólo se puede utilizar en funciones que se hayan declarado como asíncronas (obsérvese la primera línea del código anterior). Es decir, no se puede utilizar <code>await</code> fuera de una función que no sea asíncrona.</p>
 <p>Con todo lo anterior, ahora puedes volver a subir al código que usa <code>async...await</code> y revisarlo. Si me he explicado bien en los párrafos anteriores, ahora entenderás un poquito más el funcionamiento de éstas palabras.</p>
 <h2 id="detalle-extra-sobre-las-funciones-asincronas"><a class="ancla" href="#detalle-extra-sobre-las-funciones-asincronas" aria-label="Enlace a esta sección"></a>Detalle extra sobre las funciones asíncronas</h2>
 <p>Así que prácticamente, eso sería todo, o al menos, eso es lo que suelen explicarse casi siempre. Pero aparte las funciones asíncronas tienen una peculiaridad más que mucha gente omite, y es que devuelven automáticamente una promesa.</p>
@@ -232,7 +232,7 @@ async function getUserAndConfig(userId) {
     <a href="https://buymeacoffee.com/jafsdevelop" target="_blank" rel="noopener noreferrer" data-umami-event="cafe" data-umami-event-from="pie">[ buy me a coffee ]</a>
     <a href="/feed.xml">[ rss ]</a>
   </nav>
-  <span class="cursor">© 2026 José Antonio Fuentes Santiago · fin de la transmisión</span>
+  <span class="cursor">© 2027 José Antonio Fuentes Santiago · fin de la transmisión</span>
 </footer>
 <button type="button" class="subir" aria-label="Subir al principio" title="Subir al principio">[ &uarr; ]</button>
 <script>

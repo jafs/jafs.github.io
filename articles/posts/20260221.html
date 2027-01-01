@@ -136,7 +136,7 @@
   <main id="contenido">
     <article class="articulo prose caja" data-minutos="14">
       <h1>DDD en un apocalipsis zombi. Parte 1</h1><p class="fecha-articulo">22-02-2026 · 14 min de lectura · <a href="/articles/en/posts/20260221.html" hreflang="en" lang="en" data-lang="en" data-umami-event="lang-switch" data-umami-event-to="en">[ read in English ]</a></p><div class="con-indice"><nav class="indice" aria-label="Índice del artículo"><details><summary>índice</summary><ol><li class="h2"><a href="#por-que-ddd-en-un-apocalipsis-zombi">¿Por qué DDD en un apocalipsis zombi?</a></li><li class="h2"><a href="#1-lenguaje-ubicuo-ubiquitous-language">1. Lenguaje ubicuo (Ubiquitous Language)</a></li><li class="h3"><a href="#que-pasa-si-no-usamos-lenguaje-ubicuo">¿Qué pasa si no usamos lenguaje ubicuo?</a></li><li class="h3"><a href="#en-la-practica">En la práctica</a></li><li class="h2"><a href="#2-bounded-contexts-contextos-delimitados">2. Bounded Contexts (Contextos delimitados)</a></li><li class="h3"><a href="#dividir-para-reinar">Dividir para reinar</a></li><li class="h3"><a href="#comunicacion-entre-contextos">Comunicación entre contextos</a></li><li class="h2"><a href="#3-entidades-y-objetos-de-valor">3. Entidades y Objetos de Valor</a></li><li class="h3"><a href="#entidad-entity-lo-que-importa-es-quien-es">Entidad (Entity): lo que importa es quién ES</a></li><li class="h3"><a href="#objeto-de-valor-value-object-lo-que-importa-es-que-es">Objeto de Valor (Value Object): lo que importa es QUÉ es</a></li><li class="h3"><a href="#por-que-importa-esta-distincion">¿Por qué importa esta distinción?</a></li><li class="h2"><a href="#4-agregados-el-guardian-de-las-reglas">4. Agregados: el guardián de las reglas</a></li><li class="h3"><a href="#que-es-un-agregado">¿Qué es un Agregado?</a></li><li class="h3"><a href="#por-que-necesitamos-esto">¿Por qué necesitamos esto?</a></li><li class="h3"><a href="#el-refugio-como-agregado">El Refugio como Agregado</a></li><li class="h3"><a href="#puntos-clave-del-agregado">Puntos clave del agregado</a></li><li class="h2"><a href="#continuara">Continuará</a></li></ol></details></nav><div class="cuerpo"><p>Imaginemos que estamos en pleno apocalipsis zombi. Tu grupo de supervivientes ha encontrado refugio en una vieja central eléctrica abandonada, pero la situación es crítica: hay que gestionar refugios, coordinar reabastecimientos, controlar infecciones y tomar decisiones que pueden significar vida o muerte. Decides crear un sistema para ayudar a gestionar todo esto.</p>
-<p>Meses después, el sistema funciona, pero hay un problema: cada vez que el líder del grupo (nuestro &quot;experto de negocio&quot;) pide un cambio, tú y tu equipo os perdéis en traducciones. Él habla de &quot;supervivientes en cuarentena&quot;, tú piensas en <code>user.status = 3</code>. Él menciona &quot;refugio en capacidad crítica&quot;, tú ves <code>shelter.count &gt;= shelter.max</code>. El código funciona, pero nadie entiende realmente qué hace sin abrir cada archivo y desentrañar la lógica. Y en un apocalipsis zombi, perder tiempo tratando de entender el código puede costarte la vida.</p>
+<p>Meses después, el sistema funciona, pero hay un problema: cada vez que el líder del grupo (nuestro &quot;experto de negocio&quot;) pide un cambio, tú y tu equipo os perdéis en traducciones. Él habla de &quot;supervivientes en cuarentena&quot;, tú piensas en <code>user.status = 2</code>. Él menciona &quot;refugio en capacidad crítica&quot;, tú ves <code>shelter.count &gt;= shelter.max</code>. El código funciona, pero nadie entiende realmente qué hace sin abrir cada archivo y desentrañar la lógica. Y en un apocalipsis zombi, perder tiempo tratando de entender el código puede costarte la vida.</p>
 <p>Este es exactamente el tipo de problema que <strong>Domain-Driven Design</strong> vino a resolver. Y no, <strong>DDD no es una arquitectura</strong> ni un framework mágico que instalas con npm. Es una filosofía de desarrollo que propone algo radical y a la vez obvio: el código debe ser un espejo fiel de cómo funcionan las cosas en el mundo real del negocio (o en nuestro caso, del apocalipsis).</p>
 <p>La idea la plasmó <strong>Eric Evans</strong> en 2003 en su libro <a href="https://amzn.to/4kT4iaG">Domain-Driven Design: Tackling Complexity in the Heart of Software</a>, y aunque ya han pasado más de dos décadas, la premisa sigue siendo igual de potente: si el líder de supervivientes y el desarrollador miran el modelo del sistema, ambos deberían ver lo mismo. Mismos conceptos, mismas palabras, mismas reglas.</p>
 <p>¿Suena simple? Lo es. ¿Es fácil de implementar? Para nada. Pero cuando funciona, la diferencia es brutal: el código deja de ser una caja negra incomprensible y se convierte en una representación viva del dominio.</p>
@@ -148,7 +148,7 @@
 <li><strong>Eventos que importan</strong>: <code>SupervivienteInfectado</code>, <code>RefugioReabastecido</code>, <code>CuarentenaActivada</code></li>
 <li><strong>Consecuencias inmediatas</strong>: un error en la lógica de cuarentena puede significar un brote masivo</li>
 </ul>
-<p>Si el código habla ese mismo idioma del apocalipsis, las decisiones serán más rápidas y menos peligrosas. Si en cambio tenemos un <code>User.status = 2</code> en lugar de un <code>Superviviente.infectar()</code>, alguien va a acabar mordido porque no entendió qué hacía ese &quot;2&quot;.</p>
+<p>Si el código habla ese mismo idioma del apocalipsis, las decisiones serán más rápidas y menos peligrosas. Si en cambio tenemos un <code>User.status = 2</code> en lugar de un <code>Superviviente.ponerEnCuarentena()</code>, alguien va a acabar mordido porque no entendió qué hacía ese &quot;2&quot;.</p>
 <p>Ahora que entendemos el problema, veamos cómo DDD nos da las herramientas para solucionarlo.</p>
 <p><img src="/images/ddd-ciudad.webp" alt="Ciudad post-apocalíptica"></p>
 <h2 id="1-lenguaje-ubicuo-ubiquitous-language"><a class="ancla" href="#1-lenguaje-ubicuo-ubiquitous-language" aria-label="Enlace a esta sección"></a>1. Lenguaje ubicuo (Ubiquitous Language)</h2>
@@ -159,7 +159,7 @@
 <ul>
 <li>No decimos <code>Usuario</code>, decimos <code>Superviviente</code>. Porque en un apocalipsis zombi no hay &quot;usuarios&quot;, hay personas luchando por sobrevivir.</li>
 <li>No tenemos un método <code>setSalud(valor)</code>, tenemos <code>sufrirHerida()</code>, <code>curar()</code> o <code>aplicarVendaje()</code>. Son acciones que cualquiera entiende sin necesidad de abrir la documentación.</li>
-<li>No hay un <code>status = 5</code>, hay un método <code>ponerEnCuarentena()</code> que hace exactamente lo que dice.</li>
+<li>No hay un <code>status = 2</code>, hay un método <code>ponerEnCuarentena()</code> que hace exactamente lo que dice.</li>
 </ul>
 <h3 id="que-pasa-si-no-usamos-lenguaje-ubicuo"><a class="ancla" href="#que-pasa-si-no-usamos-lenguaje-ubicuo" aria-label="Enlace a esta sección"></a>¿Qué pasa si no usamos lenguaje ubicuo?</h3>
 <p>La consecuencia directa es la <strong>pérdida de conocimiento del dominio</strong>. El código se vuelve críptico, lleno de abreviaciones y abstracciones que solo el desarrollador original entiende. Cuando esa persona se va (o peor, se convierta en zombi), su conocimiento desaparecerá con ella.</p>
@@ -409,14 +409,17 @@ export class Shelter {
   // Métodos de consulta: devolvemos COPIAS, no las referencias originales
   // Esto evita que alguien pueda modificar el estado desde fuera
   public getSurvivors(): Survivor[] {
-    return [...this.survivors];
+    // Un superviviente puede cambiar, así que copiamos la lista y a cada uno
+    return this.survivors.map(s =&gt; new Survivor(s.id, s.name, s.health));
   }
 
   public getSupplies(): Supply[] {
+    // Un suministro es inmutable: con copiar la lista basta
     return [...this.supplies];
   }
 }
 </code></pre>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTA EN LA CABAÑA</strong><p>Si has ido contando las reglas, habrás visto que falta una: la de la cuarentena obligatoria. La he dejado fuera para no alargar el ejemplo, pero su sitio sería <code>admit()</code>, justo después de comprobar la capacidad. Eso sí, antes habría que enseñar a <code>Survivor</code> a decir si está en cuarentena.</p></div></p>
 <p>Veamos cómo funciona esto en la práctica:</p>
 <pre><code class="language-typescript">// Creamos un refugio con capacidad para 3 supervivientes
 const electricShelter = new Shelter(&quot;Central Eléctrica Abandonada&quot;, 3);
@@ -458,7 +461,7 @@ console.log(electricShelter.getSupplies());
 </li>
 <li><p><strong>Métodos con sentido de negocio</strong>: No tenemos <code>setSurvivors()</code> ni <code>addSurvivorToArray()</code>. Tenemos <code>admit()</code>, que tiene significado en el lenguaje del dominio.</p>
 </li>
-<li><p><strong>Copias defensivas</strong>: Los getters devuelven copias (<code>[...this.survivors]</code>), no las referencias originales. Esto evita que alguien haga <code>shelter.getSurvivors().push(...)</code> y modifique el estado sin pasar por las validaciones.</p>
+<li><p><strong>Copias defensivas</strong>: Los getters devuelven copias, no las referencias originales. Esto evita que alguien haga <code>shelter.getSurvivors().push(...)</code> y modifique el estado sin pasar por las validaciones. Y ojo, que con los supervivientes no basta con copiar la lista (<code>[...this.survivors]</code>), porque dentro seguirían estando los de verdad: un <code>shelter.getSurvivors()[0].health = 0</code> y adiós a Pepe. Con los suministros sí vale, ya que son inmutables.</p>
 </li>
 <li><p><strong>Consistencia transaccional</strong>: Cuando modificas un agregado, todos los cambios se hacen juntos. O se admite completamente al superviviente (con todas las verificaciones), o no se admite. No hay estados intermedios inválidos.</p>
 </li>
@@ -495,7 +498,7 @@ console.log(electricShelter.getSupplies());
     <a href="https://buymeacoffee.com/jafsdevelop" target="_blank" rel="noopener noreferrer" data-umami-event="cafe" data-umami-event-from="pie">[ buy me a coffee ]</a>
     <a href="/feed.xml">[ rss ]</a>
   </nav>
-  <span class="cursor">© 2026 José Antonio Fuentes Santiago · fin de la transmisión</span>
+  <span class="cursor">© 2027 José Antonio Fuentes Santiago · fin de la transmisión</span>
 </footer>
 <button type="button" class="subir" aria-label="Subir al principio" title="Subir al principio">[ &uarr; ]</button>
 <script>

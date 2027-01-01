@@ -174,7 +174,7 @@ article.calculatePrice(); // 11
 deluxeArticle = new DeluxeArticle(&quot;Lijadora&quot;, 100);
 deluxeArticle.calculatePrice(); // 110
 </code></pre>
-<p>¡Hey espera! ¿Por qué el cálculo del precio de la lijadora devuelve 110, en lugar de 121?. Esto es porque en el método de la clase padre tenemos <code>Article.taxPercent</code>. En este caso al ser un elemento estático, no sobre-escribimos dicho valor, como si podría dar pie con miembros no estáticos. Es por ello que en el cálculo estamos llamando a <code>taxPercent</code> del padre. Si fuera necesario llamar al nuevo <code>taxPercent</code>, tendríamos que sobreescribir el método de <code>DeluxeArticle</code> de forma que quedara tal que así:</p>
+<p>¡Hey espera! ¿Por qué el cálculo del precio de la lijadora devuelve 110, en lugar de 121?. Esto es porque en el método de la clase padre tenemos <code>Article.taxPercent</code>. En este caso al ser un elemento estático, no sobrescribimos dicho valor, como sí podría dar pie con miembros no estáticos. Es por ello que en el cálculo estamos llamando a <code>taxPercent</code> del padre. Si fuera necesario llamar al nuevo <code>taxPercent</code>, tendríamos que sobrescribir el método de <code>DeluxeArticle</code> de forma que quedara tal que así:</p>
 <pre><code class="language-javascript">class DeluxeArticle extends Article {
   static taxPercent = 1.21;
 
@@ -240,7 +240,7 @@ instance2.Name; // Soy un singleton
     <a href="https://buymeacoffee.com/jafsdevelop" target="_blank" rel="noopener noreferrer" data-umami-event="cafe" data-umami-event-from="pie">[ buy me a coffee ]</a>
     <a href="/feed.xml">[ rss ]</a>
   </nav>
-  <span class="cursor">© 2026 José Antonio Fuentes Santiago · fin de la transmisión</span>
+  <span class="cursor">© 2027 José Antonio Fuentes Santiago · fin de la transmisión</span>
 </footer>
 <button type="button" class="subir" aria-label="Subir al principio" title="Subir al principio">[ &uarr; ]</button>
 <script>

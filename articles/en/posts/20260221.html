@@ -126,9 +126,9 @@
 </header>
 
   <main id="contenido">
-    <article class="articulo prose caja" data-minutos="13">
-      <h1>DDD in a Zombie Apocalypse. Part 1</h1><p class="fecha-articulo">2026-02-22 · 13 min read · <a href="/articles/posts/20260221.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><div class="con-indice"><nav class="indice" aria-label="Table of contents"><details><summary>contents</summary><ol><li class="h2"><a href="#why-ddd-in-a-zombie-apocalypse">Why DDD in a zombie apocalypse?</a></li><li class="h2"><a href="#1-ubiquitous-language">1. Ubiquitous language</a></li><li class="h3"><a href="#what-happens-if-we-skip-the-ubiquitous-language">What happens if we skip the ubiquitous language?</a></li><li class="h3"><a href="#in-practice">In practice</a></li><li class="h2"><a href="#2-bounded-contexts">2. Bounded contexts</a></li><li class="h3"><a href="#divide-and-conquer">Divide and conquer</a></li><li class="h3"><a href="#communication-between-contexts">Communication between contexts</a></li><li class="h2"><a href="#3-entities-and-value-objects">3. Entities and value objects</a></li><li class="h3"><a href="#entity-what-matters-is-who-it-is">Entity: what matters is WHO it is</a></li><li class="h3"><a href="#value-object-what-matters-is-what-it-is">Value object: what matters is WHAT it is</a></li><li class="h3"><a href="#why-does-the-distinction-matter">Why does the distinction matter?</a></li><li class="h2"><a href="#4-aggregates-the-keeper-of-the-rules">4. Aggregates: the keeper of the rules</a></li><li class="h3"><a href="#what-s-an-aggregate">What&#39;s an aggregate?</a></li><li class="h3"><a href="#why-do-we-need-this">Why do we need this?</a></li><li class="h3"><a href="#the-shelter-as-an-aggregate">The shelter as an aggregate</a></li><li class="h3"><a href="#key-points-of-the-aggregate">Key points of the aggregate</a></li><li class="h2"><a href="#to-be-continued">To be continued</a></li></ol></details></nav><div class="cuerpo"><p>Picture this: we&#39;re in the middle of a zombie apocalypse. Your group of survivors has holed up in an old abandoned power plant, and things are bad. Someone has to manage shelters, coordinate supply runs, keep infections in check and make calls that can mean life or death. So you decide to build a system to help with all of it.</p>
-<p>Months later the system works, but there&#39;s a problem. Every time the group leader (our &quot;domain expert&quot;) asks for a change, you and your team get lost in translation. The leader talks about &quot;quarantined survivors&quot; and you think <code>user.status = 3</code>. The leader says &quot;shelter at critical capacity&quot; and you see <code>shelter.count &gt;= shelter.max</code>. The code works, but nobody really understands what it does without opening every file and untangling the logic. And in a zombie apocalypse, wasting time trying to figure out the code can get you killed.</p>
+    <article class="articulo prose caja" data-minutos="14">
+      <h1>DDD in a Zombie Apocalypse. Part 1</h1><p class="fecha-articulo">2026-02-22 · 14 min read · <a href="/articles/posts/20260221.html" hreflang="es" lang="es" data-lang="es" data-umami-event="lang-switch" data-umami-event-to="es">[ leer en español ]</a></p><div class="con-indice"><nav class="indice" aria-label="Table of contents"><details><summary>contents</summary><ol><li class="h2"><a href="#why-ddd-in-a-zombie-apocalypse">Why DDD in a zombie apocalypse?</a></li><li class="h2"><a href="#1-ubiquitous-language">1. Ubiquitous language</a></li><li class="h3"><a href="#what-happens-if-we-skip-the-ubiquitous-language">What happens if we skip the ubiquitous language?</a></li><li class="h3"><a href="#in-practice">In practice</a></li><li class="h2"><a href="#2-bounded-contexts">2. Bounded contexts</a></li><li class="h3"><a href="#divide-and-conquer">Divide and conquer</a></li><li class="h3"><a href="#communication-between-contexts">Communication between contexts</a></li><li class="h2"><a href="#3-entities-and-value-objects">3. Entities and value objects</a></li><li class="h3"><a href="#entity-what-matters-is-who-it-is">Entity: what matters is WHO it is</a></li><li class="h3"><a href="#value-object-what-matters-is-what-it-is">Value object: what matters is WHAT it is</a></li><li class="h3"><a href="#why-does-the-distinction-matter">Why does the distinction matter?</a></li><li class="h2"><a href="#4-aggregates-the-keeper-of-the-rules">4. Aggregates: the keeper of the rules</a></li><li class="h3"><a href="#what-s-an-aggregate">What&#39;s an aggregate?</a></li><li class="h3"><a href="#why-do-we-need-this">Why do we need this?</a></li><li class="h3"><a href="#the-shelter-as-an-aggregate">The shelter as an aggregate</a></li><li class="h3"><a href="#key-points-of-the-aggregate">Key points of the aggregate</a></li><li class="h2"><a href="#to-be-continued">To be continued</a></li></ol></details></nav><div class="cuerpo"><p>Picture this: we&#39;re in the middle of a zombie apocalypse. Your group of survivors has holed up in an old abandoned power plant, and things are bad. Someone has to manage shelters, coordinate supply runs, keep infections in check and make calls that can mean life or death. So you decide to build a system to help with all of it.</p>
+<p>Months later the system works, but there&#39;s a problem. Every time the group leader (our &quot;domain expert&quot;) asks for a change, you and your team get lost in translation. The leader talks about &quot;quarantined survivors&quot; and you think <code>user.status = 2</code>. The leader says &quot;shelter at critical capacity&quot; and you see <code>shelter.count &gt;= shelter.max</code>. The code works, but nobody really understands what it does without opening every file and untangling the logic. And in a zombie apocalypse, wasting time trying to figure out the code can get you killed.</p>
 <p>This is exactly the kind of problem <strong>Domain-Driven Design</strong> set out to solve. And no, <strong>DDD isn&#39;t an architecture</strong>, or a magic framework you install with npm. It&#39;s a way of building software that proposes something radical and obvious at the same time: the code should be a faithful mirror of how things work in the real world of the business (or, in our case, of the apocalypse).</p>
 <p><strong>Eric Evans</strong> laid out the idea in 2003 in his book <a href="https://amzn.to/4kT4iaG">Domain-Driven Design: Tackling Complexity in the Heart of Software</a>. More than two decades later, the premise is as strong as ever: if the survivor leader and the developer both look at the system&#39;s model, they should see the same thing. Same concepts, same words, same rules.</p>
 <p>Sounds simple? It is. Easy to pull off? Not at all. But when it works, the difference is huge: the code stops being an incomprehensible black box and becomes a living picture of the domain.</p>
@@ -140,7 +140,7 @@
 <li><strong>Events that matter</strong>: <code>SurvivorInfected</code>, <code>ShelterResupplied</code>, <code>QuarantineActivated</code></li>
 <li><strong>Immediate consequences</strong>: one bug in the quarantine logic can mean a massive outbreak</li>
 </ul>
-<p>If the code speaks the same language as the apocalypse, decisions get faster and less dangerous. If instead we have <code>User.status = 2</code> where there should be <code>Survivor.infect()</code>, somebody&#39;s going to get bitten because they didn&#39;t know what that &quot;2&quot; did.</p>
+<p>If the code speaks the same language as the apocalypse, decisions get faster and less dangerous. If instead we have <code>User.status = 2</code> where there should be <code>Survivor.quarantine()</code>, somebody&#39;s going to get bitten because they didn&#39;t know what that &quot;2&quot; did.</p>
 <p>Now that we understand the problem, let&#39;s see what tools DDD gives us to fix it.</p>
 <p><img src="/images/ddd-ciudad.webp" alt="Post-apocalyptic city"></p>
 <h2 id="1-ubiquitous-language"><a class="ancla" href="#1-ubiquitous-language" aria-label="Link to this section"></a>1. Ubiquitous language</h2>
@@ -151,7 +151,7 @@
 <ul>
 <li>We don&#39;t say <code>User</code>, we say <code>Survivor</code>. Because in a zombie apocalypse there are no &quot;users&quot;, there are people fighting to stay alive.</li>
 <li>We don&#39;t have a <code>setHealth(value)</code> method, we have <code>takeInjury()</code>, <code>heal()</code> or <code>applyBandage()</code>. Anyone gets what they do without opening the docs.</li>
-<li>There&#39;s no <code>status = 5</code>, there&#39;s a <code>quarantine()</code> method that does exactly what it says.</li>
+<li>There&#39;s no <code>status = 2</code>, there&#39;s a <code>quarantine()</code> method that does exactly what it says.</li>
 </ul>
 <h3 id="what-happens-if-we-skip-the-ubiquitous-language"><a class="ancla" href="#what-happens-if-we-skip-the-ubiquitous-language" aria-label="Link to this section"></a>What happens if we skip the ubiquitous language?</h3>
 <p>The direct result is <strong>lost domain knowledge</strong>. The code turns cryptic, full of abbreviations and abstractions only the original developer understands. When that person leaves (or worse, turns into a zombie), what they knew goes with them.</p>
@@ -401,14 +401,17 @@ export class Shelter {
   // Query methods: we return COPIES, not the original references
   // That way nobody can change the state from outside
   public getSurvivors(): Survivor[] {
-    return [...this.survivors];
+    // A survivor can change, so we copy the list and each person on it
+    return this.survivors.map(s =&gt; new Survivor(s.id, s.name, s.health));
   }
 
   public getSupplies(): Supply[] {
+    // A supply is immutable: copying the list is enough
     return [...this.supplies];
   }
 }
 </code></pre>
+<p><div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="8" height="1"/><rect x="2" y="11" width="8" height="1"/><rect x="2" y="1" width="1" height="11"/><rect x="9" y="1" width="1" height="11"/><rect x="3" y="0" width="1" height="2"/><rect x="5" y="0" width="1" height="2"/><rect x="7" y="0" width="1" height="2"/><rect x="4" y="4" width="4" height="1"/><rect x="4" y="6" width="4" height="1"/><rect x="4" y="8" width="3" height="1"/></svg><strong>NOTE FROM THE CABIN</strong><p>If you&#39;ve been counting the rules, you&#39;ll have noticed one is missing: mandatory quarantine. I left it out to keep the example short, but it belongs in <code>admit()</code>, right after the capacity check. You&#39;d have to teach <code>Survivor</code> to say whether they&#39;re in quarantine first, though.</p></div></p>
 <p>Let&#39;s see how it works in practice:</p>
 <pre><code class="language-typescript">// Create a shelter with room for 3 survivors
 const electricShelter = new Shelter(&quot;Abandoned Power Plant&quot;, 3);
@@ -450,7 +453,7 @@ console.log(electricShelter.getSupplies());
 </li>
 <li><p><strong>Methods that mean something to the business</strong>: there&#39;s no <code>setSurvivors()</code> or <code>addSurvivorToArray()</code>. There&#39;s <code>admit()</code>, which means something in the language of the domain.</p>
 </li>
-<li><p><strong>Defensive copies</strong>: the getters return copies (<code>[...this.survivors]</code>), not the original references. That stops anyone from doing <code>shelter.getSurvivors().push(...)</code> and changing the state without going through the checks.</p>
+<li><p><strong>Defensive copies</strong>: the getters return copies, not the original references. That stops anyone from doing <code>shelter.getSurvivors().push(...)</code> and changing the state without going through the checks. Careful with the survivors, though: copying just the list (<code>[...this.survivors]</code>) isn&#39;t enough, because the real people are still inside it. One <code>shelter.getSurvivors()[0].health = 0</code> and it&#39;s goodbye Pepe. For supplies it&#39;s fine, since they&#39;re immutable.</p>
 </li>
 <li><p><strong>Transactional consistency</strong>: when you change an aggregate, all the changes happen together. Either the survivor is fully admitted (with every check), or they aren&#39;t admitted at all. No invalid in-between states.</p>
 </li>
@@ -487,7 +490,7 @@ console.log(electricShelter.getSupplies());
     <a href="https://buymeacoffee.com/jafsdevelop" target="_blank" rel="noopener noreferrer" data-umami-event="cafe" data-umami-event-from="pie">[ buy me a coffee ]</a>
     <a href="/articles/en/feed.xml">[ rss ]</a>
   </nav>
-  <span class="cursor">© 2026 José Antonio Fuentes Santiago · end of transmission</span>
+  <span class="cursor">© 2027 José Antonio Fuentes Santiago · end of transmission</span>
 </footer>
 <button type="button" class="subir" aria-label="Back to top" title="Back to top">[ &uarr; ]</button>
 <script>

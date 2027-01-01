@@ -162,7 +162,7 @@
 <h2 id="como-aplicar-sdd-paso-a-paso"><a class="ancla" href="#como-aplicar-sdd-paso-a-paso" aria-label="Enlace a esta sección"></a>Cómo aplicar SDD paso a paso</h2>
 <p>Seguro que con la descripción de la sección anterior te haces una idea. La teoría suena bien. Pero no hay que quedarse solo con el concepto abstracto, lo importante es saber por dónde empezar, si no, SDD pasa a ser otra sigla bonita para la colección. Así que vamos al grano: ¿cómo se aplica esto en el día a día de un proyecto real?</p>
 <h3 id="1-crea-el-directorio-de-especificaciones"><a class="ancla" href="#1-crea-el-directorio-de-especificaciones" aria-label="Enlace a esta sección"></a>1. Crea el directorio de especificaciones</h3>
-<p>Lo primero es tener un sitio donde vivan tus especificaciones. Tan sencillo como crear una carpeta <code>specs/</code> (o <code>docs/specs/</code>, como prefieras, el nombre es lo de menos). La clave es que las especificaciones vivan <strong>junto al código</strong> y se versionen con él. Evita tener documentos dispersos por Confluence, One Drive, Google Drive y compañía.</p>
+<p>Lo primero es tener un sitio donde vivan tus especificaciones. Tan sencillo como crear una carpeta <code>specs/</code> (o <code>docs/specs/</code>, como prefieras, el nombre es lo de menos). La clave es que las especificaciones vivan <strong>junto al código</strong> y se versionen con él. Evita tener documentos dispersos por Confluence, OneDrive, Google Drive y compañía.</p>
 <h3 id="2-define-la-arquitectura-antes-de-escribir-codigo"><a class="ancla" href="#2-define-la-arquitectura-antes-de-escribir-codigo" aria-label="Enlace a esta sección"></a>2. Define la arquitectura antes de escribir código</h3>
 <p>Antes de lanzar el primer prompt al agente, siéntate y diseña. Esto no significa escribir un documento de cien páginas. Se trata de dejar claro:</p>
 <ul>
@@ -206,8 +206,8 @@
 <li>Utiliza los términos exactos del dominio que acabas de aislar.</li>
 </ul>
 <h3 id="3-implementar"><a class="ancla" href="#3-implementar" aria-label="Enlace a esta sección"></a>3. Implementar</h3>
-<p>Con los dos pasos anteriores. El agente debería generar la solución técnica respetando estrictamente los límites de contexto y las invariantes de tu modelo.</p>
-<p>Si no aplicas DDD primero, SDD se convierte en una máquina hiperveloz que generará código huérfano, acoplado y con modelos mutantes que ni se hablan entre sí. Gracias a DDD puedes sentar las bases para disponer del idioma y las reglas correctas; mientras que con SDD, evitarás que la IA no improvise la arquitectura y las invariantes.</p>
+<p>Con los dos pasos anteriores, el agente debería generar la solución técnica respetando estrictamente los límites de contexto y las invariantes de tu modelo.</p>
+<p>Si no aplicas DDD primero, SDD se convierte en una máquina hiperveloz que generará código huérfano, acoplado y con modelos mutantes que ni se hablan entre sí. Gracias a DDD puedes sentar las bases para disponer del idioma y las reglas correctas; mientras que con SDD, evitarás que la IA improvise la arquitectura y las invariantes.</p>
 <h2 id="cuando-no-aplicar-sdd-o-el-arte-de-no-matar-moscas-a-canonazos"><a class="ancla" href="#cuando-no-aplicar-sdd-o-el-arte-de-no-matar-moscas-a-canonazos" aria-label="Enlace a esta sección"></a>Cuándo NO aplicar SDD (o el arte de no matar moscas a cañonazos)</h2>
 <p>Como toda herramienta, SDD tiene su momento y su lugar. ¿Y qué ocurre cuando no usas la herramienta adecuada? Pregúntale a tu vecindario cuando cuelgues un cuadro usando un martillo neumático. Hay escenarios en los que montar toda la parafernalia de especificaciones y modelado de dominio es un desperdicio de energía monumental:</p>
 <h3 id="cambios-pequenos-y-localizados"><a class="ancla" href="#cambios-pequenos-y-localizados" aria-label="Enlace a esta sección"></a>Cambios pequeños y localizados</h3>
@@ -219,12 +219,12 @@
 <li><strong>Dale las instrucciones al agente</strong>: describe el problema, apunta al test en rojo y deja que localice la causa raíz y proponga la corrección.</li>
 <li><strong>El test tiene que ponerse verde</strong>: si el agente ha hecho bien su trabajo, el test pasará. Si no, tocará revisarlo (a no ser que pienses que es mejor decir que no es un bug sino una característica...).</li>
 </ol>
-<p>Este flujo es elegante porque convierte al propio test en la especificación del bug: qué se esperaba sucediera, qué ocurría y en qué momento se ha solucionado.</p>
+<p>Este flujo es elegante porque convierte al propio test en la especificación del bug: qué se esperaba que sucediera, qué ocurría y en qué momento se ha solucionado.</p>
 <h3 id="prototipos-y-experimentos"><a class="ancla" href="#prototipos-y-experimentos" aria-label="Enlace a esta sección"></a>Prototipos y experimentos</h3>
 <p>Si estás montando un PoC (<em>Proof of Concept</em>) o explorando si algo es técnicamente viable, la especificación puede esperar. En ese contexto, el <em>vibe coding</em> es perfectamente legítimo. El problema viene cuando el prototipo, en lugar de tirarse a la basura tras la validación, acaba convirtiéndose en un producto.</p>
 <div class="flex justify-center"><img src="/images/20260517/poc-meme.webp" alt="Meme POC" /></div>
 <h2 id="conclusion"><a class="ancla" href="#conclusion" aria-label="Enlace a esta sección"></a>Conclusión</h2>
-<p>Al igual que siempre repito hasta la sociedad respecto a los principios SOLID, DDD y otros patrones: &quot;no son religiones ni verdades absolutas&quot;. Siempre hay que equilibrar su aplicación y uso dependiendo del caso.</p>
+<p>Al igual que siempre repito hasta la saciedad respecto a los principios SOLID, DDD y otros patrones: &quot;no son religiones ni verdades absolutas&quot;. Siempre hay que equilibrar su aplicación y uso dependiendo del caso.</p>
 <p>Y es que si tenemos una definición excesiva, puedes caer en la trampa de intentar documentar hasta el más mínimo detalle de toda la aplicación antes de programar nada, lo que resucitará al fantasma de las Navidades pasadas, más conocido como <strong>viejo modelo en cascada</strong> (aún siento escalofríos al pensar en él).</p>
 <p>SDD es una herramienta espectacular para trabajar codo con codo con las herramientas de IA actuales sin perder el control de tu arquitectura. Porque sí, la IA pone la velocidad, pero tú sigues poniendo el criterio técnico. Recuerda: la potencia sin control no sirve de nada.</p>
 <div class="rounded-md bg-gray-700 p-4 border-t-4 border-t-gray-700 caja-libro"><svg class="icono-pixel" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="0" width="8" height="1"/><rect x="2" y="9" width="8" height="1"/><rect x="2" y="0" width="1" height="10"/><rect x="9" y="0" width="1" height="10"/><rect x="4" y="0" width="1" height="10"/><rect x="10" y="1" width="1" height="10"/><rect x="3" y="10" width="8" height="1"/><rect x="6" y="3" width="2" height="1"/><rect x="6" y="5" width="2" height="1"/></svg><strong>ESTO SE ESTÁ ESCRIBIENDO</strong><p>Todo esto está tomando forma de libro: <a href="/books/ia-zombi.html" data-umami-event="book-callout" data-umami-event-book="ia"><strong>Desarrollo con IA en un Apocalipsis Zombi</strong></a>, el tercero de la saga. Aún está en preparación; en su ficha tienes el índice y lo que ya se puede contar. Si quieres que te avisen cuando salga, <a href="https://www.amazon.es/stores/author/B0HHVXPHC5" data-umami-event="follow-author" data-umami-event-from="callout"><strong>sigue al autor en Amazon</strong></a>: el refugio no manda correos, pero Amazon sí.</p></div></div></div><nav class="vecinos" aria-label="Artículos anterior y siguiente"><a class="anterior" href="/articles/posts/20260402.html" rel="prev"><span>&lt; anterior</span><b>DDD en un apocalipsis zombi. Preguntas frecuentes</b></a><a class="siguiente" href="/articles/posts/20260802.html" rel="next"><span>siguiente &gt;</span><b>El Bueno, El Feo y El Malo: Cómo poner a pelear a tres agentes para que escriban tu código por ti</b></a></nav>
@@ -243,7 +243,7 @@
     <a href="https://buymeacoffee.com/jafsdevelop" target="_blank" rel="noopener noreferrer" data-umami-event="cafe" data-umami-event-from="pie">[ buy me a coffee ]</a>
     <a href="/feed.xml">[ rss ]</a>
   </nav>
-  <span class="cursor">© 2026 José Antonio Fuentes Santiago · fin de la transmisión</span>
+  <span class="cursor">© 2027 José Antonio Fuentes Santiago · fin de la transmisión</span>
 </footer>
 <button type="button" class="subir" aria-label="Subir al principio" title="Subir al principio">[ &uarr; ]</button>
 <script>
